@@ -40,6 +40,11 @@ não deve tirar o foco de uma ação externa que o usuário acabou de escolher;
 callbacks onCloseAutoFocus existentes continuam sendo respeitados. O destino
 deve estar conectado, visível e permitir focus; não retorne body como solução.
 
+Há uma corrida herdada do Radix se Escape chegar durante a montagem, antes de
+o popup receber foco: pai e filho podem fechar juntos. Ela foi reproduzida
+antes e depois desta fatia com as mesmas dependências. O fluxo com foco pronto
+fecha uma camada por vez; [reprodução e limite](prds/0010-uiux-base-0-3/evidencia-003.md).
+
 O diálogo limita altura a 100dvh menos margens, com scroll local. Conteúdo longo
 e ações quebráveis devem continuar acessíveis em viewport baixo e zoom. Tooltip
 complementa o nome da ação; instruções essenciais e erros ficam visíveis no

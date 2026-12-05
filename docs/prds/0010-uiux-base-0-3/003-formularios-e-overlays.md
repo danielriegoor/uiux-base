@@ -1,7 +1,10 @@
 # PRD 003 — Formulários e overlays acessíveis
 
-Status: **in progress**. Implementação iniciada após merge e paridade da 002.
+Status: **completed após merge deste checkpoint**. Implementação e QA concluídos.
 Branch: `codex/uiux-03-003-forms`. Alvo: `main`. Versão planejada: `0.3.0`.
+
+[Evidências e limite de montagem do Radix](evidencia-003.md). Runtime adb964c;
+hooks full por dependências verdes, revisão e CI exigidos antes de integrar.
 
 ## Contexto e objetivo
 
