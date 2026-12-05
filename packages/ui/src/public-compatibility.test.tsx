@@ -47,4 +47,8 @@ describe("compatibilidade pública", () => {
   it("mantém as capacidades opcionais fora do entrypoint raiz", () => {
     for (const name of ["Kanban", "SortableList", "MediaViewer", "ProgressiveVideo", "createMediaGroup"]) expect(api).not.toHaveProperty(name);
   });
+
+  it("oferece composições semânticas sem exigir um template de nicho", () => {
+    for (const name of ["Container", "Section", "SectionHeading", "CardGrid", "FAQ", "Stepper"]) expect(api).toHaveProperty(name);
+  });
 });

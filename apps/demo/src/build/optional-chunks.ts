@@ -56,6 +56,16 @@ export function assertOptionalFeatureChunks(chunks: readonly FeatureChunk[]) {
     if (ids(chunk).some((id) => id.endsWith("/patterns/media/MediaLab.tsx")) && closure(chunk).some((item) => hasForms(item) || hasDnd(item) || hasQuery(item))) {
       throw new Error("A rota de mídia do demo carrega outra feature opcional pelo código compartilhado.");
     }
+    if (ids(chunk).some((id) => ["/catalog/CatalogPage.tsx", "/recipes/CommercialRecipe.tsx", "/recipes/TechnologyRecipe.tsx"].some((path) => id.endsWith(path))) &&
+        closure(chunk).some((item) => hasForms(item) || hasDnd(item) || hasQuery(item) || hasMedia(item))) {
+      throw new Error("O catálogo ou receita core carrega uma feature opcional que não usa.");
+    }
+    if (ids(chunk).some((id) => id.endsWith("/recipes/OperationalRecipe.tsx")) && closure(chunk).some((item) => hasForms(item) || hasQuery(item) || hasMedia(item))) {
+      throw new Error("A receita operacional carrega outra feature opcional além de Kanban.");
+    }
+    if (ids(chunk).some((id) => id.endsWith("/recipes/EditorialRecipe.tsx")) && closure(chunk).some((item) => hasForms(item) || hasQuery(item) || hasDnd(item))) {
+      throw new Error("A receita editorial carrega outra feature opcional além de mídia.");
+    }
   }
 }
 

@@ -50,4 +50,25 @@ describe("carga opcional do demo compilado", () => {
     expect(() => assertOptionalFeatureChunks([{ ...entry, imports: [frame.fileName] }, lab, media, frame])).not.toThrow();
     expect(() => assertOptionalFeatureChunks([entry, { ...lab, imports: [query.fileName] }, query])).toThrow(/mídia.*feature/);
   });
+
+  it.each([
+    { path: "catalog/CatalogPage", dependency: "/node_modules/@dnd-kit/core/index.js" },
+    { path: "recipes/CommercialRecipe", dependency: "/node_modules/@tanstack/react-query/index.js" },
+    { path: "recipes/TechnologyRecipe", dependency: "/packages/ui/dist/media.js" }
+  ])("mantém $path apenas no core", ({ path, dependency }) => {
+    const page = { fileName: "page.js", imports: ["optional.js"], moduleIds: [`/src/${path}.tsx`] };
+    const optional = { fileName: "optional.js", imports: [], moduleIds: [dependency] };
+    expect(() => assertOptionalFeatureChunks([entry, page, optional])).toThrow(/feature opcional/);
+  });
+
+  it("permite somente Kanban na operacional e mídia na editorial", () => {
+    const operational = { fileName: "operational.js", imports: ["dnd.js"], moduleIds: ["/src/recipes/OperationalRecipe.tsx"] };
+    const editorial = { fileName: "editorial.js", imports: ["media.js"], moduleIds: ["/src/recipes/EditorialRecipe.tsx"] };
+    const dnd = { fileName: "dnd.js", imports: [], moduleIds: ["/node_modules/@dnd-kit/core/index.js"] };
+    const media = { fileName: "media.js", imports: [], moduleIds: ["/packages/ui/dist/media.js"] };
+    const graph = [entry, operational, editorial, dnd, media];
+    expect(() => assertOptionalFeatureChunks(graph)).not.toThrow();
+    expect(() => assertOptionalFeatureChunks([entry, { ...operational, imports: [media.fileName] }, media])).toThrow(/operacional.*feature/);
+    expect(() => assertOptionalFeatureChunks([entry, { ...editorial, imports: [dnd.fileName] }, dnd])).toThrow(/editorial.*feature/);
+  });
 });

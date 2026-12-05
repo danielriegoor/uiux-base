@@ -1,5 +1,12 @@
 export * from "uiux-base-app-kit";
 
+export { Container, type ContainerProps } from "./components/composition/Container";
+export { Section, type SectionProps } from "./components/composition/Section";
+export { SectionHeading, type SectionHeadingProps } from "./components/composition/SectionHeading";
+export { CardGrid, type CardGridProps } from "./components/composition/CardGrid";
+export { FAQ, type FAQItem, type FAQProps } from "./components/composition/FAQ";
+export { Stepper, type StepperStep, type StepperProps } from "./components/composition/Stepper";
+
 export {
   Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter, CardMedia,
   CardLink, CardButton, type CardProps, type CardTitleProps, type CardLinkProps,
