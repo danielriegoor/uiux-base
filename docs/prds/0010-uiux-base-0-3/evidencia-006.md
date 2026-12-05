@@ -118,3 +118,11 @@ Preview do delta selecionou impact: lint/tipos/build do demo e dependências,
 Sem nova dependência, mudança de build ou override do seletor. Hooks vão validar
 o candidato staged e o range do push. Layout não mudou; os novos testes verificam
 texto e ciclo de montagem, preservando as provas anteriores de foco/geometria.
+
+## Integração canônica
+
+Head final0566c7c852ac1d0d746ef19ae4455e431659b5af: hooks impact63/13 de
+commit/push verdes; CI47482503718 verify verde. Squash main
+a0cb95d95fa91e14595d92ffff94cb16ce6983bd na PR17, árvore igual ao head revisado.
+Checkout limpo e branch própria local/remota removida após prova. Main
+CI47482724870 success. 007 liberada sem mutação de consumidores/projetos de origem.

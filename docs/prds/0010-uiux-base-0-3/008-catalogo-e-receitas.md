@@ -1,6 +1,6 @@
 # PRD 008 — Catálogo e receitas de seleção
 
-Status: **blocked: 007 não concluída**. Implementação: não iniciada.
+Status: **ready for execution após merge da 007**. Implementação: não iniciada.
 Branch: `codex/uiux-03-008-catalog`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

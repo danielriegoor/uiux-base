@@ -45,6 +45,6 @@ describe("compatibilidade pública", () => {
   });
 
   it("mantém as capacidades opcionais fora do entrypoint raiz", () => {
-    for (const name of ["Kanban", "SortableList"]) expect(api).not.toHaveProperty(name);
+    for (const name of ["Kanban", "SortableList", "MediaViewer", "ProgressiveVideo", "createMediaGroup"]) expect(api).not.toHaveProperty(name);
   });
 });

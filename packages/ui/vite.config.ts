@@ -10,7 +10,8 @@ export default defineConfig({
     lib: {
       entry: {
         components: resolve(import.meta.dirname, "src/bundle.ts"),
-        kanban: resolve(import.meta.dirname, "src/kanban/bundle.ts")
+        kanban: resolve(import.meta.dirname, "src/kanban/bundle.ts"),
+        media: resolve(import.meta.dirname, "src/media/bundle.ts")
       },
       formats: ["es"],
       fileName: (_format, entry) => entry === "components" ? "index.js" : `${entry}.js`

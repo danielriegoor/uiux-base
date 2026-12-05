@@ -83,6 +83,7 @@ const FormsLab = lazy(() => import("./patterns/forms/FormsLab").then((module) =>
 const CollectionsLab = lazy(() => import("./patterns/collections/CollectionsLab").then((module) => ({ default: module.CollectionsLab })));
 const KanbanLab = lazy(() => import("./patterns/kanban/KanbanLab").then((module) => ({ default: module.KanbanLab })));
 const StateLab = lazy(() => import("./patterns/state/StateLab").then((module) => ({ default: module.StateLab })));
+const MediaLab = lazy(() => import("./patterns/media/MediaLab").then((module) => ({ default: module.MediaLab })));
 
 const navigation: { id: string; label: string; items: NavigationItemInput[] }[] = [
   {
@@ -105,6 +106,7 @@ const navigation: { id: string; label: string; items: NavigationItemInput[] }[] 
       { href: "/patterns/collections", label: "Collections and Inbox" },
       { href: "/patterns/kanban", label: "Kanban and ordering" },
       { href: "/patterns/state", label: "Estado e contratos" },
+      { href: "/patterns/media", label: "Mídia e gestos" },
       { href: "/patterns/states", label: "States" }
     ]
   }
@@ -452,7 +454,7 @@ function DemoShell() {
       topbar={
         isKanbanWorkspace ? null : <Topbar
           description="Vitrine tecnica para validar packages reutilizaveis, estados e responsividade."
-          eyebrow="PRD 0005"
+          eyebrow="Biblioteca modular"
           title="Demo app"
         />
       }
@@ -476,6 +478,7 @@ function DemoShell() {
         <Route element={<Suspense fallback={<LoadingState title="Carregando coleções" />}><DashboardContent title="Coleções e Inbox" description="Tabela remota controlada, filtros na URL e conversa sintética."><CollectionsLab /></DashboardContent></Suspense>} path="/patterns/collections" />
         <Route element={<Suspense fallback={<LoadingState title="Carregando quadro" />}><div className="h-full min-h-0 min-w-0"><KanbanLab /></div></Suspense>} path="/patterns/kanban" />
         <Route element={<Suspense fallback={<LoadingState title="Carregando receitas de estado" />}><DashboardContent title="Estado e contratos" description="Cache por conta, histórico de conteúdo e gravação simulada com revisão."><StateLab /></DashboardContent></Suspense>} path="/patterns/state" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando laboratório de mídia" />}><DashboardContent title="Mídia progressiva" description="Galeria controlada e vídeo sob demanda, sem motor visual obrigatório."><MediaLab /></DashboardContent></Suspense>} path="/patterns/media" />
         <Route element={<StatesPage />} path="/patterns/states" />
         <Route element={<Navigate replace to="/components" />} path="*" />
       </Routes>

@@ -4,4 +4,5 @@
 
 @source "../";
 @source not "../kanban";
+@source not "../media";
 @source "../../../app-kit/src";

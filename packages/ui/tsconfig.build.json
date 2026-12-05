@@ -13,5 +13,12 @@
     "types": []
   },
   "include": ["src"],
-  "exclude": ["src/bundle.ts", "src/kanban/bundle.ts", "src/**/*.test.ts", "src/**/*.test.tsx", "src/test-fixtures/**"]
+  "exclude": [
+    "src/bundle.ts",
+    "src/kanban/bundle.ts",
+    "src/media/bundle.ts",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/test-fixtures/**"
+  ]
 }

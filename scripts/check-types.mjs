@@ -63,7 +63,7 @@ try {
       "esm-only",
       "--entrypoints",
       ".",
-      ...(directory === "packages/ui" ? ["./kanban"] : [])
+      ...(directory === "packages/ui" ? ["./kanban", "./media"] : [])
     ]);
   }
 } finally {

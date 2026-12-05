@@ -1,6 +1,7 @@
 # PRD 007 — Mídia progressiva e gestos
 
-Status: **ready for execution após merge da 006**. Implementação: não iniciada.
+Status: **completed após merge deste checkpoint**. Código/QA/review locais
+concluídos; hooks, CI e paridade são gates de fechamento. [Evidência](evidencia-007.md).
 Branch: `codex/uiux-03-007-media`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

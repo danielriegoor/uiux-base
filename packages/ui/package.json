@@ -23,6 +23,11 @@
       "import": "./dist/kanban.js"
     },
     "./kanban.css": "./dist/kanban.css",
+    "./media": {
+      "types": "./dist/media/index.d.ts",
+      "import": "./dist/media.js"
+    },
+    "./media.css": "./dist/media.css",
     "./styles.css": "./dist/uiux-base.css",
     "./tokens.css": "./dist/tokens.css",
     "./reset.css": "./dist/reset.css",

@@ -35,4 +35,19 @@ describe("carga opcional do demo compilado", () => {
     expect(() => assertOptionalFeatureChunks([entry, { ...kanban, imports: [query.fileName] }, query])).toThrow(/Kanban.*Query/);
     expect(() => assertOptionalFeatureChunks([entry, { ...state, imports: [shared.fileName] }, shared])).toThrow(/estado.*feature/);
   });
+
+  it("mantém o runtime opcional de mídia fora do inicial e de outras rotas", () => {
+    const media = { fileName: "media-runtime.js", imports: [], moduleIds: ["/packages/ui/dist/media.js"] };
+    expect(() => assertOptionalFeatureChunks([{ ...entry, imports: [media.fileName] }, media])).toThrow(/inicial/);
+    expect(() => assertOptionalFeatureChunks([entry, { ...forms, imports: [media.fileName] }, media])).toThrow(/formulário.*mídia/);
+  });
+
+  it("isola a rota de mídia sem excluir o MediaFrame básico do core", () => {
+    const media = { fileName: "media-runtime.js", imports: [], moduleIds: ["/packages/ui/dist/media.js"] };
+    const frame = { fileName: "frame.js", imports: [], moduleIds: ["/packages/ui/dist/MediaFrame-shared.js"] };
+    const lab = { fileName: "media-lab.js", imports: [media.fileName, frame.fileName], moduleIds: ["/src/patterns/media/MediaLab.tsx"] };
+    const query = { fileName: "query.js", imports: [], moduleIds: ["/node_modules/@tanstack/react-query/index.js"] };
+    expect(() => assertOptionalFeatureChunks([{ ...entry, imports: [frame.fileName] }, lab, media, frame])).not.toThrow();
+    expect(() => assertOptionalFeatureChunks([entry, { ...lab, imports: [query.fileName] }, query])).toThrow(/mídia.*feature/);
+  });
 });
