@@ -5,8 +5,11 @@ import { dirname, join, relative, resolve } from "node:path";
 import process from "node:process";
 import { spawnSync } from "node:child_process";
 import ts from "typescript";
+import { anonymousNpmEnvironment, assertPackagedPaths, loadConsumerTarballs, parseConsumerInput } from "./package-consumer-input.mjs";
+import { parseNpmPack, tarExecutable } from "./package-npm-pack.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+const approvedDirectory = parseConsumerInput(process.argv.slice(2));
 const optionalPeers = ["@dnd-kit/core", "@dnd-kit/sortable", "@dnd-kit/utilities"];
 const excludedMediaDependencies = ["next", "three", "@react-three/fiber", "gsap", "lenis", "remotion"];
 const kanbanRules = [
@@ -56,6 +59,7 @@ function run(command, args, cwd = root) {
   const executableArgs = command === "npm" && npmExecutable ? [npmExecutable, ...args] : args;
   const result = spawnSync(executable, executableArgs, {
     cwd,
+    env: cwd === root ? process.env : anonymousNpmEnvironment(process.env, cwd),
     encoding: "utf8",
     shell: false
   });
@@ -214,6 +218,7 @@ async function verifyInstalledMedia(directory) {
 async function createConsumer(directory, tarballs, { reactVersion, types, kanbanPeers = [] }) {
   const withKanban = kanbanPeers.length > 0;
   await mkdir(directory, { recursive: true });
+  await Promise.all([".anonymous-user.npmrc", ".anonymous-global.npmrc"].map(file => writeFile(join(directory, file), "")));
   await writeFile(
     join(directory, "package.json"),
     JSON.stringify({ name: `uiux-base-react-${reactVersion}`, private: true }, null, 2)
@@ -342,6 +347,11 @@ const tempDirectory = await mkdtemp(join(tmpdir(), "uiux-base-package-"));
 try {
   const tarballs = [];
   const kanbanPeers = [];
+  const approved = approvedDirectory ? await loadConsumerTarballs(approvedDirectory, await Promise.all(
+    packageDefinitions.map(async ({ name, directory }) => ({
+      name, version: JSON.parse(await readFile(join(root, directory, "package.json"), "utf8")).version
+    }))
+  )) : undefined;
 
   for (const definition of packageDefinitions) {
     const manifestPath = join(root, definition.directory, "package.json");
@@ -387,32 +397,27 @@ try {
       }
     }
 
-    const output = run("npm", [
-      "pack",
-      join(root, definition.directory),
-      "--pack-destination",
-      tempDirectory,
-      "--json"
-    ]);
-    const [{ filename, files }] = JSON.parse(output);
-    const packedPaths = new Set(files.map((file) => file.path));
-
-    for (const requiredFile of definition.requiredFiles) {
-      assert.ok(
-        packedPaths.has(requiredFile),
-        `${definition.name} deve incluir ${requiredFile}`
-      );
+    let selectedPath;
+    let packedPaths;
+    if (approved) {
+      const selected = approved.find(item => item.name === definition.name);
+      selectedPath = join(tempDirectory, `approved-${selected.file}`);
+      await writeFile(selectedPath, selected.content);
+      const entries = run(tarExecutable, ["-tzf", selectedPath]).trim().split(/\r?\n/);
+      assert.ok(entries.every(path => path.startsWith("package/")), "Archive deve ter prefixo package/");
+      packedPaths = entries.map(path => path.slice("package/".length)).filter(Boolean);
+      const { gitHead: sourceCommit, ...packedManifest } = JSON.parse(run(tarExecutable, ["-xOf", selectedPath, "package/package.json"]));
+      assert.match(sourceCommit ?? "", /^[0-9a-f]{40}$/);
+      assert.deepEqual(packedManifest, manifest, "Manifesto do tgz aprovado diverge do candidato");
+      process.stdout.write(`approved-consumer-input ${selected.name}@${selected.version} sha512:${selected.sha512}\n`);
+    } else {
+      const output = run("npm", ["pack", join(root, definition.directory), "--pack-destination", tempDirectory, "--json"]);
+      const { filename, files } = parseNpmPack(output);
+      packedPaths = files.map(file => file.path);
+      selectedPath = join(tempDirectory, filename);
     }
-
-    assert.ok(
-      [...packedPaths].every(
-        (path) => !path.includes("/src/") && !path.includes("/test-fixtures/") &&
-          !/\.(?:test|spec)\.(?:[jt]sx?|d\.ts)(?:\.map)?$/.test(path)
-      ),
-      `${definition.name} nao deve publicar fontes ou testes`
-    );
-
-    tarballs.push(join(tempDirectory, filename));
+    assertPackagedPaths(packedPaths, [...definition.requiredFiles, "package.json", "README.md", "LICENSE"]);
+    tarballs.push(selectedPath);
   }
 
   const stylesDirectory = join(root, "packages/ui/dist");

@@ -1,4 +1,4 @@
-# Matriz de QA do MVP
+# Matriz de QA
 
 ## Viewports obrigatorios
 
@@ -35,6 +35,8 @@
 | `npm run check:package` | CSS/tarballs e consumidores React 18/19 limpos |
 | `npm run lint:packages` | metadados e exports aprovados pelo publint |
 | `npm run check:types` | tipos ESM aprovados pelo Are the Types Wrong |
+| `npm run test:package-input` | identidade/digest dos tarballs aprovados para consumidores |
+| `npm run test:release` | fixtures sem publicação real do gate/recovery |
 | `npm run check` | gate completo local e de CI |
 
 ## Registro da versão 0.2.0
@@ -58,3 +60,38 @@
 
 Validacao local, CI do PR, publicacao npm e instalacao pelo registry continuam
 sendo provas distintas.
+
+## Candidato 0.3.0
+
+Os slices 001–008 estão integrados e têm evidências próprias no
+[ledger](prds/0010-uiux-base-0-3/checkpoints-implementacao.md). O gate final da
+009 e o readback npm da 010 são separados. A versão do workspace não prova
+publicação. Em cada alteração incremental, hooks/planner selecionam impacto;
+política, dependências, build e release usam o gate integral.
+
+Compatibilidade: fixture escrita contra o `.d.ts` da 0.2.0 publicada, instalada
+fora do monorepo em React18.3.1/19.3.0, passou em TS strict/skipLibCheckfalse,
+ESM/SSR e DOM com refs, callbacks, controlled/uncontrolled e children. Nenhum
+símbolo histórico removido: root runtime83→110, app-kit13→15. Aliases antigos de
+tokens mantêm valores e quatro caminhos CSS permanecem. A fixture foi repetida
+nos tarballs locais versionados0.3.0, incluindo DOM/SSR/tipos. Next0.3.0 também
+passou build/strict/SSR/hydration e fallback/retry. O artefato aprovado de M terá
+seus hashes comparados e consumo testado no CI antes da publicação.
+
+Grafo/rede e browser dos módulos: root sem opcionais; Forms somente RHF/Zod,
+State somente Query, Kanban somente DnD, Media sem motor externo. Quatro receitas
+lazy preservam comportamento entre marcas; CSS opcional em subcamadas preserva
+sidebar/main/topbar após navegação e múltiplas folhas carregadas. SSR real e
+hidratação Next foram verificados com next/image/fallback/retry externos ao core.
+
+Limite herdado: Escape durante montagem de popup Radix aninhado pode fechar
+também o diálogo; reproduzido na0.2.0 com as mesmas dependências e documentado na
+[evidência003](prds/0010-uiux-base-0-3/evidencia-003.md). Não é anunciado como
+corrigido pela0.3.0. Gestos CDP e JSDOM não substituem ensaio em hardware físico.
+
+Audit atualizado após remediação compatível da009: completo e `--omit=dev` com
+zero findings. cross-spawn7.1.2, Router7.18.7, eslint10.16/typescript-eslint8.74 e
+minimatch11.0.10 resolveram os12 findings anteriores sem override de major nos
+consumidores. Sigstore5.0.1/TUF5.0.2 são devDeps privadas para verificação da
+release. Fonte desse resultado: JSONs npm audit e árvore atual no TEMP da sessão,
+não o resumo parcial de instalação de um workspace.

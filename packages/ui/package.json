@@ -1,6 +1,6 @@
 {
   "name": "uiux-base",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Neutral and accessible React UI foundation for application interfaces.",
   "license": "MIT",
   "type": "module",
@@ -60,9 +60,15 @@
     "react-dom": ">=18 <20"
   },
   "peerDependenciesMeta": {
-    "@dnd-kit/core": { "optional": true },
-    "@dnd-kit/sortable": { "optional": true },
-    "@dnd-kit/utilities": { "optional": true }
+    "@dnd-kit/core": {
+      "optional": true
+    },
+    "@dnd-kit/sortable": {
+      "optional": true
+    },
+    "@dnd-kit/utilities": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@dnd-kit/core": "6.3.1",
@@ -83,6 +89,6 @@
     "lucide-react": "^1.21.0",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.6.0",
-    "uiux-base-app-kit": "0.2.0"
+    "uiux-base-app-kit": "0.3.0"
   }
 }

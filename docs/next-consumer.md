@@ -9,7 +9,7 @@ não uma exigência para todos os consumidores.
 ## Fronteira server/client e CSS
 
 No layout raiz, importe uma vez `uiux-base/styles.css`. Para estilos separados,
-use `reset.css`, `tokens.css` e `components.css` nessa ordem, em vez do agregado.
+use `tokens.css`, `reset.css` e `components.css` nessa ordem, em vez do agregado.
 Não é necessário escanear o source da biblioteca no Tailwind do host.
 
 Mantenha páginas e conteúdo estático como Server Components. Componentes da
