@@ -84,6 +84,15 @@ valida a camada compilada para impedir retorno a regras opcionais diretas.
 Prioridade do host é intencional, inclusive para variantes que ele fornecer.
 O fix é no CSS distribuído, sem workaround de layout no demo.
 
+Preview final reconstruído: nove cenários em 375/768/1024/1440, editorial e
+operacional, marcas A/B, sem pageerrors/overflow. Sidebar256 em desktop,
+main768/1024, mobile375/768 com menu44. Viewer mantém frame16:9 e contain na
+troca paisagem/retrato; swipe CDP49px e teclado. Quadro X/Y e último cartão
+inteiro. Catálogo320 após carregar ambos CSS na mesma sessão preservou filtros
+e busca288px. JSON `robson-008-preview-final.json` e captura final1440 em TEMP.
+Hook do fix selecionou full por política de build: 235 testes de workspaces,
+19 planner, quatro consumidores18/19, builds/tipos, publint e ATTW verdes.
+
 Evidências locais em `%TEMP%/uiux-03-checkpoints`: `robson-008-browser.json` e
 capturas, `008-chunks.json`, `008-preview.json`, `008-next-final-BuxD1k/evidence`
 (HTML, screenshots, hashes, inventário, retry RED/GREEN). Logs focais em TEMP
