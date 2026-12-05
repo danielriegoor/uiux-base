@@ -1,20 +1,29 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import process from "node:process";
 import { spawnSync } from "node:child_process";
+import ts from "typescript";
 
 const root = resolve(import.meta.dirname, "..");
 const optionalPeers = ["@dnd-kit/core", "@dnd-kit/sortable", "@dnd-kit/utilities"];
+const excludedMediaDependencies = ["next", "three", "@react-three/fiber", "gsap", "lenis", "remotion"];
 const kanbanRules = [
   /\.ui-kanban-board\b/,
   /\.ui-sortable-list\b/,
   // Max width of a Kanban column, authored as a utility in the optional source tree.
   /width:\s*min\(17rem,\s*(?:calc\()?100vw\s*-\s*5rem/
 ];
+const mediaRules = [/\.ui-media-viewer\b/, /\.ui-progressive-video\b/, /touch-action:\s*pan-y\s+pinch-zoom/];
 const boardExample = 'createElement(Kanban, { columns: [{ id: "lane", label: "Fila", cards: [{ id: "card" }] }], renderCard: (card) => card.id, onMove() {} })';
 const listExample = 'createElement(SortableList, { items: [{ id: "item" }], renderItem: (item) => item.id, onReorder() {} })';
+const mediaFixture = [
+  'const dimensions = { width: 64, height: 36 };',
+  'const items = [{ id: "poster", src: "/poster.svg", alt: "Cena de amostra", dimensions }];',
+  'const viewerProps = { items, index: 0, onIndexChange() {} };',
+  'const video = { src: "/preview.mp4", poster: "/poster.svg", label: "Vídeo de amostra", dimensions, preview: true };'
+];
 const packageDefinitions = [
   {
     directory: "packages/app-kit",
@@ -33,7 +42,10 @@ const packageDefinitions = [
       "dist/tokens.css",
       "dist/kanban.js",
       "dist/kanban/index.d.ts",
-      "dist/kanban.css"
+      "dist/kanban.css",
+      "dist/media.js",
+      "dist/media/index.d.ts",
+      "dist/media.css"
     ]
   }
 ];
@@ -72,40 +84,131 @@ function installedDependencyNames(tree, names = new Set()) {
   return names;
 }
 
-function assertKanbanRules(css, expected) {
-  for (const rule of kanbanRules) {
+function assertStyleRules(css, rules, expected) {
+  for (const rule of rules) {
     if (expected) assert.match(css, rule);
     else assert.doesNotMatch(css, rule);
   }
 }
 
-async function verifyConsumerBuild(directory, withKanban) {
-  const entry = withKanban
-    ? [
-        'import { Kanban, SortableList } from "uiux-base/kanban";',
-        'import "uiux-base/kanban.css";',
-        `const example = createElement("main", null, ${boardExample}, ${listExample});`
-      ]
-    : [
-        'import { Button, DashboardShell } from "uiux-base";',
-        'const example = createElement(DashboardShell, null, createElement(Button, null, "Usar kit"));'
-      ];
+async function assertRootMediaIsolation(directory, declarations) {
+  const pending = [join(directory, declarations ? "index.d.ts" : "index.js")];
+  const visited = new Set();
+  while (pending.length) {
+    const file = pending.pop();
+    if (visited.has(file)) continue;
+    visited.add(file);
+    const entry = relative(directory, file).replaceAll("\\", "/");
+    assert.doesNotMatch(entry, /^media(?:[/.]|$)/, `Raiz inclui ${entry}`);
+    const source = await readFile(file, "utf8");
+    assert.doesNotMatch(source, /\b(?:MediaViewer|ProgressiveVideo|ui-media-viewer|ui-progressive-video)\b/, entry);
+    for (const { fileName } of ts.preProcessFile(source, true, true).importedFiles) {
+      assert.doesNotMatch(fileName, /^uiux-base\/media(?:[/.]|$)/, entry);
+      if (!fileName.startsWith(".")) continue;
+      const target = declarations ? fileName.replace(/(?:\.d\.ts|\.js)?$/, ".d.ts") : fileName;
+      pending.push(resolve(dirname(file), target));
+    }
+  }
+}
+
+async function verifyConsumerBuild(directory, feature) {
+  const entries = {
+    root: [
+      'import { Button, DashboardShell } from "uiux-base";',
+      'const example = createElement(DashboardShell, null, createElement(Button, null, "Usar kit"));'
+    ],
+    kanban: [
+      'import { Kanban, SortableList } from "uiux-base/kanban";',
+      'import "uiux-base/kanban.css";',
+      `const example = createElement("main", null, ${boardExample}, ${listExample});`
+    ],
+    media: [
+      'import { MediaViewer, ProgressiveVideo } from "uiux-base/media";',
+      'import "uiux-base/media.css";',
+      ...mediaFixture,
+      'const example = createElement("main", null, createElement(MediaViewer, viewerProps), createElement(ProgressiveVideo, video));'
+    ]
+  };
   await Promise.all([
     writeFile(join(directory, "index.html"), '<!doctype html><html lang="pt-BR"><head><title>Smoke uiux-base</title></head><body><div id="app"></div><script type="module" src="/main.mjs"></script></body></html>'),
     writeFile(join(directory, "main.mjs"), [
       'import "uiux-base/styles.css";',
       'import { createElement } from "react";',
       'import { createRoot } from "react-dom/client";',
-      ...entry,
+      ...entries[feature],
       'createRoot(document.getElementById("app")).render(example);'
     ].join("\n"))
   ]);
-  run(process.execPath, [join(root, "node_modules/vite/bin/vite.js"), "build"], directory);
-  const assets = join(directory, "dist/assets");
+  const outDir = `dist-${feature}`;
+  run(process.execPath, [join(root, "node_modules/vite/bin/vite.js"), "build", "--outDir", outDir], directory);
+  const assets = join(directory, outDir, "assets");
   const files = (await readdir(assets)).filter((file) => file.endsWith(".css"));
   const css = (await Promise.all(files.map((file) => readFile(join(assets, file), "utf8")))).join("\n");
   assert.match(css, /ui-status-dot/);
-  assertKanbanRules(css, withKanban);
+  assertStyleRules(css, kanbanRules, feature === "kanban");
+  assertStyleRules(css, mediaRules, feature === "media");
+}
+
+async function verifyInstalledMedia(directory) {
+  await writeFile(join(directory, "media.mjs"), [
+    'import assert from "node:assert/strict";',
+    'import { createRequire } from "node:module";',
+    'import { act, createElement, createRef } from "react";',
+    'import { renderToString } from "react-dom/server";',
+    'import { MediaFrame } from "uiux-base";',
+    'import { MediaViewer, ProgressiveVideo } from "uiux-base/media";',
+    `const { JSDOM } = createRequire(${JSON.stringify(join(root, "package.json"))})("jsdom");`,
+    ...mediaFixture,
+    'let rendererProps;',
+    'const renderImage = (props, item) => {',
+    '  rendererProps = props;',
+    '  return createElement("img", { ...props, "data-renderer": item.id });',
+    '};',
+    'const frameRef = createRef();',
+    'const scene = createElement("main", null,',
+    '  createElement(MediaFrame, { src: items[0].src, alt: "Imagem do core", dimensions, ref: frameRef, "data-core-frame": "" }),',
+    '  createElement(MediaViewer, { ...viewerProps, renderImage }),',
+    '  createElement(ProgressiveVideo, video)',
+    ');',
+    'assert.equal(typeof globalThis.window, "undefined");',
+    'const markup = renderToString(scene);',
+    'assert.ok(!markup.includes(video.src), "O vídeo não deve ser requisitado pelo SSR");',
+    'assert.equal(frameRef.current, null);',
+    'assert.equal(rendererProps.alt, items[0].alt);',
+    'assert.equal(rendererProps.src, items[0].src);',
+    'assert.equal(rendererProps.width, dimensions.width);',
+    'assert.equal(rendererProps.height, dimensions.height);',
+    'const dom = new JSDOM("<div id=app>" + markup + "</div>", { url: "https://example.invalid" });',
+    'const { window } = dom;',
+    'const { document } = window;',
+    'Object.assign(globalThis, { window, document, IS_REACT_ACT_ENVIRONMENT: true });',
+    'const viewer = document.querySelector(".ui-media-viewer");',
+    'const player = document.querySelector(".ui-progressive-video");',
+    'const element = player.querySelector("video");',
+    'const frame = document.querySelector("[data-core-frame]");',
+    'assert.ok(frame);',
+    'assert.equal(viewer.querySelector("[data-renderer=poster]").alt, items[0].alt);',
+    'assert.equal(element.getAttribute("poster"), video.poster);',
+    'assert.equal(element.getAttribute("width"), String(dimensions.width));',
+    'assert.equal(element.getAttribute("height"), String(dimensions.height));',
+    'assert.equal(element.getAttribute("preload"), "none");',
+    'assert.equal(element.hasAttribute("src") || Boolean(element.querySelector("source")), false);',
+    'assert.ok(player.querySelector("button"), "O poster SSR deve oferecer uma ação");',
+    'const { hydrateRoot } = await import("react-dom/client");',
+    'const errors = [];',
+    'let mounted;',
+    'await act(async () => {',
+    '  mounted = hydrateRoot(document.getElementById("app"), scene, { onRecoverableError: (error) => errors.push(error) });',
+    '});',
+    'assert.deepEqual(errors, []);',
+    'assert.equal(frameRef.current, frame);',
+    'assert.equal(document.querySelector(".ui-progressive-video video"), element);',
+    'assert.equal(element.hasAttribute("src"), false);',
+    'await act(async () => { mounted.unmount(); });',
+    'assert.equal(frameRef.current, null);',
+    'window.close();'
+  ].join("\n"));
+  run(process.execPath, ["media.mjs"], directory);
 }
 
 async function createConsumer(directory, tarballs, { reactVersion, types, kanbanPeers = [] }) {
@@ -132,6 +235,7 @@ async function createConsumer(directory, tarballs, { reactVersion, types, kanban
 
   const installed = installedDependencyNames(JSON.parse(run("npm", ["ls", "--all", "--json"], directory)));
   for (const name of optionalPeers) assert.equal(installed.has(name), withKanban, name);
+  for (const name of excludedMediaDependencies) assert.equal(installed.has(name), false, name);
 
   await writeFile(
     join(directory, "smoke.mjs"),
@@ -148,6 +252,8 @@ async function createConsumer(directory, tarballs, { reactVersion, types, kanban
       '  throw new Error("ThemeToggle nao foi exportado");',
       '}',
       'if ("Kanban" in kit || "SortableList" in kit) throw new Error("Opcionais expostos na raiz");',
+      'assert.ok(kit.MediaFrame, "MediaFrame permanece no core");',
+      'assert.ok(!("MediaViewer" in kit) && !("ProgressiveVideo" in kit), "Mídia opcional exposta na raiz");',
       ...(withKanban ? [
         'const { createElement } = await import("react");',
         'const { renderToString } = await import("react-dom/server");',
@@ -162,13 +268,20 @@ async function createConsumer(directory, tarballs, { reactVersion, types, kanban
     ].join("\n")
   );
   run(process.execPath, ["smoke.mjs"], directory);
+  await verifyInstalledMedia(directory);
 
   await writeFile(
     join(directory, "smoke.tsx"),
     [
-      'import { Button, DashboardShell, Sidebar, ThemeToggle, type NavigationItem, type SidebarGroup } from "uiux-base";',
+      'import { Button, DashboardShell, MediaFrame, Sidebar, ThemeToggle, type MediaFrameImageProps, type NavigationItem, type SidebarGroup } from "uiux-base";',
+      'import { createRef } from "react";',
+      'import { MediaViewer, ProgressiveVideo } from "uiux-base/media";',
       '// @ts-expect-error O módulo raiz não exporta componentes opcionais.',
       'import { Kanban as RootKanban } from "uiux-base";',
+      '// @ts-expect-error O módulo raiz não exporta o viewer opcional.',
+      'import { MediaViewer as RootMediaViewer } from "uiux-base";',
+      '// @ts-expect-error O módulo raiz não exporta o player opcional.',
+      'import { ProgressiveVideo as RootProgressiveVideo } from "uiux-base";',
       ...(withKanban ? [
         'import type { ComponentProps } from "react";',
         'import { Kanban, SortableList } from "uiux-base/kanban";',
@@ -178,6 +291,15 @@ async function createConsumer(directory, tarballs, { reactVersion, types, kanban
       ] : []),
       'const items: NavigationItem[] = [{ id: "home", href: "/", isCurrent: false, label: "Home" }];',
       'const groups: SidebarGroup[] = [{ label: "Inicio", items }];',
+      'const dimensions = { width: 64, height: 36 };',
+      'const poster = { id: "poster", src: "/poster.svg", alt: "Cena de amostra", dimensions };',
+      'const frameRef = createRef<HTMLDivElement>();',
+      'const renderImage = (props: MediaFrameImageProps) => <img {...props} />;',
+      'export const MediaSmoke = () => (<>',
+      '  <MediaFrame {...poster} ref={frameRef} renderImage={renderImage} />',
+      '  <MediaViewer items={[poster]} index={0} onIndexChange={() => {}} renderImage={(props, item) => <img {...props} data-key={item.id} />} />',
+      '  <ProgressiveVideo src="/preview.mp4" poster={poster.src} label="Vídeo de amostra" dimensions={dimensions} />',
+      '</>);',
       "export const Smoke = () => (",
       '  <DashboardShell layout="workspace" sidebar={<Sidebar brand="App" groups={groups} />}>',
       '    <Button>Ok</Button><ThemeToggle theme="light" onThemeChange={() => {}} />',
@@ -210,8 +332,9 @@ async function createConsumer(directory, tarballs, { reactVersion, types, kanban
     [join(root, "node_modules/typescript/bin/tsc"), "--project", "tsconfig.json"],
     directory
   );
-  await verifyConsumerBuild(directory, withKanban);
-  process.stdout.write(`package-consumer React ${reactVersion} ${withKanban ? "com Kanban/SSR" : "sem peers opcionais"}: npm ls, ESM, TS, Vite e CSS ok\n`);
+  await verifyConsumerBuild(directory, withKanban ? "kanban" : "root");
+  await verifyConsumerBuild(directory, "media");
+  process.stdout.write(`package-consumer React ${reactVersion} ${withKanban ? "com Kanban" : "sem peers opcionais"}: npm ls, ESM, SSR/hydration, TS, Vite e CSS ok\n`);
 }
 
 const tempDirectory = await mkdtemp(join(tmpdir(), "uiux-base-package-"));
@@ -243,7 +366,13 @@ try {
         import: "./dist/kanban.js"
       });
       assert.equal(manifest.exports?.["./kanban.css"], "./dist/kanban.css");
+      assert.deepEqual(manifest.exports?.["./media"], {
+        types: "./dist/media/index.d.ts",
+        import: "./dist/media.js"
+      }, "uiux-base deve expor mídia pelo subpath opt-in");
+      assert.equal(manifest.exports?.["./media.css"], "./dist/media.css");
       assert.ok(manifest.sideEffects?.includes("**/*.css"));
+      assert.deepEqual(Object.keys(manifest.peerDependencies ?? {}).sort(), [...optionalPeers, "react", "react-dom"].sort());
       for (const name of optionalPeers) {
         assert.equal(manifest.dependencies?.[name], undefined, name);
         assert.equal(manifest.peerDependenciesMeta?.[name]?.optional, true, name);
@@ -287,12 +416,13 @@ try {
   }
 
   const stylesDirectory = join(root, "packages/ui/dist");
-  const [tokens, reset, components, aggregate, kanban] = await Promise.all([
+  const [tokens, reset, components, aggregate, kanban, media] = await Promise.all([
     readFile(join(stylesDirectory, "tokens.css"), "utf8"),
     readFile(join(stylesDirectory, "reset.css"), "utf8"),
     readFile(join(stylesDirectory, "components.css"), "utf8"),
     readFile(join(stylesDirectory, "uiux-base.css"), "utf8"),
-    readFile(join(stylesDirectory, "kanban.css"), "utf8")
+    readFile(join(stylesDirectory, "kanban.css"), "utf8"),
+    readFile(join(stylesDirectory, "media.css"), "utf8")
   ]);
 
   assert.match(tokens, /:root/);
@@ -305,8 +435,18 @@ try {
   assert.match(aggregate, /ui-status-dot/);
   assert.match(aggregate, /prefers-reduced-motion/);
   assert.match(aggregate, /--ui-surface-canvas/);
-  for (const base of [tokens, reset, components, aggregate]) assertKanbanRules(base, false);
-  assertKanbanRules(kanban, true);
+  for (const base of [tokens, reset, components, aggregate]) {
+    assertStyleRules(base, kanbanRules, false);
+    assertStyleRules(base, mediaRules, false);
+  }
+  assertStyleRules(kanban, kanbanRules, true);
+  assertStyleRules(kanban, mediaRules, false);
+  assertStyleRules(media, mediaRules, true);
+  assertStyleRules(media, kanbanRules, false);
+  await Promise.all([
+    assertRootMediaIsolation(stylesDirectory, false),
+    assertRootMediaIsolation(stylesDirectory, true)
+  ]);
 
   for (const [reactVersion, types] of [
     ["18.3.1", ["@types/react@18.3.31", "@types/react-dom@18.3.7"]],

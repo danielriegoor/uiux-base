@@ -4,6 +4,15 @@ import { describe, expect, it } from "vitest";
 import { App } from "./App";
 
 describe("demo app", () => {
+  it("oferece o laboratório de mídia como uma rota opcional", async () => {
+    window.history.pushState({}, "", "/components");
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("link", { name: "Mídia e gestos" }));
+    expect(await screen.findByRole("heading", { name: "Mídia progressiva" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/patterns/media");
+  });
+
   it("oferece a receita de estado em uma rota própria carregada sob demanda", async () => {
     window.history.pushState({}, "", "/components");
     const user = userEvent.setup();

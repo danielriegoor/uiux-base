@@ -87,6 +87,9 @@ o fallback visual; a divisao de codigo vem do import dinamico.
 
 ## Contratos no MVP
 
+Para viewer controlado, swipe, vídeo poster-first e grupo de reprodução opcional,
+veja [mídia e gestos](media-and-gestures.md). O módulo usa entrada e CSS próprios.
+
 Para cache por conta, autosave serializado, histórico do editor e distinção
 entre salvar, prévia e publicar, veja [estado e contratos](state-and-contracts.md).
 Os adapters são receitas sintéticas do demo, sem transporte obrigatório no pacote.
