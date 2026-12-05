@@ -1,6 +1,6 @@
 # PRD 005 — Kanban e ordenação opcionais
 
-Status: **blocked: 004 não concluída**. Implementação: não iniciada.
+Status: **ready for execution após merge da 004**. Implementação: não iniciada.
 Branch: `codex/uiux-03-005-kanban`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

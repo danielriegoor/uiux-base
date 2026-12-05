@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { ComponentProps } from "react";
 import * as api from "./index";
 import type { DataTableProps, FieldGroupProps, KpiCardProps, SpacingTokens, ThemeTokens } from "./index";
 import { legacyExports, legacySpacing, legacyTheme } from "./test-fixtures/legacy-0.2";
@@ -9,6 +10,10 @@ const oldSpacing: SpacingTokens = legacySpacing;
 const oldField: FieldGroupProps = { label: "Nome", htmlFor: "name", children: "Conteúdo" };
 const oldKpi: KpiCardProps = { label: "Registros", value: 42, trend: "Alta" };
 const oldTable: DataTableProps<{ name: string }> = { columns: [{ accessorKey: "name" }], data: [{ name: "Registro local" }], tableLabel: "Registros" };
+interface ExtendedLegacyTableProps extends DataTableProps<{ name: string }> { caption?: string }
+const extendedOldTable: ExtendedLegacyTableProps = { ...oldTable, caption: "Coleção local" };
+const inferredOldTable: ComponentProps<typeof api.DataTable<{ name: string }>> = oldTable;
+const legacyTableElement = <api.DataTable {...oldTable} />;
 
 describe("compatibilidade pública", () => {
   it("preserva os 83 exports runtime e os contratos de tokens/props da 0.2.0", () => {
@@ -18,6 +23,9 @@ describe("compatibilidade pública", () => {
     expect(oldField.label).toBe("Nome");
     expect(oldKpi.value).toBe(42);
     expect(oldTable.getRowId).toBeUndefined();
+    expect(extendedOldTable.caption).toBe("Coleção local");
+    expect(inferredOldTable.tableLabel).toBe("Registros");
+    expect(legacyTableElement.type).toBe(api.DataTable);
   });
 
   it("oferece as novas superfícies e o escopo pelo entrypoint público", () => {

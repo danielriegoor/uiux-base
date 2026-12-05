@@ -3,7 +3,7 @@ import {
   ArrowUp,
   ArrowUpDown
 } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type JSX, type ReactNode } from "react";
 import {
   flexRender,
   functionalUpdate,
@@ -50,8 +50,10 @@ export type DataTableProps<TData> = {
   emptyTitle?: string;
   error?: boolean | string;
   errorTitle?: string;
+  getRowId?: DataTableRowId<TData>;
   initialPageSize?: number;
   loading?: boolean;
+  manual?: undefined;
   refreshing?: boolean;
   showToolbar?: boolean;
   pageSizeOptions?: number[];
@@ -61,10 +63,12 @@ export type DataTableProps<TData> = {
   tableDescription?: ReactNode;
   tableLabel: string;
   toolbarActions?: ReactNode;
-} & (
-  | { manual?: undefined; getRowId?: DataTableRowId<TData> }
-  | { manual: ManualDataTableOptions; getRowId: DataTableRowId<TData> }
-);
+};
+
+export type ManualDataTableProps<TData> = Omit<DataTableProps<TData>, "getRowId" | "manual"> & {
+  getRowId: DataTableRowId<TData>;
+  manual: ManualDataTableOptions;
+};
 
 function RowActionsCell<TData>({ row, table }: CellContext<TData, unknown>) {
   const meta = table.options.meta as Pick<DataTableProps<TData>, "renderRowActions"> | undefined;
@@ -83,6 +87,8 @@ function SortIndicator({ direction }: { direction: false | "asc" | "desc" }) {
   return <ArrowUpDown aria-hidden="true" className="h-3.5 w-3.5" />;
 }
 
+export function DataTable<TData>(props: ManualDataTableProps<TData>): JSX.Element;
+export function DataTable<TData>(props: DataTableProps<TData>): JSX.Element;
 export function DataTable<TData>({
   className,
   columns,
@@ -104,7 +110,7 @@ export function DataTable<TData>({
   tableDescription,
   tableLabel,
   toolbarActions
-}: DataTableProps<TData>) {
+}: DataTableProps<TData> | ManualDataTableProps<TData>) {
   const [clientSorting, setClientSorting] = useState<SortingState>([]);
   const [clientFilter, setClientFilter] = useState("");
   const [clientPagination, setClientPagination] = useState<PaginationState>({

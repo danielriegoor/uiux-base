@@ -1,8 +1,9 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-import { DataTable, type DataTableState } from "./DataTable";
+import type { ComponentProps } from "react";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import { DataTable, type DataTableProps, type DataTableState, type ManualDataTableProps } from "./DataTable";
 
 const rows = [{ id: "b", name: "Beta" }, { id: "a", name: "Alfa" }];
 type Row = typeof rows[number];
@@ -16,6 +17,20 @@ const state: DataTableState = {
 };
 
 describe("DataTable manual", () => {
+  it("preserva a inferência legada e exige identidade e paginação no overload manual", () => {
+    const legacyProps = { columns, data: rows, tableLabel: "Consulta" };
+    const manual = { state, onStateChange: vi.fn() };
+    expectTypeOf<ComponentProps<typeof DataTable<Row>>>().toEqualTypeOf<DataTableProps<Row>>();
+    expectTypeOf(DataTable<Row>).toBeCallableWith(legacyProps);
+    expectTypeOf(DataTable<Row>).toBeCallableWith({
+      ...legacyProps, getRowId, manual: { ...manual, hasNext: false }
+    } satisfies ManualDataTableProps<Row>);
+    // @ts-expect-error O modo manual exige um identificador estável por linha.
+    expectTypeOf(DataTable<Row>).toBeCallableWith({ ...legacyProps, manual: { ...manual, totalRows: 2 } });
+    // @ts-expect-error O modo manual exige totalRows ou hasNext.
+    expectTypeOf(DataTable<Row>).toBeCallableWith({ ...legacyProps, getRowId, manual });
+  });
+
   it("exibe a página na ordem do adapter sem aplicar filtros, sort ou paginação locais", () => {
     render(
       <DataTable

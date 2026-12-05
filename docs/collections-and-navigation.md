@@ -9,6 +9,11 @@ DataTable continua em modo client quando manual é omitido: busca, ordenação e
 paginação ocorrem nos dados fornecidos. Esse modo serve a uma coleção local
 completa, não a uma página já processada por uma API.
 
+DataTableProps continua sendo um objeto extensível por interfaces existentes;
+ComponentProps e spreads antigos permanecem client. Para anotar props do modo
+novo, use ManualDataTableProps. Overloads aceitam os dois modos e exigem stable
+ID e total/hasNext apenas no ramo manual, sem transformar o tipo legado em união.
+
 No modo manual, getRowId é obrigatório e manual contém state, onStateChange e
 totalRows ou hasNext. O state inclui pagination:{pageIndex,pageSize}, sorting e
 globalFilter. As linhas são exibidas na ordem recebida; a tabela não filtra,

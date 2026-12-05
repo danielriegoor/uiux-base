@@ -27,6 +27,7 @@ export { SubmitBar, type SubmitBarProps } from "./components/forms/SubmitBar";
 export {
   DataTable,
   type DataTableProps,
+  type ManualDataTableProps,
   type DataTableState,
   type ManualDataTableOptions
 } from "./components/data-display/DataTable";

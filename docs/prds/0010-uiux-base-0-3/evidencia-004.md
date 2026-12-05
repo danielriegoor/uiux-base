@@ -48,6 +48,15 @@ próprio planner não são selecionados. A API pública amplia aos consumidores;
 lint/build/tipos/pacote acompanham os módulos realmente alcançados. Registrar
 o resultado do hook e o SHA no ledger após execução, antes de integrar.
 
+Runtime inicial a79a53c: hook impact verde, 92 testes em27 arquivos, lint,
+builds/tipos/pacotes/publint/ATTW. A revisão seguinte reproduziu TS2312 ao
+estender DataTableProps com uma interface antiga. Corrigido preservando o objeto
+legado, ManualDataTableProps novo e overload manual primeiro/legado último.
+GREEN de interface, ComponentProps, JSX/spread e contraexemplos manuais sem ID
+ou total/hasNext; dez focais e tipos/lint verdes. O delta seleciona24 arquivos
+por impacto, sem repetir hooks independentes. Hash SHA256 de JS UI/app-kit e CSS
+UI igual antes/depois: as provas visuais continuam no mesmo runtime byte a byte.
+
 Zoom nativo foi comprovado nos checkpoints002/003; a matriz final009 amplia as
 novas composições antes de publicar. Sem teste em dispositivo físico ou backend.
 Uso: [coleções e navegação](../../collections-and-navigation.md).
