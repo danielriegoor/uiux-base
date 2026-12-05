@@ -31,7 +31,7 @@ de raio atual existe, mas as classes rounded-* dos componentes não o consomem.
 RED de consumo de tokens/defaults; tema neutro e duas marcas sintéticas,
 claro/escuro lado a lado com portais. Browser: título longo, CTA em duas linhas,
 zoom, contain/cover, foco/menu fora do clip e layout sem altura fixa. Comparar
-legacy 0.2.0; validar tokens:check, tipos/build e npm run check.
+legacy 0.2.0; validar tokens:check, tipos/build e npm run check:impact.
 Aplicar a validação transversal e o fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 

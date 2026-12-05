@@ -34,7 +34,7 @@ identidade de nicho nem instalar todas as integrações.
 
 Receitas com fixtures neutras e duas marcas; trocar tema sem reescrever
 comportamento. Comparar catálogo com exports reais; browser responsivo,
-links, Next SSR/client, tipos/build e npm run check.
+links, Next SSR/client, tipos/build e npm run check:impact.
 Aplicar a validação transversal e fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 

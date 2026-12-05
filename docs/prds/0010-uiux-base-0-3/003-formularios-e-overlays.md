@@ -30,7 +30,7 @@ política de senha ou validação de negócio.
 RED para senha sem submit, IDs/ARIA e cancel. Browser com Dialog+Select/menu,
 overlays empilhados, Escape/foco/restauração de scroll; teclado, texto longo,
 320px, viewport baixo e zoom. Contraste medido, axe representativo, suítes
-focais, tipos/build e npm run check.
+focais, tipos/build e npm run check:impact.
 Aplicar a validação transversal e o fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 

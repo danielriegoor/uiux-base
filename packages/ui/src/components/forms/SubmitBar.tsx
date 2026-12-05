@@ -4,7 +4,9 @@ import { Button } from "../ui/button";
 
 export type SubmitBarProps = {
   submitLabel?: string;
+  /** Usar este rótulo sem onCancel é legado e mantém um botão sem ação própria. */
   cancelLabel?: string;
+  onCancel?: () => void;
   extraActions?: ReactNode;
   isSubmitting?: boolean;
   className?: string;
@@ -15,8 +17,11 @@ export function SubmitBar({
   className,
   extraActions,
   isSubmitting = false,
+  onCancel,
   submitLabel = "Salvar"
 }: SubmitBarProps) {
+  const cancelText = cancelLabel ?? (onCancel ? "Cancelar" : undefined);
+
   return (
     <div
       className={cn(
@@ -26,9 +31,9 @@ export function SubmitBar({
     >
       <div>{extraActions}</div>
       <div className="flex flex-col-reverse gap-2 sm:flex-row">
-        {cancelLabel ? (
-          <Button type="button" variant="outline">
-            {cancelLabel}
+        {cancelText ? (
+          <Button onClick={onCancel} type="button" variant="outline">
+            {cancelText}
           </Button>
         ) : null}
         <Button disabled={isSubmitting} type="submit">

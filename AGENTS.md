@@ -43,8 +43,15 @@
 ## Validacao
 
 - Antes de editar, revisar `git status --short`, `git diff --stat` e `git diff` do escopo.
+- Antes de commits/pushes, conferir os hooks e executar `npm run hooks:install`
+  quando não configurados. Não substituir hooks alheios nem usar `--no-verify`.
 - Antes de publicar, repetir `git status --short`, `git diff --stat` e `git diff`.
-- Quando scripts existirem, rode lint, testes e build antes de finalizar cada fatia.
+- Em cada fatia, use `npm run check:impact` e registre arquivos, motivos e checks
+  selecionados. Rode lint, tipos, testes e build do escopo afetado. Nao execute
+  suites sem impacto apenas por rotina e nao burle hooks ou reduza assertions.
+- Mudancas de politica/hooks/CI, dependencias, build ou impacto desconhecido usam
+  fallback conservador. `npm run check` e o gate integral de release continuam
+  obrigatorios quando selecionados; o candidato final passa o gate completo.
 - Para mudancas visuais, validar responsividade em 375px, 768px, 1024px e desktop.
 
 ## Documentacao

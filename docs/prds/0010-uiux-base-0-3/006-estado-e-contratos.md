@@ -31,7 +31,7 @@ sintéticos executáveis, sem importar backend ou SDKs de produto.
 
 Promises controladas, troca de escopo, resposta fora de ordem, reset/unmount,
 edição durante save, 409, timeout após possível commit e replay idêntico/alterado
-no adapter. RED/GREEN, comportamento, tipos/build e npm run check.
+no adapter. RED/GREEN, comportamento, tipos/build e npm run check:impact.
 Provar que exemplos não usam endpoint/credencial nem envio real.
 Aplicar a validação transversal e fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.

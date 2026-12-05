@@ -1,6 +1,6 @@
 # uiux-base 0.3.0 — mapa de execução
 
-Data: 2026-12-04. Estado: planejamento; implementação não iniciada.
+Data: 2026-12-04. Estado: implementação sequencial autorizada, com checkpoints.
 Destino: `danielriegoor/uiux-base`, branch canônica `main`.
 Base: `bfa3c5aca50a2e87ba18384a5101dd0d88eb2254`, release `v0.2.0`.
 Branch deste planejamento: `codex/uiux-0-3-plan`.
@@ -11,7 +11,7 @@ Evoluir a biblioteca em um catálogo modular de capacidades e receitas para apps
 operacionais, landing pages, catálogos e experiências de mídia. Composição,
 comportamento e identidade são eixos independentes: nicho não determina estética.
 O consumidor escolhe os módulos; marca, conteúdo, dados e negócio permanecem nele.
-A versão alvo é **0.3.0**, não 3.0.0. Nenhuma versão muda nesta etapa documental.
+A versão alvo é **0.3.0**, não 3.0.0. Versões só mudam na preparação da release.
 
 A nova recriação/refactor da RiegosDev na LP Store está fora das fontes adotáveis,
 exemplos, consumidores de validação e pré-requisitos desta trilha. Ela será um
@@ -52,7 +52,9 @@ apps de exemplo -> API pública e adapters pertencentes ao exemplo
 ## Ordem e prontidão
 
 O mapa orienta a execução; não é uma PRD implementável. A matriz contém origem,
-contrato, destino e prova por capacidade. Não executar todas as fatias juntas.
+contrato, destino e prova por capacidade. Executar até a conclusão, uma fatia por
+vez, com validação e checkpoint antes de avançar. O pedido de 04/12 autorizou
+todos os slices, respeitando hooks e testes por impacto.
 
 | PRD | Objetivo | Branch | Estado inicial / gate |
 | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ contrato, destino e prova por capacidade. Não executar todas as fatias juntas.
 | [009](009-qa-e-preparo-release.md) | Compatibilidade, QA e candidato npm | `codex/uiux-03-009-release` | blocked: 008 não concluída |
 | [010](010-publicacao-npm.md) | Publicação autorizada e readback npm | `codex/uiux-03-010-publish` | blocked: 009 + autorização nominal da publicação |
 
-Todos os estados acima são de planejamento. Concluir significa implementar,
+Os estados são atualizados a cada checkpoint. Concluir significa implementar,
 validar, revisar, integrar e provar paridade; escrever uma PRD não a implementa.
 O fechamento da 009 pode deixar a 010 bloqueada pela autorização de publicação.
 
@@ -81,8 +83,11 @@ O fechamento da 009 pode deixar a 010 bloqueada pela autorização de publicaç�
    visual podem ser delegadas em leitura com escopo e aceite explícitos.
 3. TDD real React/DOM: RED causal, implementação mínima, GREEN e suíte afetada.
    Usar Vitest/jsdom/Testing Library/jest-dom/user-event já adotados.
-4. Validar tipos/build/exports conforme o risco. Em fatias runtime, rodar
-   `npm run check` no candidato completo. Browser prova layout; jsdom não prova
+4. Validar tipos/build/exports conforme o risco. Rodar `npm run check:impact`,
+   registrar diff, motivos e seleção; a instrução de 04/12 substitui a repetição
+   automática do gate completo em cada slice. Mudanças de política/hooks/CI,
+   dependências/build e impacto desconhecido são conservadoras. A 009 e o
+   workflow de publicação mantêm o gate completo de release. Browser prova layout; jsdom não prova
    clipping, contraste, gesto físico ou dimensões. Registrar limites honestos.
 5. Revisar diff, segredos, neutralidade, dependências e regressão dos consumidores.
    Usar skills pertinentes: neo-matrix-codigo, ui-ux-pro-max, vite,
@@ -96,9 +101,11 @@ O fechamento da 009 pode deixar a 010 bloqueada pela autorização de publicaç�
    blocked com motivo. Se o PR não integrar, não alegar conclusão canônica.
    Exceção 010: publicar candidato M já integrado pela 009; somente após readback
    preparar e integrar o fechamento documental completed, sem alterar a tag/M.
-8. Este documento não concede autorização externa. O pedido que executar cada
-   fatia define o ciclo Git. A autorização atual cobre o planejamento e seu Git;
-   não cobre implementação nem publicação npm. Nunca ignorar hooks ou checks.
+8. Este documento não concede autorização externa por si só. Nesta sessão,
+   Daniel autorizou executar todos os slices até a conclusão da 0.3.0, com
+   checkpoints, testes por impacto e hooks. Manter o ciclo Git por slice e
+   vincular a publicação 0.3.0 ao candidato M que passar os gates finais; não
+   publicar outro alvo nem operar consumidores. Nunca ignorar hooks ou checks.
 
 ## Validação transversal
 
@@ -135,4 +142,4 @@ no workflow congelado antes da publicação; main posterior não altera esse wor
   [uso](../../template-usage.md), [QA atual](../../qa-matrix.md),
   [PRD 0007](../0007-reset-mvp-npm.md), [PRD 0009](../0009-navegacao-e-tema.md).
 
-Próxima ação após integrar este planejamento: executar somente a PRD 001.
+Execução e provas por slice: [checkpoints](checkpoints-implementacao.md).

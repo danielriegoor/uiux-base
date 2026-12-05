@@ -94,6 +94,21 @@ O gate `npm run check` executa lint, sincronismo dos tokens, build, typecheck,
 testes comportamentais e axe-core, build dos apps, `publint`, Are the Types
 Wrong e smokes dos tarballs em consumidores React 18 e React 19.
 
+Durante o desenvolvimento incremental, instale os hooks locais e consulte a
+seleção de validações antes de executar:
+
+```bash
+npm run hooks:install
+npm run check:impact -- --plan
+npm run check:impact
+```
+
+O planner registra diff, candidato, motivos e testes afetados. Os hooks validam
+o índice no commit e os commits enviados no push. Markdown verifica links;
+política, dependências, build e impacto desconhecido ampliam o gate. A release
+continua exigindo `npm run release:check -- v0.3.0` no candidato dessa versão.
+Não substitua hooks preexistentes nem use `--no-verify` para obter aprovação.
+
 Mudancas publicas usam Changesets:
 
 ```bash

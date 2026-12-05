@@ -33,7 +33,7 @@ Planejamento revisado; baseline 0.2.0 preservada; nenhum pré-requisito runtime 
 RED causal para cada correção, incluindo StrictMode/auto-start/overlap e sucesso/
 erro. Testar label/hint/error por acessibilidade, dois campos, wrapper composto,
 ARIA prévia, cancel por teclado sem submit e tone da tendência. Rodar suítes
-afetadas, tipos e npm run check no candidato.
+afetadas, tipos e npm run check:impact no candidato.
 Aplicar a validação transversal e o fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 
