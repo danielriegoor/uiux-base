@@ -1,6 +1,6 @@
 {
   "name": "demo",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -19,8 +19,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "7.92.0",
-    "react-router-dom": "^7.18.0",
-    "uiux-base": "0.2.0",
+    "react-router-dom": "^7.18.7",
+    "uiux-base": "0.3.0",
     "zod": "4.6.7"
   }
 }

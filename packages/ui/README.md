@@ -44,11 +44,31 @@ precisar de um controle por teclado ou toque. Tokens `--ui-*` podem ser
 sobrescritos pelo produto.
 
 `styles.css` agrega tokens, reset e componentes. Para integracao avancada,
-importe separadamente `tokens.css`, `components.css` e, se desejado,
-`reset.css`.
+importe separadamente `tokens.css`, `reset.css` (opcional) e `components.css`.
 
 Com Tailwind 4, `@import "uiux-base/tokens.css" layer(base);` permite que
 overrides declarados depois na camada `base` definam a paleta do app.
 
 O pacote nao contem regra de negocio, API, auth, billing, graficos ou schemas de
 contrato. React e React DOM sao peer dependencies.
+
+## Seleção modular
+
+ThemeScope e preset moderno são opt-in; sem configuração, os defaults legados
+permanecem. Cards compostos, Field/PasswordInput, CollectionToolbar, tabela
+remota controlada e Container/Section/SectionHeading/CardGrid/FAQ/Stepper ficam
+no core. A marca e os contratos de dados pertencem ao consumidor.
+
+`uiux-base/kanban` + `uiux-base/kanban.css` oferecem Kanban/SortableList
+controlados. Instale os peers `@dnd-kit/core`, `@dnd-kit/sortable` e
+`@dnd-kit/utilities` somente para esse módulo. `uiux-base/media` +
+`uiux-base/media.css` oferecem MediaViewer/ProgressiveVideo sem motor externo.
+Não reexporte os módulos opcionais no bootstrap se o projeto não os utiliza.
+
+O CSS opcional usa subcamadas de theme/utilities para manter a prioridade do
+core/host mesmo com lazy loading. Os estilos base continuam necessários.
+RHF/Zod, Query, Next e engines visuais não são requisitos do root.
+
+Veja o [catálogo e receitas](https://github.com/danielriegoor/uiux-base/blob/main/docs/catalog-and-recipes.md),
+o [guia Codex](https://github.com/danielriegoor/uiux-base/blob/main/docs/codex-selection.md)
+e a [receita Next](https://github.com/danielriegoor/uiux-base/blob/main/docs/next-consumer.md).

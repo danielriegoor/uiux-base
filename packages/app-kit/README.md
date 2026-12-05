@@ -22,3 +22,10 @@ renderizados por um roteador via `renderLink`. As secoes rolam sem mover a
 marca ou o rodape.
 
 Este package nao implementa auth, API, regras de negocio ou repository pattern.
+
+Na 0.3.0, os grupos podem expor disclosure controlado e manter foco/navegação
+por roteador. PortalHostProvider/usePortalHost permitem compartilhar o host
+visual do consumidor com overlays; guard visual continua sem autorizar dados.
+useAsyncState descarta resultados obsoletos e invalida execução no unmount/reset;
+isso não desfaz uma escrita persistida. Adapters de transporte, cache e regras
+de negócio continuam no app. O app-kit não importa ui nem embute seu CSS.

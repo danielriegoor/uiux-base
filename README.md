@@ -34,8 +34,8 @@ Para controle fino do CSS, substitua o import completo por entradas opt-in:
 
 ```tsx
 import "uiux-base/tokens.css";
-import "uiux-base/components.css";
 import "uiux-base/reset.css"; // opcional: reset global e reduced motion
+import "uiux-base/components.css";
 ```
 
 `styles.css` continua sendo o caminho recomendado no MVP e agrega as tres
@@ -54,7 +54,7 @@ aceita uma lista simples em `items` ou secoes nomeadas em `groups`. Para
 integrar um roteador, forneca os links pelo `renderLink`; o drawer mobile
 fecha depois que o link trata o clique.
 
-## Escopo do MVP
+## Capacidades modulares
 
 - primitives acessiveis baseadas em Radix UI;
 - formularios, feedback, KPI, status e tabela generica;
@@ -63,6 +63,23 @@ fecha depois que o link trata o clique.
 - React 18 e 19 como peers validados; React Router somente nos apps de exemplo;
 - Vitest, jsdom e Testing Library para testes comportamentais;
 - pacote ESM com tipos TypeScript e CSS compilado.
+
+ThemeScope, preset moderno, cards compostos, MediaFrame, campos, overlays e seis
+composições de página são aditivos. A entrada root preserva os defaults legados.
+Kanban e mídia usam entradas e CSS próprios:
+
+```tsx
+import { Kanban } from "uiux-base/kanban";
+import "uiux-base/kanban.css";
+// Instale os peers dnd-kit somente se usar Kanban/SortableList.
+
+import { MediaViewer, ProgressiveVideo } from "uiux-base/media";
+import "uiux-base/media.css";
+```
+
+Não agregue essas entradas ao bootstrap se a tarefa não as utiliza. Formulários
+RHF/Zod, cache Query e Next são receitas do consumidor, sem dependências novas
+obrigatórias no core. Tema, dados e regras do produto pertencem ao app.
 
 Ficam fora do pacote: backend, auth real, billing, cliente HTTP, repository
 pattern, espelhos de DTO, Zod por padrao e graficos. Esses itens pertencem ao
@@ -86,7 +103,9 @@ vem do pacote.
 
 ## Desenvolvimento deste repo
 
-Requisitos: Node.js 20.19+ e npm 11+.
+Requisitos do desenvolvimento deste monorepo: Node.js 24.15+ e npm 12.2.3.
+As ferramentas de release/verificação ficam na raiz privada; não são dependências
+dos dois pacotes React distribuídos.
 
 ```bash
 npm ci
@@ -124,6 +143,9 @@ npm run version:packages
 A publicacao ocorre pelo workflow `publish.yml` ao publicar uma GitHub Release.
 Os dois packages usam trusted publishing OIDC, sem token npm persistente, e
 geram provenance automaticamente.
+O [procedimento da release](docs/release.md) vincula a publicação aos tarballs
+aprovados do CI e descreve readback e recuperação. O atalho privado incondicional
+`publish:packages` foi retirado; use esse procedimento.
 
 ## Estrutura
 

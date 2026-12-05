@@ -5,35 +5,101 @@ on:
     types:
       - published
 
+concurrency:
+  group: npm-release-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
+  actions: read
   contents: read
   id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Checkout release tag
-        uses: actions/checkout@v7
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
 
       - name: Setup Node and npm registry
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 24
+          node-version: 24.16.0
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
-      - name: Use trusted-publishing compatible npm
-        run: npm install --global npm@11.15.0
+      - name: Verify tag checkout
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          {
+            printf 'RELEASE_ARTIFACT_ZIP=%s/uiux-release-approved.zip\n' "$RUNNER_TEMP"
+            printf 'RELEASE_NPM_CLI=%s/uiux-release-npm/node_modules/npm/bin/npm-cli.js\n' "$RUNNER_TEMP"
+          } >> "$GITHUB_ENV"
 
-      - name: Install
-        run: npm ci
+      - name: Install release tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/uiux-release-npm" --no-audit --no-fund npm@12.2.3
+          printf '%s\n' "$RUNNER_TEMP/uiux-release-npm/node_modules/.bin" >> "$GITHUB_PATH"
+          node "$RELEASE_NPM_CLI" ci
+
+      - name: Verify exact approved artifact and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-publish.mjs resolve "$RELEASE_ARTIFACT_ZIP"
 
       - name: Verify release
         run: npm run release:check -- "$GITHUB_REF_NAME"
 
-      - name: Publish app-kit
-        run: npm publish --workspace uiux-base-app-kit --access public --provenance
+      - name: Plan recovery and app-kit publication
+        id: app-kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-publish.mjs plan-app-kit "$RELEASE_ARTIFACT_ZIP"
 
-      - name: Publish ui package
-        run: npm publish --workspace uiux-base --access public --provenance
+      - name: Record immutable app-kit intent
+        if: steps.app-kit.outputs.reserve == 'true'
+        id: app-kit-intent
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.app-kit.outputs.name }}
+          path: ${{ steps.app-kit.outputs.path }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Publish and reconcile app-kit
+        if: steps.app-kit.outputs.reserve == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_INTENT_ID: ${{ steps.app-kit-intent.outputs.artifact-id }}
+          RELEASE_INTENT_DIGEST: ${{ steps.app-kit-intent.outputs.artifact-digest }}
+        run: node scripts/release-publish.mjs write-app-kit "$RELEASE_ARTIFACT_ZIP"
+
+      - name: Verify app-kit and plan UI publication
+        id: ui
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-publish.mjs plan-ui "$RELEASE_ARTIFACT_ZIP"
+
+      - name: Record immutable UI intent
+        if: steps.ui.outputs.reserve == 'true'
+        id: ui-intent
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.ui.outputs.name }}
+          path: ${{ steps.ui.outputs.path }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Publish and reconcile UI
+        if: steps.ui.outputs.reserve == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_INTENT_ID: ${{ steps.ui-intent.outputs.artifact-id }}
+          RELEASE_INTENT_DIGEST: ${{ steps.ui-intent.outputs.artifact-digest }}
+        run: node scripts/release-publish.mjs write-ui "$RELEASE_ARTIFACT_ZIP"

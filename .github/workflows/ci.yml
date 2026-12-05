@@ -6,26 +6,49 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 24
+          node-version: 24.16.0
           cache: npm
 
+      - name: Identify version promotion on main
+        id: candidate
+        if: github.event_name == 'push'
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ ! "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$PUSH_BEFORE:package.json" 2>/dev/null; then
+            exit 0
+          fi
+          previous="$(git show "$PUSH_BEFORE:package.json" | node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).version')"
+          version="$(node -p 'require("./package.json").version')"
+          if [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] && [[ "$previous" != "$version" ]]; then
+            printf 'tag=v%s\n' "$version" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install
-        run: npm ci
+        run: |
+          npm install --prefix "$RUNNER_TEMP/uiux-release-npm" --no-audit --no-fund npm@12.2.3
+          printf '%s\n' "$RUNNER_TEMP/uiux-release-npm/node_modules/.bin" >> "$GITHUB_PATH"
+          node "$RUNNER_TEMP/uiux-release-npm/node_modules/npm/bin/npm-cli.js" ci
 
       - name: Verify changed workspaces and package boundaries
+        if: steps.candidate.outputs.tag == ''
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -37,3 +60,45 @@ jobs:
           else
             npm run check:impact -- --base "$PUSH_BEFORE" --head "$PUSH_HEAD"
           fi
+
+      - name: Verify release candidate
+        if: steps.candidate.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.candidate.outputs.tag }}
+        run: npm run release:check -- "$RELEASE_TAG"
+
+      - name: Pack approved release bytes
+        if: steps.candidate.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.candidate.outputs.tag }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/release-artifact.mjs "$RUNNER_TEMP/uiux-release-approved" "$RELEASE_TAG" \
+            "$RUNNER_TEMP/uiux-release-npm/node_modules/npm/bin/npm-cli.js"
+
+      - name: Verify the approved tarballs in clean consumers
+        if: steps.candidate.outputs.tag != ''
+        run: npm run check:package -- --tarballs-dir "$RUNNER_TEMP/uiux-release-approved"
+
+      - name: Upload approved tarballs and manifest
+        if: steps.candidate.outputs.tag != ''
+        id: approved
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/uiux-release-approved/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Record the release artifact pin
+        if: steps.candidate.outputs.tag != ''
+        env:
+          ARTIFACT_ID: ${{ steps.approved.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.approved.outputs.artifact-digest }}
+        run: |
+          {
+            printf 'SHA do candidato: `%s`\n\n' "$GITHUB_SHA"
+            printf '```text\n<!-- uiux-release-artifact run=%s attempt=%s artifact=%s sha256=%s -->\n```\n' \
+              "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$ARTIFACT_ID" "$ARTIFACT_DIGEST"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -69,6 +69,12 @@ testado produz HTML real e funciona com JavaScript desligado antes da hidrataç�
 Informações essenciais ficam em headings, parágrafos, listas e FAQ, com mídia
 reservando dimensões. Movimento reduzido não remove conteúdo ou ações.
 
+O bootstrap do demo resolve uma chegada direta com fragmento cujo alvo chega
+pela rota lazy: espera o título, rola sem animação e move o foco somente se o
+usuário ainda não interagiu. O trabalho termina na primeira resolução, mudança
+de URL ou interação. POP e reload preservam a restauração nativa. Esse adapter
+pertence ao consumidor, sem API de roteamento nova na biblioteca.
+
 ## Contratos das composições
 
 `Container` e `Section` aceitam props HTML. A seção é nomeada pelo consumidor,

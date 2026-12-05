@@ -1,6 +1,8 @@
 # PRD 010 — Publicação npm autorizada
 
-Status: **blocked: 009 não concluída; candidato final ainda não verificado**. Implementação: não iniciada.
+Status: **ready for execution após integrar009 e validar M/artefato/CI**.
+Publicação: não iniciada. A autorização condicional do chat cobre0.3.0 nesse M;
+se os gates falharem, permanece bloqueada sem gatilho de Release.
 Branch: `codex/uiux-03-010-publish`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

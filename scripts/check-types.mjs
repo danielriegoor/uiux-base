@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import process from "node:process";
 import { spawnSync } from "node:child_process";
+import { parseNpmPack } from "./package-npm-pack.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const attw = resolve(root, "node_modules/@arethetypeswrong/cli/dist/index.js");
@@ -55,7 +56,7 @@ try {
       throw new Error(result.stderr || `Falha ao empacotar ${directory}`);
     }
 
-    const [{ filename }] = JSON.parse(result.stdout);
+    const { filename } = parseNpmPack(result.stdout);
     run(process.execPath, [
       attw,
       join(tempDirectory, filename),

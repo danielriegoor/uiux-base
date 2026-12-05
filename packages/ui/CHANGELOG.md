@@ -1,5 +1,26 @@
 # uiux-base
 
+## 0.3.0
+
+### Minor Changes
+
+- 54c0eaa: Evolui a base neutra preservando API e aparência legadas da 0.2.0. Adiciona
+  ThemeScope e preset moderno opt-in, tokens semânticos, cards compostos, MediaFrame,
+  campos e retorno de foco acessíveis, coleções/tabela remota controlada, navegação
+  e seis composições de página. Corrige estado assíncrono obsoleto e contratos de
+  campos, cancelamento e tendências sem levar regras de negócio ao core.
+
+  Oferece Kanban/ordenação e mídia/gestos em entradas e CSS opt-in. Peers DnD são
+  opcionais; root não carrega esses módulos. CSS opcional respeita a precedência
+  do core/host, inclusive em lazy loading. Receitas de estado, formulários, Next e
+  quatro composições por tarefa ficam nos exemplos/consumidores, sem impor marca,
+  cliente HTTP, cache, persistência ou motor visual à biblioteca.
+
+### Patch Changes
+
+- Updated dependencies [54c0eaa]
+  - uiux-base-app-kit@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
