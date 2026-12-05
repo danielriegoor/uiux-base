@@ -1,6 +1,7 @@
 # PRD 006 — Receitas de estado e contratos
 
-Status: **ready for execution após merge da 005**. Implementação: não iniciada.
+Status: **completed após merge deste checkpoint**. Código/QA/review locais concluídos;
+hooks, CI e paridade são gates obrigatórios do fechamento. [Evidência](evidencia-006.md).
 Branch: `codex/uiux-03-006-state`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo
@@ -21,6 +22,9 @@ sintéticos executáveis, sem importar backend ou SDKs de produto.
 - Autosave serializado/revisão esperada; editar durante save preserva dirty.
   Undo/redo só do documento, agrupamento/reset por recurso. Restaurar cria outra
   versão no adapter; salvar/renderizar/publicar são ações distintas.
+- Rascunho/histórico são isolados por chave e permanecem na sessão ao alternar
+  recurso. Sem descarte silencioso: A(saveV1)→editarV2→B→A preserva V2 dirty,
+  inclusive quando o ACK chega com A desmontado. Revisão/status não entram no undo.
 - validation-error, conflict (409), error e uncertain separados. Abortar fetch não
   cancela commit. Sem retry automático de mutação/publicação; reusar intenção só
   com comando idêntico e replay garantido pelo backend.

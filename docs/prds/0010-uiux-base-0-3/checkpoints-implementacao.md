@@ -21,9 +21,9 @@ Não reutilizar prova de outro candidato nem testar substituto não staged.
 | 002 Tokens, Card e scopes | completed | [RED/GREEN e browser](evidencia-002.md); 11 viewports, zoom nativo 200%, 8 comparações registry, 15 sombras; hook full: 79 React +12 planner; CI PR/main verde | PR #13; main 54c0eaaca74618e4012c2cf6282899588522ad7d; review H3f8c30a, paridade e limpeza comprovadas |
 | 003 Formulários e overlays | completed | [RED/GREEN e limites](evidencia-003.md); core35focais +demo6; Chrome6viewports/zoom200/axe/contraste, stack/foco; full96React+12planner; CI PR verde | PR #14; main6168345ef8aa516226e20cf6616a9701404899fc; H4b742ae, paridade e limpeza comprovadas |
 | 004 Operação e coleções | completed | [RED/GREEN](evidencia-004.md); browser8viewports/probe; impact92/27 inicial,85/24 fix,93/27 push; CI PR verde | PR #15; mainf33ad42537d9146e886e6ec5bc7516c474eb61eb; He73f3d1, paridade e limpeza comprovadas |
-| 005 Kanban e ordenação | completed após merge deste checkpoint | [Isolamento e RED/GREEN](evidencia-005.md); core21/planner19 focais, Lab3/guard2; dois Chrome10/10+12layouts;4consumidores18/19; full obrigatório por build/política | fbfdfac +fix revalidação/policy; PR/review/CI/paridade no fechamento GitHub |
-| 006 Estado e contratos | ready após merge 005 | Query/reducer, contratos e REDs adversariais preparados em leitura | pendente |
-| 007 Mídia e gestos | aguardando 006 | pendente | pendente |
+| 005 Kanban e ordenação | completed | [Isolamento e RED/GREEN](evidencia-005.md); core21/planner19, Lab3/guard2; Chrome2x10/10+12layouts;4consumidores18/19; hooks full139React+19planner verdes | PR #16; H e5cfc765a3d8ecb6064406203ca7642bab4610c6; M996906d90ab4ceeac746b05bbef3927544a3ae19; CI PR verde, paridade/limpeza comprovadas |
+| 006 Estado e contratos | completed após merge deste checkpoint | [Evidência](evidencia-006.md): core23, UI7+retry1, guard5/rota1; Chrome10+retry/zoom200; grafo/rede compilados verdes; Query só demo | branch codex/uiux-03-006-state; hooks/review/CI/paridade no fechamento |
+| 007 Mídia e gestos | ready após merge006 | critérios preparados, sem implementação antecipada | pendente |
 | 008 Catálogo e receitas | aguardando 007 | pendente | pendente |
 | 009 QA e candidato 0.3.0 | aguardando 008 | gate integral reservado ao candidato final | pendente |
 | 010 npm e readback | aguardando 009 | publicar apenas candidato verificado | pendente |

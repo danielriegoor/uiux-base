@@ -1,6 +1,6 @@
 # PRD 007 — Mídia progressiva e gestos
 
-Status: **blocked: 006 não concluída**. Implementação: não iniciada.
+Status: **ready for execution após merge da 006**. Implementação: não iniciada.
 Branch: `codex/uiux-03-007-media`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

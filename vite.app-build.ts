@@ -26,6 +26,11 @@ export const appBuildOptions = {
             priority: 26
           },
           {
+            name: "vendor-query",
+            test: /node_modules[\\/]@tanstack[\\/](react-query|query-core)[\\/]/,
+            priority: 26
+          },
+          {
             name: "vendor-radix",
             test: /node_modules[\\/]@radix-ui[\\/]/,
             priority: 20

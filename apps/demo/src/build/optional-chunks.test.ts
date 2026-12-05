@@ -21,4 +21,18 @@ describe("carga opcional do demo compilado", () => {
     expect(() => assertOptionalFeatureChunks(graph)).not.toThrow();
     expect(() => assertOptionalFeatureChunks([{ ...entry, imports: ["kanban-vendor.js"] }, ...graph.slice(1)])).toThrow(/inicial/);
   });
+
+  it.each(["react-query", "query-core"])("recusa %s no carregamento inicial e no formulário", (dependency) => {
+    const query = { fileName: "query.js", imports: [], moduleIds: [`/node_modules/@tanstack/${dependency}/index.js`] };
+    expect(() => assertOptionalFeatureChunks([{ ...entry, imports: [query.fileName] }, query])).toThrow(/inicial/);
+    expect(() => assertOptionalFeatureChunks([entry, { ...forms, imports: [query.fileName] }, query])).toThrow(/formulário.*Query/);
+  });
+
+  it("isola a receita de estado dos adapters de formulário e Kanban", () => {
+    const state = { fileName: "state.js", imports: ["state-vendor.js"], moduleIds: ["/src/patterns/state/StateLab.tsx"] };
+    const query = { fileName: "state-vendor.js", imports: [], moduleIds: ["/node_modules/@tanstack/react-query/index.js"] };
+    expect(() => assertOptionalFeatureChunks([entry, state, query])).not.toThrow();
+    expect(() => assertOptionalFeatureChunks([entry, { ...kanban, imports: [query.fileName] }, query])).toThrow(/Kanban.*Query/);
+    expect(() => assertOptionalFeatureChunks([entry, { ...state, imports: [shared.fileName] }, shared])).toThrow(/estado.*feature/);
+  });
 });

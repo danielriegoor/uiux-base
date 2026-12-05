@@ -4,6 +4,15 @@ import { describe, expect, it } from "vitest";
 import { App } from "./App";
 
 describe("demo app", () => {
+  it("oferece a receita de estado em uma rota própria carregada sob demanda", async () => {
+    window.history.pushState({}, "", "/components");
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("link", { name: "Estado e contratos" }));
+    expect(await screen.findByRole("heading", { name: "Estado e contratos" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/patterns/state");
+  });
+
   it("abre a vitrine em componentes e navega para forms e feedback", async () => {
     window.history.pushState({}, "", "/components");
 

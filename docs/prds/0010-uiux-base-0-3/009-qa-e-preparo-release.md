@@ -58,6 +58,17 @@ do lint. Revisar/corrigir versões compatíveis no preparo de release, repetir
 audit completo e omit=dev, e registrar o resultado. Isso não constitui prova
 de exploração nem muda o escopo dos projetos consumidores.
 
+Read-only atualizado durante006: audit completo12 findings (1critical,2high,
+9moderate), incluindo cross-spawn7.0.6 no tooling Windows, Router7.18.4 nos
+apps e minimatch10.2.6 na cadeia de lint. O resumo automático da instalação do
+workspace mostrou só2high; não representa o audit integral. Query não aparece
+nesses advisories. Fontes oficiais: [cross-spawn](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f),
+[minimatch](https://github.com/isaacs/minimatch/security/advisories/GHSA-c859-jr93-m5j4),
+[Router](https://github.com/remix-run/react-router/security/advisories/GHSA-2rq8-3rm6-2w8f).
+Revalidar versões/remediação compatível na009 (cross-spawn latest é major8;
+não atualizar major às cegas; avaliar ramo corrigido7.1.1 e requisitos dos pais).
+Artefato local TEMP/uiux-006-audit.json; nenhum autofix aplicado na006.
+
 Changesets não alinha automaticamente todos os manifests. Registry não aceita
 substituir versão. Gate vermelho bloqueia 010; não contornar assertions/hooks
 nem publicar para tentar descobrir incompatibilidade.
