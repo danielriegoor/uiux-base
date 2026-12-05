@@ -80,9 +80,11 @@ const appMetadata = createAppMetadata({
 });
 
 const FormsLab = lazy(() => import("./patterns/forms/FormsLab").then((module) => ({ default: module.FormsLab })));
+const CollectionsLab = lazy(() => import("./patterns/collections/CollectionsLab").then((module) => ({ default: module.CollectionsLab })));
 
-const navigation: { label: string; items: NavigationItemInput[] }[] = [
+const navigation: { id: string; label: string; items: NavigationItemInput[] }[] = [
   {
+    id: "library",
     label: "Biblioteca",
     items: [
       { href: "/components", label: "Components" },
@@ -93,10 +95,12 @@ const navigation: { label: string; items: NavigationItemInput[] }[] = [
     ]
   },
   {
+    id: "patterns",
     label: "Padroes de app",
     items: [
       { href: "/patterns/dashboard-shell", label: "Dashboard shell" },
       { href: "/patterns/forms", label: "Forms and overlays" },
+      { href: "/patterns/collections", label: "Collections and Inbox" },
       { href: "/patterns/states", label: "States" }
     ]
   }
@@ -393,8 +397,13 @@ function StatesPage() {
 function DemoShell() {
   const location = useLocation();
   const [theme, setTheme] = useState<ThemeToggleProps["theme"]>("light");
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ library: true, patterns: true });
   const groups = navigation.map((group) => ({
     label: group.label,
+    disclosure: {
+      expanded: expandedGroups[group.id] ?? true,
+      onExpandedChange: (expanded: boolean) => setExpandedGroups((current) => ({ ...current, [group.id]: expanded }))
+    },
     items: createRouteNav(group.items, location.pathname)
   }));
 
@@ -458,6 +467,7 @@ function DemoShell() {
         />
         <Route element={<DashboardShellPage />} path="/patterns/dashboard-shell" />
         <Route element={<Suspense fallback={<LoadingState title="Carregando formulário" />}><DashboardContent title="Formulários e overlays" description="Controles acessíveis e adapters apenas no consumidor."><FormsLab /></DashboardContent></Suspense>} path="/patterns/forms" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando coleções" />}><DashboardContent title="Coleções e Inbox" description="Tabela remota controlada, filtros na URL e conversa sintética."><CollectionsLab /></DashboardContent></Suspense>} path="/patterns/collections" />
         <Route element={<StatesPage />} path="/patterns/states" />
         <Route element={<Navigate replace to="/components" />} path="*" />
       </Routes>

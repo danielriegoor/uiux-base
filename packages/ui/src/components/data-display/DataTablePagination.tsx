@@ -6,17 +6,20 @@ import { cn } from "../../lib/cn";
 export type DataTablePaginationProps<TData> = {
   className?: string;
   pageSizeOptions?: number[];
+  pageInfo?: { pageCount?: number; hasNext: boolean };
   table: Table<TData>;
 };
 
 export function DataTablePagination<TData>({
   className,
+  pageInfo,
   pageSizeOptions = [10, 25, 50],
   table
 }: DataTablePaginationProps<TData>) {
   const pageIndex = table.getState().pagination.pageIndex;
   const pageSize = table.getState().pagination.pageSize;
-  const pageCount = Math.max(table.getPageCount(), 1);
+  const pageCount = pageInfo ? pageInfo.pageCount : table.getPageCount();
+  const sizes = pageSizeOptions.includes(pageSize) ? pageSizeOptions : [pageSize, ...pageSizeOptions];
 
   return (
     <div
@@ -26,7 +29,7 @@ export function DataTablePagination<TData>({
       )}
     >
       <p className="text-sm text-[var(--ui-text-muted)]">
-        Pagina {pageIndex + 1} de {pageCount}
+        Pagina {pageIndex + 1}{pageCount === undefined ? null : " de " + Math.max(pageCount, 1)}
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -36,12 +39,11 @@ export function DataTablePagination<TData>({
             aria-label="Linhas por pagina"
             className="h-[var(--ui-size-control,calc(var(--spacing,0.25rem)*9))] rounded-[var(--ui-radius-control,var(--radius-md,var(--ui-legacy-radius-control,0.375rem)))] border border-[color:var(--ui-border-control,var(--ui-border-strong))] bg-[var(--ui-surface-panel)] px-2 text-sm text-[var(--ui-text-strong)] ui-elevation-surface shadow-[shadow:var(--ui-shadow-surface,var(--ui-legacy-shadow-surface-local,var(--shadow-sm,var(--ui-legacy-shadow-surface))))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)]"
             onChange={(event) => {
-              table.setPageSize(Number(event.target.value));
-              table.setPageIndex(0);
+              table.setPagination({ pageIndex: 0, pageSize: Number(event.target.value) });
             }}
             value={pageSize}
           >
-            {pageSizeOptions.map((option) => (
+            {sizes.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -62,7 +64,7 @@ export function DataTablePagination<TData>({
             Pagina anterior
           </Button>
           <Button
-            disabled={!table.getCanNextPage()}
+            disabled={!(pageInfo?.hasNext ?? table.getCanNextPage())}
             onClick={() => {
               table.nextPage();
             }}

@@ -1,6 +1,6 @@
 # PRD 004 — Operação, coleções e navegação
 
-Status: **ready for execution após merge da 003**. Implementação: não iniciada.
+Status: **in progress**. Iniciada após integração e paridade da 003.
 Branch: `codex/uiux-03-004-collections`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo
