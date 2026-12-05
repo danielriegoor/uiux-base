@@ -30,7 +30,7 @@ export function KpiCard({
   return (
     <article
       className={cn(
-        "box-border min-w-0 rounded-lg border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-4 shadow-sm",
+        "box-border min-w-0 rounded-[var(--ui-radius-surface,var(--radius-lg,var(--ui-legacy-radius-surface,0.5rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-[var(--ui-space-surface,calc(var(--spacing,0.25rem)*4))] ui-elevation-surface shadow-[shadow:var(--ui-shadow-surface,var(--ui-legacy-shadow-surface-local,var(--shadow-sm,var(--ui-legacy-shadow-surface))))]",
         className
       )}
     >
@@ -47,7 +47,7 @@ export function KpiCard({
               <span>{trendLabels[trendTone]} ·</span> <span>{trend}</span>
             </StatusBadge>
           ) : (
-            <p className="rounded-full bg-[var(--ui-success-surface)] px-2 py-1 text-xs font-medium text-[var(--ui-success-text)]">
+            <p className="rounded-[var(--ui-radius-pill,var(--ui-legacy-radius-pill,9999px))] bg-[var(--ui-success-surface)] px-2 py-1 text-xs font-medium text-[var(--ui-success-text)]">
               {trend}
             </p>
           )

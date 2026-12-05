@@ -11,6 +11,35 @@
   --ui-radius-sm: 0.25rem;
   --ui-radius-md: 0.375rem;
   --ui-radius-lg: 0.5rem;
+  --ui-legacy-radius-control: 0.375rem;
+  --ui-legacy-radius-surface: 0.5rem;
+  --ui-legacy-radius-media: 0.5rem;
+  --ui-legacy-radius-overlay: 0.5rem;
+  --ui-legacy-radius-overlay-compact: 0.375rem;
+  --ui-legacy-radius-control-compact: 0.25rem;
+  --ui-legacy-radius-pill: 9999px;
+  --ui-legacy-space-surface: 1rem;
+  --ui-legacy-space-overlay: 1.5rem;
+  --ui-legacy-space-control-x: 0.75rem;
+  --ui-legacy-space-control-y: 0.5rem;
+  --ui-legacy-space-control-gap: 0.5rem;
+  --ui-legacy-space-button-x: 1rem;
+  --ui-legacy-size-control: 2.75rem;
+  --ui-legacy-shadow-surface: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --ui-legacy-shadow-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --ui-legacy-shadow-overlay-compact: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ui-legacy-layer-drawer-backdrop: 40;
+  --ui-legacy-layer-overlay: 50;
+  --ui-legacy-layer-skip-link: 60;
+  --ui-legacy-motion-control: 150ms;
+  --ui-legacy-motion-enter: 160ms;
+  --ui-legacy-motion-exit: 120ms;
+  --ui-legacy-motion-drawer: 200ms;
+  --ui-legacy-motion-loading: 1s;
+  --ui-legacy-motion-pulse: 2s;
+  --ui-legacy-font-family: inherit;
+  --ui-legacy-font-size: inherit;
+  --ui-legacy-font-line-height: inherit;
   --ui-surface-canvas: hsl(210 24% 98%);
   --ui-surface-panel: hsl(0 0% 100%);
   --ui-surface-subtle: hsl(210 24% 97%);
@@ -91,4 +120,145 @@
   --ui-info-solid: hsl(213 94% 68%);
   --ui-overlay: hsl(222 47% 4% / 72%);
   color-scheme: dark;
+}
+
+[data-ui-scope][data-ui-theme="light"] {
+  --ui-surface-canvas: hsl(210 24% 98%);
+  --ui-surface-panel: hsl(0 0% 100%);
+  --ui-surface-subtle: hsl(210 24% 97%);
+  --ui-surface-muted: hsl(210 20% 96%);
+  --ui-surface-raised: hsl(0 0% 100%);
+  --ui-text-strong: hsl(222 47% 11%);
+  --ui-text-body: hsl(215 25% 27%);
+  --ui-text-muted: hsl(215 16% 47%);
+  --ui-text-subtle: hsl(215 14% 58%);
+  --ui-text-inverse: hsl(0 0% 100%);
+  --ui-border-default: hsl(214 32% 91%);
+  --ui-border-strong: hsl(214 24% 82%);
+  --ui-ring: hsl(217 91% 50%);
+  --ui-accent-surface: hsl(214 100% 97%);
+  --ui-accent-border: hsl(213 97% 87%);
+  --ui-accent-text: hsl(224 76% 35%);
+  --ui-accent-solid: hsl(222 47% 11%);
+  --ui-accent-hover: hsl(217 33% 17%);
+  --ui-on-accent: hsl(0 0% 100%);
+  --ui-success-surface: hsl(152 81% 96%);
+  --ui-success-border: hsl(149 80% 80%);
+  --ui-success-text: hsl(155 100% 24%);
+  --ui-success-solid: hsl(160 84% 39%);
+  --ui-warning-surface: hsl(48 100% 96%);
+  --ui-warning-border: hsl(48 96% 76%);
+  --ui-warning-text: hsl(32 81% 29%);
+  --ui-warning-solid: hsl(38 92% 50%);
+  --ui-danger-surface: hsl(0 86% 97%);
+  --ui-danger-border: hsl(0 94% 82%);
+  --ui-danger-text: hsl(0 74% 35%);
+  --ui-danger-solid: hsl(0 72% 51%);
+  --ui-danger-hover: hsl(0 74% 42%);
+  --ui-info-surface: hsl(214 100% 97%);
+  --ui-info-border: hsl(213 97% 87%);
+  --ui-info-text: hsl(224 76% 35%);
+  --ui-info-solid: hsl(217 91% 50%);
+  --ui-overlay: hsl(222 47% 11% / 55%);
+  color-scheme: light;
+}
+
+[data-ui-preset="legacy"] {
+  --ui-radius-control: initial;
+  --ui-radius-surface: initial;
+  --ui-radius-media: initial;
+  --ui-radius-overlay: initial;
+  --ui-radius-overlay-compact: initial;
+  --ui-radius-control-compact: initial;
+  --ui-radius-pill: initial;
+  --ui-space-surface: initial;
+  --ui-space-overlay: initial;
+  --ui-space-control-x: initial;
+  --ui-space-control-y: initial;
+  --ui-space-control-gap: initial;
+  --ui-space-button-x: initial;
+  --ui-size-control: initial;
+  --ui-shadow-surface: initial;
+  --ui-shadow-overlay: initial;
+  --ui-layer-drawer-backdrop: initial;
+  --ui-layer-overlay: initial;
+  --ui-layer-skip-link: initial;
+  --ui-motion-control: initial;
+  --ui-motion-enter: initial;
+  --ui-motion-exit: initial;
+  --ui-motion-drawer: initial;
+  --ui-motion-loading: initial;
+  --ui-motion-pulse: initial;
+  --ui-font-size: initial;
+  --ui-font-line-height: initial;
+  --ui-border-control: initial;
+  --ui-placeholder-control: initial;
+}
+
+[data-ui-preset="modern"] {
+  --ui-radius-control: 0.625rem;
+  --ui-radius-surface: 0.875rem;
+  --ui-radius-media: 1rem;
+  --ui-radius-overlay: 0.875rem;
+  --ui-radius-overlay-compact: 0.625rem;
+  --ui-radius-control-compact: 0.375rem;
+  --ui-radius-pill: 9999px;
+  --ui-space-surface: 1.25rem;
+  --ui-space-overlay: 1.75rem;
+  --ui-space-control-x: 0.875rem;
+  --ui-space-control-y: 0.5rem;
+  --ui-space-control-gap: 0.625rem;
+  --ui-space-button-x: 1.125rem;
+  --ui-size-control: 3rem;
+  --ui-shadow-surface: 0 1px 2px rgb(0 0 0 / 0.09), 0 6px 16px rgb(0 0 0 / 0.08);
+  --ui-shadow-overlay: 0 12px 36px rgb(0 0 0 / 0.22);
+  --ui-layer-drawer-backdrop: 40;
+  --ui-layer-overlay: 50;
+  --ui-layer-skip-link: 60;
+  --ui-motion-control: 160ms;
+  --ui-motion-enter: 180ms;
+  --ui-motion-exit: 140ms;
+  --ui-motion-drawer: 220ms;
+  --ui-motion-loading: 1s;
+  --ui-motion-pulse: 2s;
+  --ui-font-size: 1rem;
+  --ui-font-line-height: 1.5;
+  --ui-border-control: hsl(215 15% 47%);
+  --ui-placeholder-control: light-dark(hsl(215 16% 42%), hsl(215 20% 71%));
+}
+
+[data-ui-density="compact"] {
+  --ui-size-control: 2.75rem;
+  --ui-space-control-x: 0.625rem;
+  --ui-space-control-y: 0.375rem;
+  --ui-space-control-gap: 0.375rem;
+  --ui-space-button-x: 0.875rem;
+  --ui-space-surface: 0.875rem;
+}
+
+[data-ui-density="comfortable"] {
+  --ui-size-control: 3rem;
+  --ui-space-control-x: 0.875rem;
+  --ui-space-control-y: 0.5rem;
+  --ui-space-control-gap: 0.625rem;
+  --ui-space-button-x: 1.125rem;
+  --ui-space-surface: 1.25rem;
+}
+
+:where(.ui-elevation-surface) {
+  --ui-legacy-shadow-surface-local: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+}
+
+:where(.ui-elevation-overlay) {
+  --ui-legacy-shadow-overlay-local: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+}
+
+:where(.ui-elevation-overlay-compact) {
+  --ui-legacy-shadow-overlay-compact-local: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+}
+
+[data-ui-scope] {
+  font-family: var(--ui-font-family, inherit);
+  font-size: var(--ui-font-size, inherit);
+  line-height: var(--ui-font-line-height, inherit);
 }

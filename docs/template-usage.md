@@ -44,6 +44,9 @@ Adicione `uiux-base/reset.css` somente se quiser o reset e a regra global de
 
 ### Personalizar a marca
 
+Para papéis de forma, densidade, Card, MediaFrame e portais independentes,
+consulte [temas e superfícies](theme-and-surfaces.md).
+
 Sobrescreva tokens no CSS do produto:
 
 ```css

@@ -18,7 +18,7 @@ export function EmptyState({
   return (
     <section
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-[var(--ui-border-strong)] bg-[var(--ui-surface-panel)] p-8 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-[var(--ui-radius-surface,var(--radius-lg,var(--ui-legacy-radius-surface,0.5rem)))] border border-dashed border-[var(--ui-border-strong)] bg-[var(--ui-surface-panel)] p-[var(--ui-space-surface,calc(var(--spacing,0.25rem)*8))] text-center",
         className
       )}
     >

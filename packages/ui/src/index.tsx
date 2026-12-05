@@ -1,5 +1,17 @@
 export * from "uiux-base-app-kit";
 
+export {
+  Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter, CardMedia,
+  CardLink, CardButton, type CardProps, type CardTitleProps, type CardLinkProps,
+  type CardButtonProps
+} from "./components/surfaces/Card";
+export {
+  MediaFrame, type MediaFrameProps, type MediaFrameImageProps,
+  type MediaFrameDimensions, type MediaFrameFit
+} from "./components/surfaces/MediaFrame";
+export { ThemeScope, type ThemeScopeProps } from "./components/theme/ThemeScope";
+export { componentTokens, type ComponentTokens } from "./tokens/theme.generated";
+
 export { BlockedState, type BlockedStateProps } from "./components/feedback/BlockedState";
 export { EmptyState, type EmptyStateProps } from "./components/feedback/EmptyState";
 export { ErrorState, type ErrorStateProps } from "./components/feedback/ErrorState";

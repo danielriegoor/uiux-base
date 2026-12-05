@@ -16,19 +16,19 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ui-dialog-overlay[data-state="open"] {
-    animation: ui-dialog-fade 160ms ease-out both;
+    animation: ui-dialog-fade var(--ui-motion-enter, var(--ui-legacy-motion-enter, 160ms)) ease-out both;
   }
 
   .ui-dialog-overlay[data-state="closed"] {
-    animation: ui-dialog-fade-out 120ms ease-in both;
+    animation: ui-dialog-fade-out var(--ui-motion-exit, var(--ui-legacy-motion-exit, 120ms)) ease-in both;
   }
 
   .ui-dialog-content[data-state="open"] {
-    animation: ui-dialog-enter 160ms ease-out both;
+    animation: ui-dialog-enter var(--ui-motion-enter, var(--ui-legacy-motion-enter, 160ms)) ease-out both;
   }
 
   .ui-dialog-content[data-state="closed"] {
-    animation: ui-dialog-fade-out 120ms ease-in both;
+    animation: ui-dialog-fade-out var(--ui-motion-exit, var(--ui-legacy-motion-exit, 120ms)) ease-in both;
   }
 }
 

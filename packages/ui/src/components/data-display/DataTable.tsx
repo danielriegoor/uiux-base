@@ -162,7 +162,7 @@ export function DataTable<TData>({
     <section
       aria-label={tableLabel}
       className={cn(
-        "min-w-0 overflow-hidden rounded-lg border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] shadow-sm",
+        "min-w-0 overflow-hidden rounded-[var(--ui-radius-surface,var(--radius-lg,var(--ui-legacy-radius-surface,0.5rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] ui-elevation-surface shadow-[shadow:var(--ui-shadow-surface,var(--ui-legacy-shadow-surface-local,var(--shadow-sm,var(--ui-legacy-shadow-surface))))]",
         className
       )}
     >
@@ -204,7 +204,7 @@ export function DataTable<TData>({
                     >
                       {header.isPlaceholder ? null : header.column.getCanSort() ? (
                         <button
-                          className="inline-flex items-center gap-2 rounded-sm text-left font-semibold text-[var(--ui-text-muted)] transition-colors hover:text-[var(--ui-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)]"
+                          className="inline-flex items-center gap-2 rounded-[var(--ui-radius-control-compact,var(--radius-sm,var(--ui-legacy-radius-control-compact,0.25rem)))] text-left font-semibold text-[var(--ui-text-muted)] transition-colors hover:text-[var(--ui-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)]"
                           onClick={header.column.getToggleSortingHandler()}
                           type="button"
                         >

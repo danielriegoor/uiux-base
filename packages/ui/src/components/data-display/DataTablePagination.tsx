@@ -34,7 +34,7 @@ export function DataTablePagination<TData>({
           Linhas por pagina
           <select
             aria-label="Linhas por pagina"
-            className="h-9 rounded-md border border-[var(--ui-border-strong)] bg-[var(--ui-surface-panel)] px-2 text-sm text-[var(--ui-text-strong)] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)]"
+            className="h-[var(--ui-size-control,calc(var(--spacing,0.25rem)*9))] rounded-[var(--ui-radius-control,var(--radius-md,var(--ui-legacy-radius-control,0.375rem)))] border border-[color:var(--ui-border-control,var(--ui-border-strong))] bg-[var(--ui-surface-panel)] px-2 text-sm text-[var(--ui-text-strong)] ui-elevation-surface shadow-[shadow:var(--ui-shadow-surface,var(--ui-legacy-shadow-surface-local,var(--shadow-sm,var(--ui-legacy-shadow-surface))))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)]"
             onChange={(event) => {
               table.setPageSize(Number(event.target.value));
               table.setPageIndex(0);

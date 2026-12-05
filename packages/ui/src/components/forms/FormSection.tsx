@@ -20,7 +20,7 @@ export function FormSection({
     <section
       aria-labelledby={titleId}
       className={cn(
-        "grid gap-5 rounded-lg border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-5",
+        "grid gap-[var(--ui-space-surface,calc(var(--spacing,0.25rem)*5))] rounded-[var(--ui-radius-surface,var(--radius-lg,var(--ui-legacy-radius-surface,0.5rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-[var(--ui-space-surface,calc(var(--spacing,0.25rem)*5))]",
         className
       )}
       role="group"

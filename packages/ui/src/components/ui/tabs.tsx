@@ -10,7 +10,7 @@ export const TabsList = forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.List
     className={cn(
-      "inline-flex min-h-10 items-center justify-center rounded-md bg-[var(--ui-surface-muted)] p-1 text-[var(--ui-text-muted)]",
+      "inline-flex min-h-10 items-center justify-center rounded-[var(--ui-radius-control,var(--radius-md,var(--ui-legacy-radius-control,0.375rem)))] bg-[var(--ui-surface-muted)] p-1 text-[var(--ui-text-muted)]",
       className
     )}
     ref={ref}
@@ -26,7 +26,7 @@ export const TabsTrigger = forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Trigger
     className={cn(
-      "inline-flex min-h-8 items-center justify-center rounded px-3 py-1 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[var(--ui-surface-panel)] data-[state=active]:text-[var(--ui-text-strong)] data-[state=active]:shadow-sm",
+      "inline-flex min-h-[var(--ui-size-control,calc(var(--spacing,0.25rem)*8))] items-center justify-center rounded-[var(--ui-radius-control-compact,var(--radius-sm,var(--ui-legacy-radius-control-compact,0.25rem)))] px-[var(--ui-space-control-x,calc(var(--spacing,0.25rem)*3))] py-1 text-sm font-medium transition-all duration-[var(--ui-motion-control,var(--default-transition-duration,var(--ui-legacy-motion-control,150ms)))] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[var(--ui-surface-panel)] data-[state=active]:text-[var(--ui-text-strong)] ui-elevation-surface data-[state=active]:shadow-[shadow:var(--ui-shadow-surface,var(--ui-legacy-shadow-surface-local,var(--shadow-sm,var(--ui-legacy-shadow-surface))))]",
       className
     )}
     ref={ref}
