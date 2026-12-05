@@ -1,6 +1,7 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import { forwardRef } from "react";
+import { usePortalHost, type PortalHost } from "uiux-base-app-kit";
 import { cn } from "../../lib/cn";
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
@@ -12,20 +13,25 @@ export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 
 export const DropdownMenuContent = forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
-  <DropdownMenuPrimitive.Portal>
-    <DropdownMenuPrimitive.Content
-      className={cn(
-        "z-50 min-w-40 overflow-hidden rounded-md border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-1 text-[var(--ui-text-strong)] shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out",
-        className
-      )}
-      ref={ref}
-      sideOffset={sideOffset}
-      {...props}
-    />
-  </DropdownMenuPrimitive.Portal>
-));
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> & { portalContainer?: PortalHost }
+>(({ className, sideOffset = 4, portalContainer, ...props }, ref) => {
+  const portalHost = usePortalHost(portalContainer);
+  if (portalHost === null) return null;
+
+  return (
+    <DropdownMenuPrimitive.Portal container={portalHost}>
+      <DropdownMenuPrimitive.Content
+        className={cn(
+          "z-[var(--ui-layer-overlay,var(--ui-legacy-layer-overlay,50))] min-w-40 overflow-hidden rounded-[var(--ui-radius-overlay-compact,var(--radius-md,var(--ui-legacy-radius-overlay-compact,0.375rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-1 text-[var(--ui-text-strong)] ui-elevation-overlay-compact shadow-[shadow:var(--ui-shadow-overlay,var(--ui-legacy-shadow-overlay-compact-local,var(--shadow-md,var(--ui-legacy-shadow-overlay-compact))))] data-[state=open]:animate-in data-[state=closed]:animate-out",
+          className
+        )}
+        ref={ref}
+        sideOffset={sideOffset}
+        {...props}
+      />
+    </DropdownMenuPrimitive.Portal>
+  );
+});
 
 DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
 
@@ -37,7 +43,7 @@ export const DropdownMenuItem = forwardRef<
 >(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-[var(--ui-surface-muted)] focus:text-[var(--ui-text-strong)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center gap-2 rounded-[var(--ui-radius-control-compact,var(--radius-sm,var(--ui-legacy-radius-control-compact,0.25rem)))] px-2 py-1.5 text-sm outline-none transition-colors duration-[var(--ui-motion-control,var(--default-transition-duration,var(--ui-legacy-motion-control,150ms)))] motion-reduce:transition-none focus:bg-[var(--ui-surface-muted)] focus:text-[var(--ui-text-strong)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       inset && "pl-8",
       className
     )}
@@ -55,7 +61,7 @@ export const DropdownMenuCheckboxItem = forwardRef<
   <DropdownMenuPrimitive.CheckboxItem
     checked={checked}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-[var(--ui-surface-muted)] focus:text-[var(--ui-text-strong)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-[var(--ui-radius-control-compact,var(--radius-sm,var(--ui-legacy-radius-control-compact,0.25rem)))] py-1.5 pl-8 pr-2 text-sm outline-none transition-colors duration-[var(--ui-motion-control,var(--default-transition-duration,var(--ui-legacy-motion-control,150ms)))] motion-reduce:transition-none focus:bg-[var(--ui-surface-muted)] focus:text-[var(--ui-text-strong)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     ref={ref}
@@ -79,7 +85,7 @@ export const DropdownMenuRadioItem = forwardRef<
 >(({ children, className, ...props }, ref) => (
   <DropdownMenuPrimitive.RadioItem
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-[var(--ui-surface-muted)] focus:text-[var(--ui-text-strong)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center rounded-[var(--ui-radius-control-compact,var(--radius-sm,var(--ui-legacy-radius-control-compact,0.25rem)))] py-1.5 pl-8 pr-2 text-sm outline-none transition-colors duration-[var(--ui-motion-control,var(--default-transition-duration,var(--ui-legacy-motion-control,150ms)))] motion-reduce:transition-none focus:bg-[var(--ui-surface-muted)] focus:text-[var(--ui-text-strong)] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     ref={ref}
@@ -146,7 +152,7 @@ export const DropdownMenuSubTrigger = forwardRef<
 >(({ children, className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.SubTrigger
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-[var(--ui-surface-muted)] data-[state=open]:bg-[var(--ui-surface-muted)]",
+      "flex cursor-default select-none items-center rounded-[var(--ui-radius-control-compact,var(--radius-sm,var(--ui-legacy-radius-control-compact,0.25rem)))] px-2 py-1.5 text-sm outline-none focus:bg-[var(--ui-surface-muted)] data-[state=open]:bg-[var(--ui-surface-muted)]",
       inset && "pl-8",
       className
     )}
@@ -163,17 +169,26 @@ DropdownMenuSubTrigger.displayName =
 
 export const DropdownMenuSubContent = forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.SubContent>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
->(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.SubContent
-    className={cn(
-      "z-50 min-w-40 overflow-hidden rounded-md border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-1 text-[var(--ui-text-strong)] shadow-md",
-      className
-    )}
-    ref={ref}
-    {...props}
-  />
-));
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent> & { portalContainer?: PortalHost }
+>(({ className, portalContainer, ...props }, ref) => {
+  const portalHost = usePortalHost(portalContainer);
+  if (portalHost === null) return null;
+
+  const content = (
+    <DropdownMenuPrimitive.SubContent
+      className={cn(
+        "z-[var(--ui-layer-overlay,var(--ui-legacy-layer-overlay,50))] min-w-40 overflow-hidden rounded-[var(--ui-radius-overlay-compact,var(--radius-md,var(--ui-legacy-radius-overlay-compact,0.375rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-1 text-[var(--ui-text-strong)] ui-elevation-overlay-compact shadow-[shadow:var(--ui-shadow-overlay,var(--ui-legacy-shadow-overlay-compact-local,var(--shadow-md,var(--ui-legacy-shadow-overlay-compact))))]",
+        className
+      )}
+      ref={ref}
+      {...props}
+    />
+  );
+
+  return portalHost === undefined ? content : (
+    <DropdownMenuPortal container={portalHost}>{content}</DropdownMenuPortal>
+  );
+});
 
 DropdownMenuSubContent.displayName =
   DropdownMenuPrimitive.SubContent.displayName;

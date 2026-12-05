@@ -1,6 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { usePortalHost } from "./portal-host-context";
 
 export type DashboardShellProps = {
   children: ReactNode;
@@ -39,6 +40,7 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  const portalHost = usePortalHost();
   const isWorkspace = layout === "workspace";
 
   useEffect(() => {
@@ -73,7 +75,7 @@ export function DashboardShell({
       )}
     >
       <a
-        className="fixed left-3 top-3 z-[60] -translate-y-20 rounded-md bg-[var(--ui-surface-panel)] px-3 py-2 text-sm font-semibold text-[var(--ui-text-strong)] shadow-lg transition-transform focus:translate-y-0 motion-reduce:transition-none"
+        className="fixed left-3 top-3 z-[var(--ui-layer-skip-link,var(--ui-legacy-layer-skip-link,60))] -translate-y-20 rounded-[var(--ui-radius-control,var(--radius-md,var(--ui-legacy-radius-control,0.375rem)))] bg-[var(--ui-surface-panel)] px-3 py-2 text-sm font-semibold text-[var(--ui-text-strong)] shadow-lg transition-transform focus:translate-y-0 motion-reduce:transition-none"
         href={`#${mainId}`}
       >
         Pular para o conteudo
@@ -102,18 +104,18 @@ export function DashboardShell({
               <DialogPrimitive.Trigger asChild>
                 <button
                   aria-label="Abrir navegacao principal"
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] text-[var(--ui-text-body)] transition-colors hover:bg-[var(--ui-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] motion-reduce:transition-none"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--ui-radius-control,var(--radius-md,var(--ui-legacy-radius-control,0.375rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] text-[var(--ui-text-body)] transition-colors hover:bg-[var(--ui-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] motion-reduce:transition-none"
                   type="button"
                 >
                   <Menu aria-hidden="true" size={20} />
                 </button>
               </DialogPrimitive.Trigger>
             </div>
-            <DialogPrimitive.Portal>
-              <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-[var(--ui-overlay)] data-[state=closed]:opacity-0 data-[state=open]:opacity-100 motion-safe:transition-opacity motion-safe:duration-200" />
+            {portalHost !== null && <DialogPrimitive.Portal container={portalHost}>
+              <DialogPrimitive.Overlay className="fixed inset-0 z-[var(--ui-layer-drawer-backdrop,var(--ui-legacy-layer-drawer-backdrop,40))] bg-[var(--ui-overlay)] data-[state=closed]:opacity-0 data-[state=open]:opacity-100 motion-safe:transition-opacity motion-safe:duration-[var(--ui-motion-drawer,var(--ui-legacy-motion-drawer,200ms))]" />
               <DialogPrimitive.Content
                 {...(!mobileNavigationDescription && { "aria-describedby": undefined })}
-                className="fixed inset-y-0 left-0 z-50 flex w-[min(20rem,calc(100vw-2rem))] flex-col border-r border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] shadow-2xl data-[state=closed]:-translate-x-full data-[state=open]:translate-x-0 motion-safe:transition-transform motion-safe:duration-200"
+                className="fixed inset-y-0 left-0 z-[var(--ui-layer-overlay,var(--ui-legacy-layer-overlay,50))] flex w-[min(20rem,calc(100vw-2rem))] flex-col border-r border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] shadow-2xl data-[state=closed]:-translate-x-full data-[state=open]:translate-x-0 motion-safe:transition-transform motion-safe:duration-[var(--ui-motion-drawer,var(--ui-legacy-motion-drawer,200ms))]"
                 onClick={closeOnNavigation}
                 onCloseAutoFocus={(event) => {
                   if (!window.matchMedia?.(desktopMediaQuery).matches) return;
@@ -133,7 +135,7 @@ export function DashboardShell({
                   <DialogPrimitive.Close asChild>
                     <button
                       aria-label="Fechar navegacao principal"
-                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-[var(--ui-text-muted)] transition-colors hover:bg-[var(--ui-surface-muted)] hover:text-[var(--ui-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] motion-reduce:transition-none"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--ui-radius-control,var(--radius-md,var(--ui-legacy-radius-control,0.375rem)))] text-[var(--ui-text-muted)] transition-colors hover:bg-[var(--ui-surface-muted)] hover:text-[var(--ui-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] motion-reduce:transition-none"
                       type="button"
                     >
                       <X aria-hidden="true" size={20} />
@@ -142,7 +144,7 @@ export function DashboardShell({
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto">{sidebar}</div>
               </DialogPrimitive.Content>
-            </DialogPrimitive.Portal>
+            </DialogPrimitive.Portal>}
           </DialogPrimitive.Root>
           {topbar}
           <main

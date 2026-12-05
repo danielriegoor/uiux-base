@@ -30,6 +30,8 @@ export {
   type SidebarProps,
   type SidebarRenderLinkProps
 } from "./layout/Sidebar";
+export { PortalHostProvider } from "./layout/PortalHost";
+export { usePortalHost, type PortalHost } from "./layout/portal-host-context";
 export {
   StatusBar,
   type StatusBarItem,

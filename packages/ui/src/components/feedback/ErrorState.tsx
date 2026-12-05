@@ -18,7 +18,7 @@ export function ErrorState({
   return (
     <section
       className={cn(
-        "flex flex-col gap-3 rounded-lg border border-[var(--ui-danger-border)] bg-[var(--ui-danger-surface)] p-4 text-[var(--ui-danger-text)]",
+        "flex flex-col gap-3 rounded-[var(--ui-radius-surface,var(--radius-lg,var(--ui-legacy-radius-surface,0.5rem)))] border border-[var(--ui-danger-border)] bg-[var(--ui-danger-surface)] p-[var(--ui-space-surface,calc(var(--spacing,0.25rem)*4))] text-[var(--ui-danger-text)]",
         className
       )}
       role="alert"

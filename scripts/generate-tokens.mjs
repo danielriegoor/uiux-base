@@ -9,7 +9,7 @@ const typescriptPath = resolve(root, "packages/ui/src/tokens/theme.generated.ts"
 const cssPath = resolve(root, "packages/ui/src/styles/tokens.css");
 const checkOnly = process.argv.includes("--check");
 
-const themeTokens = JSON.parse(await readFile(sourcePath, "utf8"));
+const { component: componentTokens, ...themeTokens } = JSON.parse(await readFile(sourcePath, "utf8"));
 
 function kebabCase(value) {
   return value.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
@@ -34,11 +34,32 @@ function renderVariables(entries) {
 const sharedVariables = renderVariables(flattenTokens(themeTokens.shared));
 const lightVariables = renderVariables(flattenTokens(themeTokens.light));
 const darkVariables = renderVariables(flattenTokens(themeTokens.dark));
+const legacyVariables = renderVariables(flattenTokens(componentTokens.legacy, ["legacy"]));
+// Resolve the host utility color on the shadowed element, where Tailwind sets it.
+const legacyShadowRules = Object.entries(componentTokens.legacy.shadow).flatMap(([name, shadow]) => {
+  const role = kebabCase(name);
+  const value = shadow.replaceAll(/rgb\([^)]+\)/g, (color) => "var(--tw-shadow-color, " + color + ")");
+  return [
+    ":where(.ui-elevation-" + role + ") {",
+    renderVariables([["--ui-legacy-shadow-" + role + "-local", value]]),
+    "}",
+    ""
+  ];
+});
+const modernEntries = flattenTokens(componentTokens.modern);
+const resetModern = renderVariables(modernEntries.map(([name]) => [name, "initial"]));
+const densityRules = Object.entries(componentTokens.density).flatMap(([name, density]) => [
+  `[data-ui-density="${name}"] {`,
+  renderVariables(flattenTokens(density)),
+  "}",
+  ""
+]);
 
 const generatedCss = [
   "/* Gerado por scripts/generate-tokens.mjs. Nao edite manualmente. */",
   ":root {",
   sharedVariables,
+  legacyVariables,
   lightVariables,
   "  color-scheme: light;",
   "}",
@@ -48,6 +69,27 @@ const generatedCss = [
   darkVariables,
   "  color-scheme: dark;",
   "}",
+  "",
+  '[data-ui-scope][data-ui-theme="light"] {',
+  lightVariables,
+  "  color-scheme: light;",
+  "}",
+  "",
+  '[data-ui-preset="legacy"] {',
+  resetModern,
+  "}",
+  "",
+  '[data-ui-preset="modern"] {',
+  renderVariables(modernEntries),
+  "}",
+  "",
+  ...densityRules,
+  ...legacyShadowRules,
+  "[data-ui-scope] {",
+  "  font-family: var(--ui-font-family, inherit);",
+  "  font-size: var(--ui-font-size, inherit);",
+  "  line-height: var(--ui-font-line-height, inherit);",
+  "}",
   ""
 ].join("\n");
 
@@ -56,6 +98,10 @@ const generatedTypescript = [
   `export const themeTokens = ${JSON.stringify(themeTokens, null, 2)} as const;`,
   "",
   "export type ThemeTokens = typeof themeTokens;",
+  "",
+  `export const componentTokens = ${JSON.stringify(componentTokens, null, 2)} as const;`,
+  "",
+  "export type ComponentTokens = typeof componentTokens;",
   ""
 ].join("\n");
 

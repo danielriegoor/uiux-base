@@ -28,7 +28,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex min-h-6 items-center rounded-full border px-2.5 text-xs font-medium",
+        "inline-flex min-h-6 items-center rounded-[var(--ui-radius-pill,var(--ui-legacy-radius-pill,9999px))] border px-2.5 text-xs font-medium",
         statusClasses[status],
         className
       )}

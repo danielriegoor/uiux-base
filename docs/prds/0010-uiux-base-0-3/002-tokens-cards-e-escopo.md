@@ -1,7 +1,10 @@
 # PRD 002 — Tokens, Card e escopo visual
 
-Status: **ready for execution** após merge do checkpoint 001. Implementação: não iniciada.
+Status: **completed após merge deste checkpoint**. Implementação e QA concluídos.
 Branch: `codex/uiux-03-002-tokens`. Alvo: `main`. Versão planejada: `0.3.0`.
+
+Provas e limites: [evidência 002](evidencia-002.md) e [ledger](checkpoints-implementacao.md).
+Commit runtime `99c6de1`; hooks full verdes por impacto de gerador/build.
 
 ## Contexto e objetivo
 

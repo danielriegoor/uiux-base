@@ -59,8 +59,8 @@ todos os slices, respeitando hooks e testes por impacto.
 | PRD | Objetivo | Branch | Estado / gate |
 | --- | --- | --- | --- |
 | [001](001-correcoes-fundacao.md) | Async, campos, cancelamento e tendência | `codex/uiux-03-001-foundation` | completed no checkpoint desta PR |
-| [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | ready for execution após integrar 001 |
-| [003](003-formularios-e-overlays.md) | Campos, senha e overlays acessíveis | `codex/uiux-03-003-forms` | blocked: 002 não concluída |
+| [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | completed após integrar este checkpoint |
+| [003](003-formularios-e-overlays.md) | Campos, senha e overlays acessíveis | `codex/uiux-03-003-forms` | ready for execution após integrar 002 |
 | [004](004-operacao-e-colecoes.md) | Cabeçalhos, coleções, tabelas e navegação | `codex/uiux-03-004-collections` | blocked: 003 não concluída |
 | [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | blocked: 004 não concluída |
 | [006](006-estado-e-contratos.md) | Receitas de estado, autosave e conflito | `codex/uiux-03-006-state` | blocked: 005 não concluída |

@@ -58,6 +58,7 @@ import {
   type ThemeToggleProps
 } from "uiux-base";
 import { workspaceConfig } from "@uiux-base/config";
+import { ThemeLab } from "./ThemeLab";
 import { useEffect, useState } from "react";
 import {
   BrowserRouter,
@@ -85,7 +86,8 @@ const navigation: { label: string; items: NavigationItemInput[] }[] = [
       { href: "/components", label: "Components" },
       { href: "/components/forms", label: "Forms" },
       { href: "/components/feedback", label: "Feedback" },
-      { href: "/components/data-table", label: "Data table" }
+      { href: "/components/data-table", label: "Data table" },
+      { href: "/components/themes", label: "Themes and cards" }
     ]
   },
   {
@@ -443,6 +445,14 @@ function DemoShell() {
         <Route element={<FormsPage />} path="/components/forms" />
         <Route element={<FeedbackPage />} path="/components/feedback" />
         <Route element={<DataTablePage />} path="/components/data-table" />
+        <Route
+          element={
+            <DashboardContent description="Temas isolados, superfícies e portais sem identidade fixa." title="Themes and cards">
+              <ThemeLab />
+            </DashboardContent>
+          }
+          path="/components/themes"
+        />
         <Route element={<DashboardShellPage />} path="/patterns/dashboard-shell" />
         <Route element={<StatesPage />} path="/patterns/states" />
         <Route element={<Navigate replace to="/components" />} path="*" />
