@@ -108,3 +108,14 @@ a simulação; o teste deixa de competir com a velocidade da máquina.
 Focal final3/3 verde, preservando userEvent fora do relógio da decisão; apenas
 o change nativo/click da decisão usa fireEvent durante o avanço controlado.
 Nenhuma mudança de runtime foi necessária. Log TEMP/uiux-005-lab-clock.log.
+
+## Fechamento GitHub
+
+PR [#16](https://github.com/danielriegoor/uiux-base/pull/16), head revisado
+e5cfc765a3d8ecb6064406203ca7642bab4610c6. Hooks de commit e push completos
+verdes:139 React+19planner, builds, quatro consumidores, publint e ATTW
+ESM/bundler. CI PR47478028595 verify verde. Squash main
+996906d90ab4ceeac746b05bbef3927544a3ae19; git diff entre a branch e main
+sem diferenças. Checkout limpo, branch própria local/remota removida após prova;
+branch preexistente alheia preservada. Main CI47478283105 acompanhada na006.
+Main CI47478283105 concluiu success na006, no mesmo M.
