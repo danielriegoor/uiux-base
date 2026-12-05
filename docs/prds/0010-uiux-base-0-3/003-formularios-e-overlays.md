@@ -1,6 +1,6 @@
 # PRD 003 — Formulários e overlays acessíveis
 
-Status: **blocked: 002 não concluída**. Implementação: não iniciada.
+Status: **ready for execution após merge da 002**. Implementação: não iniciada.
 Branch: `codex/uiux-03-003-forms`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

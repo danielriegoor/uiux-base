@@ -38,6 +38,16 @@ o contrato Radix. Uso e limites: [temas e superfícies](../../theme-and-surfaces
 - Revisão independente encontrou sombra arbitrária sem dica de tipo: `cn`
   confundia override de tamanho. Corrigido com `shadow-[shadow:...]` e teste.
   Submenu também passou a usar o host scoped; legado inline preservado.
+- Cor customizada de sombra teve RED em 6 casos e GREEN em 15 medições Chrome
+  com Tailwind real: geometrias legacy, red-500, red-500/50, shadow-2xl e token
+  explícito preservados. Helpers gerados resolvem a cor no próprio elemento.
+- Zoom nativo 100%→200% acionado na UI Chrome Settings, perfil descartável:
+  janela externa fixa 1456x995, viewport 1440x900→720x450, DPR 1→2, CSS zoom e
+  visualViewport.scale em 1. Marcas empilham sem overflow; teclado abre portais
+  nos hosts e Escape devolve foco. JSON/script/PNGs `002-zoom-native-*` no temp.
+- Hook pre-commit do runtime `99c6de1`: 79 testes React em 25 arquivos e 12 do
+  planner; lint, tokens, tipos, builds, tarballs React18/19, publint e ATTW verdes.
+  Repetição final da comparação registry após correção: oito casos verdes.
 
 Scripts, screenshots e JSON brutos ficam no temp do usuário, em
 `uiux-03-checkpoints`, sem adicionar artefatos binários ou fixtures de projeto ao
@@ -51,7 +61,7 @@ configuração de emissão de declarações alteram o build. Esse motivo é conc
 a suite completa não é o padrão automático de cada fatia. Hooks locais e CI
 avaliam o candidato efetivo. Gate final de release permanece obrigatório.
 
-Este checkpoint não afirma teste em dispositivo físico nem zoom nativo do
-Chrome. Reflow/zoom e os demais fluxos serão ampliados no QA final transversal.
+Este checkpoint não afirma teste em dispositivo físico. Os demais fluxos
+serão ampliados no QA final transversal.
 O host deve ficar fora de ancestrais com clipping/transform; um portal dentro
 desses ancestrais não elimina seu recorte. Toaster permanece global.

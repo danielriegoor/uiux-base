@@ -17,9 +17,9 @@ Não reutilizar prova de outro candidato nem testar substituto não staged.
 
 | Slice | Estado | RED/GREEN e validação | Commit / PR / checkpoint |
 | --- | --- | --- | --- |
-| 001 Fundação e proteção de testes | completed após merge deste checkpoint | RED/GREEN 20 focais; bootstrap: 58 React + 12 planner; ajuste legado: 18 testes em 6 arquivos por impacto, builds/tipos verdes | 52d9523 + a45100a; PR #12, review/paridade antes do merge |
-| 002 Tokens, Card e scopes | ready após merge 001 | baseline registry 0.2.0 capturada; implementação pendente | pendente |
-| 003 Formulários e overlays | aguardando 002 | pendente | pendente |
+| 001 Fundação e proteção de testes | completed | RED/GREEN 20 focais; bootstrap: 58 React + 12 planner; ajuste legado: 18 testes em 6 arquivos por impacto; CI PR/main verde | PR #12; main 217566548c1be7019ff177a48de17f0e3f25e743; paridade e limpeza comprovadas |
+| 002 Tokens, Card e scopes | completed após merge deste checkpoint | [RED/GREEN e browser](evidencia-002.md); 11 viewports, zoom nativo 200%, 8 comparações registry, 15 sombras; hook full: 79 React +12 planner, lint/tipos/build/pacote verdes | runtime 99c6de1; PR/review/merge/paridade registrados no GitHub no fechamento |
+| 003 Formulários e overlays | ready após merge 002 | plano de implementação preparado; sem alterações antecipadas | pendente |
 | 004 Operação e coleções | aguardando 003 | pendente | pendente |
 | 005 Kanban e ordenação | aguardando 004 | pendente | pendente |
 | 006 Estado e contratos | aguardando 005 | pendente | pendente |
