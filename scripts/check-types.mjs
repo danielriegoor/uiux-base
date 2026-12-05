@@ -62,7 +62,8 @@ try {
       "--profile",
       "esm-only",
       "--entrypoints",
-      "."
+      ".",
+      ...(directory === "packages/ui" ? ["./kanban"] : [])
     ]);
   }
 } finally {

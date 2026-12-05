@@ -87,6 +87,9 @@ o fallback visual; a divisao de codigo vem do import dinamico.
 
 ## Contratos no MVP
 
+Quadros e ordenação são opcionais: veja [Kanban](kanban.md) para imports,
+peers, confirmação, altura/scroll e integração com Dialog.
+
 Para tabela client/manual, toolbar e navegação controlada, veja
 [coleções e navegação](collections-and-navigation.md).
 

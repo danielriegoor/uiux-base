@@ -6,14 +6,20 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    cssCodeSplit: true,
     lib: {
-      entry: resolve(import.meta.dirname, "src/bundle.ts"),
-      cssFileName: "components",
+      entry: {
+        components: resolve(import.meta.dirname, "src/bundle.ts"),
+        kanban: resolve(import.meta.dirname, "src/kanban/bundle.ts")
+      },
       formats: ["es"],
-      fileName: "index"
+      fileName: (_format, entry) => entry === "components" ? "index.js" : `${entry}.js`
     },
     rolldownOptions: {
       external: [
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
         "@radix-ui/react-checkbox",
         "@radix-ui/react-dialog",
         "@radix-ui/react-dropdown-menu",
