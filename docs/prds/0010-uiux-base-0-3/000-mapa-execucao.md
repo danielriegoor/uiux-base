@@ -62,8 +62,8 @@ todos os slices, respeitando hooks e testes por impacto.
 | [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | completed após integrar este checkpoint |
 | [003](003-formularios-e-overlays.md) | Campos, senha e overlays acessíveis | `codex/uiux-03-003-forms` | completed após integrar este checkpoint |
 | [004](004-operacao-e-colecoes.md) | Cabeçalhos, coleções, tabelas e navegação | `codex/uiux-03-004-collections` | completed após integrar este checkpoint |
-| [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | ready for execution após integrar 004 |
-| [006](006-estado-e-contratos.md) | Receitas de estado, autosave e conflito | `codex/uiux-03-006-state` | blocked: 005 não concluída |
+| [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | completed após integrar este checkpoint |
+| [006](006-estado-e-contratos.md) | Receitas de estado, autosave e conflito | `codex/uiux-03-006-state` | ready for execution após integrar 005 |
 | [007](007-midia-e-gestos.md) | Viewer, swipe e política de mídia | `codex/uiux-03-007-media` | blocked: 006 não concluída |
 | [008](008-catalogo-e-receitas.md) | Catálogo, seleção pelo Codex e exemplos | `codex/uiux-03-008-catalog` | blocked: 007 não concluída |
 | [009](009-qa-e-preparo-release.md) | Compatibilidade, QA e candidato npm | `codex/uiux-03-009-release` | blocked: 008 não concluída |

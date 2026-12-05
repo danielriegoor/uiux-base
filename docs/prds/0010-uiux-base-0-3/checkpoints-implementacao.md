@@ -20,9 +20,9 @@ Não reutilizar prova de outro candidato nem testar substituto não staged.
 | 001 Fundação e proteção de testes | completed | RED/GREEN 20 focais; bootstrap: 58 React + 12 planner; ajuste legado: 18 testes em 6 arquivos por impacto; CI PR/main verde | PR #12; main 217566548c1be7019ff177a48de17f0e3f25e743; paridade e limpeza comprovadas |
 | 002 Tokens, Card e scopes | completed | [RED/GREEN e browser](evidencia-002.md); 11 viewports, zoom nativo 200%, 8 comparações registry, 15 sombras; hook full: 79 React +12 planner; CI PR/main verde | PR #13; main 54c0eaaca74618e4012c2cf6282899588522ad7d; review H3f8c30a, paridade e limpeza comprovadas |
 | 003 Formulários e overlays | completed | [RED/GREEN e limites](evidencia-003.md); core35focais +demo6; Chrome6viewports/zoom200/axe/contraste, stack/foco; full96React+12planner; CI PR verde | PR #14; main6168345ef8aa516226e20cf6616a9701404899fc; H4b742ae, paridade e limpeza comprovadas |
-| 004 Operação e coleções | completed após merge deste checkpoint | [RED/GREEN](evidencia-004.md); core18focais/demo5; browser8viewports/probe; impact92/27 inicial e85/24 fix; TS2312 corrigido e runtime idêntico | a79a53c +cebc2f3; PR/review/CI/paridade no fechamento GitHub |
-| 005 Kanban e ordenação | ready após merge 004 | arquitetura optional/confirmar lista preparada em leitura | pendente |
-| 006 Estado e contratos | aguardando 005 | pendente | pendente |
+| 004 Operação e coleções | completed | [RED/GREEN](evidencia-004.md); browser8viewports/probe; impact92/27 inicial,85/24 fix,93/27 push; CI PR verde | PR #15; mainf33ad42537d9146e886e6ec5bc7516c474eb61eb; He73f3d1, paridade e limpeza comprovadas |
+| 005 Kanban e ordenação | completed após merge deste checkpoint | [Isolamento e RED/GREEN](evidencia-005.md); core21/planner19 focais, Lab3/guard2; dois Chrome10/10+12layouts;4consumidores18/19; full obrigatório por build/política | fbfdfac +fix revalidação/policy; PR/review/CI/paridade no fechamento GitHub |
+| 006 Estado e contratos | ready após merge 005 | Query/reducer, contratos e REDs adversariais preparados em leitura | pendente |
 | 007 Mídia e gestos | aguardando 006 | pendente | pendente |
 | 008 Catálogo e receitas | aguardando 007 | pendente | pendente |
 | 009 QA e candidato 0.3.0 | aguardando 008 | gate integral reservado ao candidato final | pendente |

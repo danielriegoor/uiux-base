@@ -72,7 +72,11 @@ function moduleDependencies(source) {
   return { dependencies, initializers, uncertain };
 }
 
-function resolveImport(file, specifier, knownPaths, workspaceNames) {
+function isStaticPath(path) {
+  return path.split("/").every((part) => /^[\w.-]+$/.test(part) && part !== "." && part !== "..");
+}
+
+function resolveImport(file, specifier, knownPaths, workspaceNames, resolveExport) {
   const [request] = specifier.split("?");
   let target;
   if (request.startsWith(".")) {
@@ -85,8 +89,12 @@ function resolveImport(file, specifier, knownPaths, workspaceNames) {
       return { unresolved: /^(?:@\/|#|\/)/.test(request) };
     }
     if (request !== workspaceName) {
-      // Published CSS uses built entrypoints. Other subpaths need a mapping.
-      return { unresolved: !request.endsWith(".css") };
+      const subpath = request.slice(workspaceName.length + 1);
+      if (!isStaticPath(subpath)) return { unresolved: true };
+      // CSS changes are handled as build inputs by the workspace planner.
+      if (subpath.endsWith(".css")) return { unresolved: false };
+      const exported = resolveExport(folder, subpath);
+      return { target: exported, unresolved: exported === undefined };
     }
     target = `${folder}/src/index`;
   }
@@ -112,7 +120,26 @@ function forward(relationship, symbols) {
 }
 
 export function findAffectedTests({ paths, changedPaths, read, workspaceNames }) {
+  const present = new Set(paths);
   const knownPaths = new Set([...paths, ...changedPaths]);
+  const exportsByWorkspace = new Map();
+
+  function resolveExport(folder, subpath) {
+    if (!exportsByWorkspace.has(folder)) {
+      exportsByWorkspace.set(folder, JSON.parse(read(`${folder}/package.json`)).exports);
+    }
+    const types = exportsByWorkspace.get(folder)?.[`./${subpath}`]?.types;
+    const prefix = "./dist/";
+    const suffix = ".d.ts";
+    if (typeof types !== "string" || !types.startsWith(prefix) || !types.endsWith(suffix)) return;
+
+    const stem = types.slice(prefix.length, -suffix.length);
+    if (!isStaticPath(stem)) return;
+    // Use the candidate sources only. A deleted or ambiguous entry cannot prove coverage.
+    const sources = [`${folder}/src/${stem}.ts`, `${folder}/src/${stem}.tsx`].filter((path) => present.has(path));
+    return sources.length === 1 ? sources[0] : undefined;
+  }
+
   const inventory = paths.filter((path) => testFile.test(path));
   const reverse = new Map();
   const imports = [];
@@ -125,7 +152,7 @@ export function findAffectedTests({ paths, changedPaths, read, workspaceNames })
     if (parsed.initializers) broad.add(file);
     uncertain ||= parsed.uncertain || source.parseDiagnostics.length > 0;
     for (const request of parsed.dependencies) {
-      const { target, unresolved } = resolveImport(file, request.specifier, knownPaths, workspaceNames);
+      const { target, unresolved } = resolveImport(file, request.specifier, knownPaths, workspaceNames, resolveExport);
       uncertain ||= unresolved;
       if (!target) continue;
       imports.push([file, target]);
@@ -140,7 +167,6 @@ export function findAffectedTests({ paths, changedPaths, read, workspaceNames })
     selected.set(test, changed);
     covered.add(changed);
   }
-  const present = new Set(paths);
   for (const changed of changedPaths) {
     const visited = new Map();
     const pending = [[changed, all, false]];

@@ -81,6 +81,7 @@ const appMetadata = createAppMetadata({
 
 const FormsLab = lazy(() => import("./patterns/forms/FormsLab").then((module) => ({ default: module.FormsLab })));
 const CollectionsLab = lazy(() => import("./patterns/collections/CollectionsLab").then((module) => ({ default: module.CollectionsLab })));
+const KanbanLab = lazy(() => import("./patterns/kanban/KanbanLab").then((module) => ({ default: module.KanbanLab })));
 
 const navigation: { id: string; label: string; items: NavigationItemInput[] }[] = [
   {
@@ -101,6 +102,7 @@ const navigation: { id: string; label: string; items: NavigationItemInput[] }[] 
       { href: "/patterns/dashboard-shell", label: "Dashboard shell" },
       { href: "/patterns/forms", label: "Forms and overlays" },
       { href: "/patterns/collections", label: "Collections and Inbox" },
+      { href: "/patterns/kanban", label: "Kanban and ordering" },
       { href: "/patterns/states", label: "States" }
     ]
   }
@@ -396,6 +398,7 @@ function StatesPage() {
 
 function DemoShell() {
   const location = useLocation();
+  const isKanbanWorkspace = location.pathname === "/patterns/kanban";
   const [theme, setTheme] = useState<ThemeToggleProps["theme"]>("light");
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ library: true, patterns: true });
   const groups = navigation.map((group) => ({
@@ -415,7 +418,8 @@ function DemoShell() {
 
   return (
     <DashboardShell
-      layout={location.pathname === "/patterns/dashboard-shell" ? "workspace" : "page"}
+      layout={["/patterns/dashboard-shell", "/patterns/kanban"].includes(location.pathname) ? "workspace" : "page"}
+      mainClassName={isKanbanWorkspace ? "py-2!" : undefined}
       mobileBrand="uiux-base demo"
       mobileNavigationDescription="Escolha uma secao da vitrine ou alterne o tema."
       sidebar={
@@ -435,7 +439,7 @@ function DemoShell() {
         />
       }
       statusBar={
-        <StatusBar
+        isKanbanWorkspace ? null : <StatusBar
           items={[
             { label: "App", value: appMetadata.packageName },
             { label: "Package", tone: "success", value: "uiux-base" },
@@ -444,7 +448,7 @@ function DemoShell() {
         />
       }
       topbar={
-        <Topbar
+        isKanbanWorkspace ? null : <Topbar
           description="Vitrine tecnica para validar packages reutilizaveis, estados e responsividade."
           eyebrow="PRD 0005"
           title="Demo app"
@@ -468,6 +472,7 @@ function DemoShell() {
         <Route element={<DashboardShellPage />} path="/patterns/dashboard-shell" />
         <Route element={<Suspense fallback={<LoadingState title="Carregando formulário" />}><DashboardContent title="Formulários e overlays" description="Controles acessíveis e adapters apenas no consumidor."><FormsLab /></DashboardContent></Suspense>} path="/patterns/forms" />
         <Route element={<Suspense fallback={<LoadingState title="Carregando coleções" />}><DashboardContent title="Coleções e Inbox" description="Tabela remota controlada, filtros na URL e conversa sintética."><CollectionsLab /></DashboardContent></Suspense>} path="/patterns/collections" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando quadro" />}><div className="h-full min-h-0 min-w-0"><KanbanLab /></div></Suspense>} path="/patterns/kanban" />
         <Route element={<StatesPage />} path="/patterns/states" />
         <Route element={<Navigate replace to="/components" />} path="*" />
       </Routes>

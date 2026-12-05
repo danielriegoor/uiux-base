@@ -16,6 +16,16 @@ export const appBuildOptions = {
             priority: 25
           },
           {
+            name: "vendor-dnd",
+            test: /node_modules[\\/]@dnd-kit[\\/]/,
+            priority: 26
+          },
+          {
+            name: "vendor-forms",
+            test: /node_modules[\\/](react-hook-form|zod)[\\/]/,
+            priority: 26
+          },
+          {
             name: "vendor-radix",
             test: /node_modules[\\/]@radix-ui[\\/]/,
             priority: 20

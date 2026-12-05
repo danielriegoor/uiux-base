@@ -43,4 +43,8 @@ describe("compatibilidade pública", () => {
   it("exporta os padrões de coleções controladas", () => {
     for (const name of ["PageHeader", "CollectionToolbar"]) expect(api).toHaveProperty(name);
   });
+
+  it("mantém as capacidades opcionais fora do entrypoint raiz", () => {
+    for (const name of ["Kanban", "SortableList"]) expect(api).not.toHaveProperty(name);
+  });
 });
