@@ -76,3 +76,19 @@ Uso e integração modal: [Kanban](../../kanban.md).
 check:impact deve selecionar full por manifests/lock, multi-entry e scripts de
 pacote/build. Não é repetição arbitrária: esses limites exigem pacote e suites
 integrais. Registrar resultado do candidato, review, CI e paridade antes do merge.
+
+Primeiro commit fbfdfac: hook full verde, incluindo quatro consumidores reais,
+80 testes UI e12 do planner, demais workspaces/builds/tipos/publint/ATTW.
+Antes do push, a revisão independente encontrou P2: mesmo IDs/ordem, bloquear
+origem/destino após criar draft ainda permitia confirmar. RED reproduziu as duas
+falhas; participantIds privado revalida todos os movimentos antes da confirmação.
+21 focais verdes cobrem bloqueio, rascunho composto, reabilitação e equivalência
+false/undefined. Payload público não mudou.
+
+O planner era seguro mas conservador para /kanban: marcava subpath desconhecido
+e acionaria full em toda mudança futura. RED/GREEN acrescentou resolução via
+exports.types estático do manifesto do candidato, somente para fonte única
+existente. O grafo real agora alcança ordering/KanbanLab/App sem omitir consumidor;
+subpath inválido, wildcard, traversal, externo ou fonte ausente continua full.
+19 testes do planner e lint verdes. O novo checkpoint deve executar full porque
+a própria política mudou; isso preserva o gate e permite impacto real depois.

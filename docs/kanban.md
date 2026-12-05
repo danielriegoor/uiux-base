@@ -44,6 +44,12 @@ o rascunho; sem mudança não há comando. Só as props do consumidor definem a
 ordem canônica. Uma Promise do callback ajuda a controlar espera e falha na UI,
 sem garantir persistência. Não há retry, HTTP ou storage interno.
 
+Se uma origem ou destino participante do rascunho ficar disabled antes de
+Confirmar, a lista retorna à ordem canônica sem emitir a intenção. Reabilitar o
+item não revive o rascunho antigo. Ao trocar conta/recurso, use uma key de escopo
+na composição para reiniciar gesto e draft; vincule a operação ao escopo capturado
+no adapter. Os controles visuais não substituem autorização no servidor.
+
 ## Altura, scroll e foco
 
 O quadro precisa de altura disponível no consumidor. Use a cadeia de layout

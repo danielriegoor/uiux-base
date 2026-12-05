@@ -386,6 +386,51 @@ describe("SortableList com confirmação", () => {
     expect(visibleOrder()).toEqual(["Alfa", "Beta", "Gama"]);
   });
 
+  it.each([{ blockedId: "a", position: "origem" }, { blockedId: "b", position: "destino" }])("descarta o rascunho quando o item de $position fica bloqueado", async ({ blockedId }) => {
+    const user = userEvent.setup();
+    const onReorder = vi.fn();
+    const list = (current: typeof items) => <SortableList items={current} renderItem={(item) => <h3>{item.label}</h3>} onReorder={onReorder} />;
+    const { rerender } = render(list(items));
+    await user.click(screen.getByRole("button", { name: "Descer Alfa" }));
+    expect(visibleOrder()).toEqual(["Beta", "Alfa", "Gama"]);
+
+    rerender(list(items.map((item) => item.id === blockedId ? { ...item, disabled: true } : item)));
+    const confirm = screen.getByRole("button", { name: "Confirmar" });
+    await user.click(confirm);
+
+    expect(onReorder).not.toHaveBeenCalled();
+    expect(confirm).toBeDisabled();
+    expect(visibleOrder()).toEqual(["Alfa", "Beta", "Gama"]);
+
+    rerender(list(items));
+    expect(confirm).toBeDisabled();
+    expect(visibleOrder()).toEqual(["Alfa", "Beta", "Gama"]);
+
+    await user.click(screen.getByRole("button", { name: "Descer Alfa" }));
+    await user.click(confirm);
+    expect(onReorder).toHaveBeenCalledExactlyOnceWith({ previousIds: ["a", "b", "c"], orderedIds: ["b", "a", "c"] });
+  });
+
+  it("revalida também os participantes de movimentos anteriores do rascunho", async () => {
+    const user = userEvent.setup();
+    const onReorder = vi.fn();
+    const currentItems = [items[0], items[1], { ...items[2], disabled: false }, { id: "d", label: "Delta" }];
+    const list = (current: typeof currentItems) => <SortableList items={current} renderItem={(item) => <h3>{item.label}</h3>} onReorder={onReorder} />;
+    const { rerender } = render(list(currentItems));
+    await user.click(screen.getByRole("button", { name: "Descer Alfa" }));
+    await user.click(screen.getByRole("button", { name: "Descer Gama" }));
+    expect(visibleOrder()).toEqual(["Beta", "Alfa", "Delta", "Gama"]);
+
+    rerender(list(currentItems.map((item) => ({ ...item, disabled: false }))));
+    expect(screen.getByRole("button", { name: "Confirmar" })).toBeEnabled();
+    expect(visibleOrder()).toEqual(["Beta", "Alfa", "Delta", "Gama"]);
+
+    rerender(list(currentItems.map((item) => item.id === "b" ? { ...item, disabled: true } : item)));
+    expect(screen.getByRole("button", { name: "Confirmar" })).toBeDisabled();
+    expect(visibleOrder()).toEqual(["Alfa", "Beta", "Gama", "Delta"]);
+    expect(onReorder).not.toHaveBeenCalled();
+  });
+
   it("descarta o rascunho no Escape e no Cancelar sem enviar intenção", async () => {
     const user = userEvent.setup();
     const onReorder = vi.fn();

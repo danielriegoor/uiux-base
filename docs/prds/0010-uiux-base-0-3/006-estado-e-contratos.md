@@ -1,6 +1,6 @@
 # PRD 006 — Receitas de estado e contratos
 
-Status: **blocked: 005 não concluída**. Implementação: não iniciada.
+Status: **ready for execution após merge da 005**. Implementação: não iniciada.
 Branch: `codex/uiux-03-006-state`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

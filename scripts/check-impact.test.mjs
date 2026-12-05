@@ -60,6 +60,67 @@ function fixture(t) {
   return { root, git, write };
 }
 
+const kanbanExport = { types: "./dist/kanban/index.d.ts", import: "./dist/kanban.js" };
+const kanbanComponent = "packages/ui/src/kanban/SortableList.tsx";
+
+function kanbanFixture(t, exports = { "./kanban": kanbanExport, "./kanban.css": "./dist/kanban.css" }) {
+  const { root, git, write } = fixture(t);
+  const manifest = JSON.parse(git("show", "HEAD:packages/ui/package.json"));
+  write("packages/ui/package.json", JSON.stringify({ ...manifest, exports }));
+  write(kanbanComponent, "export function SortableList() { return 1; }");
+  write("packages/ui/src/kanban/index.ts", 'export { SortableList } from "./SortableList";');
+  write("packages/ui/src/kanban/ordering.test.ts", 'import { SortableList } from "./index";\nSortableList();');
+  write("apps/demo/src/patterns/kanban/KanbanLab.tsx", [
+    'import { SortableList } from "uiux-base/kanban";',
+    'import "uiux-base/kanban.css";',
+    "export function KanbanLab() { return SortableList(); }"
+  ].join("\n"));
+  write("apps/demo/src/patterns/kanban/KanbanLab.test.tsx", 'import { KanbanLab } from "./KanbanLab";\nKanbanLab();');
+  write("apps/demo/src/App.ts", 'export function App() { return import("./patterns/kanban/KanbanLab"); }');
+  git("add", ".");
+  git("commit", "--quiet", "-m", "optional workspace entrypoint");
+  return { root, git, write };
+}
+
+test("export opcional seleciona o teste local, KanbanLab e App sem trazer testes alheios", (t) => {
+  const { root, git, write } = kanbanFixture(t);
+  write(kanbanComponent, "export function SortableList() { return 2; }");
+  git("add", kanbanComponent);
+  const plan = createImpactPlan(root, ["--staged"]);
+  assert.equal(plan.mode, "impact");
+  assert.deepEqual(plan.tests, [
+    "apps/demo/src/App.test.ts",
+    "apps/demo/src/patterns/kanban/KanbanLab.test.tsx",
+    "packages/ui/src/kanban/ordering.test.ts"
+  ]);
+});
+
+test("export de subpath sem fonte no candidato usa o gate completo", (t) => {
+  const { root, git } = kanbanFixture(t);
+  git("rm", "packages/ui/src/kanban/index.ts");
+  const plan = createImpactPlan(root, ["--staged"]);
+  assert.equal(plan.mode, "full");
+  assert.ok(plan.commands.some((args) => args.join(" ") === "npm run check"));
+});
+
+test("subpath desconhecido ou export sem alvo estático local usa o gate completo", async (t) => {
+  const examples = [
+    ["desconhecido", {}],
+    ["wildcard", { "./*": kanbanExport }],
+    ["alvo externo", { "./kanban": { ...kanbanExport, types: "../app-kit/dist/index.d.ts" } }],
+    ["traversal", { "./kanban": { ...kanbanExport, types: "./dist/kanban/../index.d.ts" } }]
+  ];
+  for (const [name, exports] of examples) {
+    await t.test(name, (subtest) => {
+      const { root, write } = kanbanFixture(subtest, exports);
+      write(kanbanComponent, "export function SortableList() { return 2; }");
+      const plan = createImpactPlan(root, []);
+      assert.equal(plan.mode, "full");
+      assert.ok(plan.commands.some((args) => args.join(" ") === "npm run check"));
+    });
+  }
+});
+
 test("docs-only valida diff e links do candidato, sem comandos npm", (t) => {
   const { root, git, write } = fixture(t);
   write("docs/guide.md", "# Guia\n\n[Uso](../README.md#uso)");

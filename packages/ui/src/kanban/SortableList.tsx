@@ -24,7 +24,7 @@ export type SortableListProps<Item extends SortableListItem> = {
   labels?: { drag?: string; up?: string; down?: string; pending?: string; failure?: string };
 };
 
-type Draft = SortableListReorderIntent & { itemId: string };
+type Draft = SortableListReorderIntent & { itemId: string; participantIds: string[] };
 
 const itemKey = (id: string) => `item:${id}`;
 
@@ -47,11 +47,14 @@ export function SortableList<Item extends SortableListItem>({
   const [confirming, setConfirming] = useState(false);
   const [failedOrder, setFailedOrder] = useState<string[] | null>(null);
   const canonicalIds = items.map((item) => item.id);
-  const draftIsCurrent = draft && sameOrder(draft.previousIds, canonicalIds);
+  const itemsById = new Map(items.map((item) => [item.id, item]));
+  const draftIsCurrent = draft && sameOrder(draft.previousIds, canonicalIds) && draft.participantIds.every((id) => {
+    const item = itemsById.get(id);
+    return item !== undefined && !item.disabled;
+  });
   if (draft && !draftIsCurrent) setDraft(null);
   if (failedOrder && !sameOrder(failedOrder, canonicalIds)) setFailedOrder(null);
 
-  const itemsById = new Map(items.map((item) => [item.id, item]));
   const orderedIds = draftIsCurrent ? draft.orderedIds : canonicalIds;
   const orderedItems = orderedIds.flatMap((id) => {
     const item = itemsById.get(id);
@@ -83,7 +86,12 @@ export function SortableList<Item extends SortableListItem>({
 
     const nextIds = arrayMove(orderedIds, from, to);
     setFailedOrder(null);
-    setDraft(sameOrder(canonicalIds, nextIds) ? null : { itemId: source.id, previousIds: canonicalIds, orderedIds: nextIds });
+    setDraft(sameOrder(canonicalIds, nextIds) ? null : {
+      itemId: source.id,
+      previousIds: canonicalIds,
+      orderedIds: nextIds,
+      participantIds: [...new Set([...(draft?.participantIds ?? []), source.id, target.id])]
+    });
     if (control) {
       const following = orderedItems[to + Math.sign(to - from)];
       if (!following || following.disabled) restoreActionFocus(control, source.id);
