@@ -3,14 +3,16 @@ import {
   ArrowUp,
   ArrowUpDown
 } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type JSX, type ReactNode } from "react";
 import {
   flexRender,
+  functionalUpdate,
   getCoreRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
+  type CellContext,
   type ColumnDef,
   type OnChangeFn,
   type PaginationState,
@@ -24,6 +26,22 @@ import { DataTableEmptyState } from "./DataTableEmptyState";
 import { DataTablePagination } from "./DataTablePagination";
 import { DataTableToolbar } from "./DataTableToolbar";
 
+export type DataTableState = {
+  pagination: PaginationState;
+  sorting: SortingState;
+  globalFilter: string;
+};
+
+export type ManualDataTableOptions = {
+  state: DataTableState;
+  onStateChange: (next: DataTableState) => void;
+} & (
+  | { totalRows: number; hasNext?: boolean }
+  | { totalRows?: undefined; hasNext: boolean }
+);
+
+type DataTableRowId<TData> = (originalRow: TData, index: number, parent?: Row<TData>) => string;
+
 export type DataTableProps<TData> = {
   className?: string;
   columns: ColumnDef<TData>[];
@@ -32,9 +50,12 @@ export type DataTableProps<TData> = {
   emptyTitle?: string;
   error?: boolean | string;
   errorTitle?: string;
-  getRowId?: (originalRow: TData, index: number, parent?: Row<TData>) => string;
+  getRowId?: DataTableRowId<TData>;
   initialPageSize?: number;
   loading?: boolean;
+  manual?: undefined;
+  refreshing?: boolean;
+  showToolbar?: boolean;
   pageSizeOptions?: number[];
   renderRowActions?: (row: Row<TData>) => ReactNode;
   rowActionsLabel?: string;
@@ -43,6 +64,16 @@ export type DataTableProps<TData> = {
   tableLabel: string;
   toolbarActions?: ReactNode;
 };
+
+export type ManualDataTableProps<TData> = Omit<DataTableProps<TData>, "getRowId" | "manual"> & {
+  getRowId: DataTableRowId<TData>;
+  manual: ManualDataTableOptions;
+};
+
+function RowActionsCell<TData>({ row, table }: CellContext<TData, unknown>) {
+  const meta = table.options.meta as Pick<DataTableProps<TData>, "renderRowActions"> | undefined;
+  return <div className="flex justify-end">{meta?.renderRowActions?.(row)}</div>;
+}
 
 function SortIndicator({ direction }: { direction: false | "asc" | "desc" }) {
   if (direction === "asc") {
@@ -56,6 +87,8 @@ function SortIndicator({ direction }: { direction: false | "asc" | "desc" }) {
   return <ArrowUpDown aria-hidden="true" className="h-3.5 w-3.5" />;
 }
 
+export function DataTable<TData>(props: ManualDataTableProps<TData>): JSX.Element;
+export function DataTable<TData>(props: DataTableProps<TData>): JSX.Element;
 export function DataTable<TData>({
   className,
   columns,
@@ -67,48 +100,70 @@ export function DataTable<TData>({
   getRowId,
   initialPageSize = 10,
   loading = false,
+  manual,
   pageSizeOptions = [10, 25, 50],
   renderRowActions,
+  refreshing = false,
   rowActionsLabel = "Acoes",
   searchPlaceholder,
+  showToolbar = true,
   tableDescription,
   tableLabel,
   toolbarActions
-}: DataTableProps<TData>) {
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [globalFilter, setGlobalFilter] = useState("");
-  const [pagination, setPagination] = useState<PaginationState>({
+}: DataTableProps<TData> | ManualDataTableProps<TData>) {
+  const [clientSorting, setClientSorting] = useState<SortingState>([]);
+  const [clientFilter, setClientFilter] = useState("");
+  const [clientPagination, setClientPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: initialPageSize
   });
+  const state = manual?.state ?? {
+    globalFilter: clientFilter, pagination: clientPagination, sorting: clientSorting
+  };
 
+  const hasRowActions = Boolean(renderRowActions);
   const tableColumns = useMemo<ColumnDef<TData>[]>(
     () =>
-      renderRowActions
+      hasRowActions
         ? [
             ...columns,
             {
-              cell: ({ row }) => (
-                <div className="flex justify-end">{renderRowActions(row)}</div>
-              ),
+              cell: RowActionsCell<TData>,
               enableSorting: false,
               header: rowActionsLabel,
               id: "__row_actions"
             }
           ]
         : columns,
-    [columns, renderRowActions, rowActionsLabel]
+    [columns, hasRowActions, rowActionsLabel]
   );
 
-  const updateGlobalFilter = (value: string) => {
-    setGlobalFilter(value);
-    setPagination((current) => ({ ...current, pageIndex: 0 }));
+  const updateGlobalFilter = (globalFilter: string) => {
+    if (manual) {
+      manual.onStateChange({ ...state, globalFilter, pagination: { ...state.pagination, pageIndex: 0 } });
+      return;
+    }
+    setClientFilter(globalFilter);
+    setClientPagination((current) => ({ ...current, pageIndex: 0 }));
   };
 
   const handlePaginationChange: OnChangeFn<PaginationState> = (updater) => {
-    setPagination((current) =>
-      typeof updater === "function" ? updater(current) : updater
-    );
+    if (manual) {
+      const next = functionalUpdate(updater, state.pagination);
+      const pagination = next.pageSize === state.pagination.pageSize ? next : { ...next, pageIndex: 0 };
+      manual.onStateChange({ ...state, pagination });
+      return;
+    }
+    setClientPagination(updater);
+  };
+
+  const handleSortingChange: OnChangeFn<SortingState> = (updater) => {
+    if (manual) {
+      const sorting = functionalUpdate(updater, state.sorting);
+      manual.onStateChange({ ...state, sorting, pagination: { ...state.pagination, pageIndex: 0 } });
+      return;
+    }
+    setClientSorting(updater);
   };
 
   // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table owns the table instance methods.
@@ -116,23 +171,32 @@ export function DataTable<TData>({
     columns: tableColumns,
     data,
     getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    getFilteredRowModel: manual ? undefined : getFilteredRowModel(),
+    getPaginationRowModel: manual ? undefined : getPaginationRowModel(),
     getRowId,
-    getSortedRowModel: getSortedRowModel(),
+    getSortedRowModel: manual ? undefined : getSortedRowModel(),
     globalFilterFn: "includesString",
-    onGlobalFilterChange: setGlobalFilter,
+    manualFiltering: Boolean(manual),
+    manualPagination: Boolean(manual),
+    manualSorting: Boolean(manual),
+    meta: { renderRowActions },
+    onGlobalFilterChange: manual
+      ? (updater) => updateGlobalFilter(functionalUpdate(updater, state.globalFilter))
+      : setClientFilter,
     onPaginationChange: handlePaginationChange,
-    onSortingChange: setSorting,
-    state: {
-      globalFilter,
-      pagination,
-      sorting
-    }
+    onSortingChange: handleSortingChange,
+    pageCount: manual && manual.totalRows === undefined ? -1 : undefined,
+    rowCount: manual?.totalRows,
+    state
   });
 
   const visibleRows = table.getRowModel().rows;
-  const totalRows = table.getFilteredRowModel().rows.length;
+  const totalRows = manual ? manual.totalRows : table.getFilteredRowModel().rows.length;
+  const resultLabel = totalRows === undefined ? undefined : totalRows + (totalRows === 1 ? " registro" : " registros");
+  const pageInfo = manual ? {
+    pageCount: manual.totalRows === undefined ? undefined : table.getPageCount(),
+    hasNext: manual.hasNext ?? table.getCanNextPage()
+  } : undefined;
 
   if (loading) {
     return (
@@ -166,20 +230,33 @@ export function DataTable<TData>({
         className
       )}
     >
-      <DataTableToolbar
-        actions={toolbarActions}
-        filterValue={globalFilter}
-        onFilterChange={updateGlobalFilter}
-        resultLabel={`${totalRows} registro${totalRows === 1 ? "" : "s"}`}
-        searchPlaceholder={searchPlaceholder}
-      />
+      {showToolbar ? (
+        <DataTableToolbar
+          actions={toolbarActions}
+          filterValue={state.globalFilter}
+          onFilterChange={updateGlobalFilter}
+          resultLabel={resultLabel}
+          searchPlaceholder={searchPlaceholder}
+        />
+      ) : null}
+      {refreshing ? (
+        <p className="border-b border-[var(--ui-border-default)] px-3 py-2 text-sm text-[var(--ui-text-muted)]" role="status">
+          Atualizando registros…
+        </p>
+      ) : null}
       {tableDescription ? (
         <div className="border-b border-[var(--ui-border-default)] px-3 py-2 text-sm leading-6 text-[var(--ui-text-muted)]">
           {tableDescription}
         </div>
       ) : null}
-      <div className="overflow-x-auto">
+      <div
+        aria-label={"Rolagem horizontal da tabela " + tableLabel}
+        className="overflow-x-auto focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] focus-visible:ring-inset"
+        role="region"
+        tabIndex={0}
+      >
         <table
+          aria-busy={refreshing || undefined}
           aria-label={tableLabel}
           className="min-w-[720px] table-auto border-collapse text-left text-sm"
         >
@@ -250,7 +327,7 @@ export function DataTable<TData>({
           </tbody>
         </table>
       </div>
-      <DataTablePagination pageSizeOptions={pageSizeOptions} table={table} />
+      <DataTablePagination pageInfo={pageInfo} pageSizeOptions={pageSizeOptions} table={table} />
     </section>
   );
 }

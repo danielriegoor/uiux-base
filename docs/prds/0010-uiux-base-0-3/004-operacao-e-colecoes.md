@@ -1,7 +1,10 @@
 # PRD 004 — Operação, coleções e navegação
 
-Status: **ready for execution após merge da 003**. Implementação: não iniciada.
+Status: **completed após merge deste checkpoint**. Implementação e QA concluídos.
 Branch: `codex/uiux-03-004-collections`. Alvo: `main`. Versão planejada: `0.3.0`.
+
+[Evidências de comportamento, tipos e impacto](evidencia-004.md). Revisão e CI
+do head final exigidos antes de integrar; nenhuma dependência nova.
 
 ## Contexto e objetivo
 

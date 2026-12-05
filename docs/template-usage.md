@@ -87,6 +87,9 @@ o fallback visual; a divisao de codigo vem do import dinamico.
 
 ## Contratos no MVP
 
+Para tabela client/manual, toolbar e navegação controlada, veja
+[coleções e navegação](collections-and-navigation.md).
+
 Para Field, PasswordInput e composição acessível de overlays, consulte
 [formulários e overlays](forms-and-overlays.md).
 

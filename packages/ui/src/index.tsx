@@ -26,7 +26,10 @@ export { FormSection, type FormSectionProps } from "./components/forms/FormSecti
 export { SubmitBar, type SubmitBarProps } from "./components/forms/SubmitBar";
 export {
   DataTable,
-  type DataTableProps
+  type DataTableProps,
+  type ManualDataTableProps,
+  type DataTableState,
+  type ManualDataTableOptions
 } from "./components/data-display/DataTable";
 export {
   DataTableEmptyState,
@@ -127,3 +130,5 @@ export function UiFoundationMark() {
 }
 export { Field, FieldLabel, FieldDescription, FieldError, type FieldProps } from "./components/forms/Field";
 export { PasswordInput, type PasswordInputProps } from "./components/ui/password-input";
+export { PageHeader, type PageHeaderProps } from "./components/layout/PageHeader";
+export { CollectionToolbar, type CollectionToolbarProps } from "./components/data-display/CollectionToolbar";

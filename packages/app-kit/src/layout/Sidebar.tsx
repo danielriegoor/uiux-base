@@ -1,4 +1,5 @@
-import { useId, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { NavigationItem } from "../navigation/types";
 
 export type SidebarRenderLinkProps = {
@@ -10,6 +11,7 @@ export type SidebarRenderLinkProps = {
 export type SidebarGroup = {
   label: string;
   items: NavigationItem[];
+  disclosure?: { expanded: boolean; onExpandedChange: (expanded: boolean) => void };
 };
 
 export type SidebarProps = {
@@ -25,6 +27,62 @@ export type SidebarProps = {
 
 function cx(...classes: Array<string | undefined | false>) {
   return classes.filter(Boolean).join(" ");
+}
+
+function SidebarDisclosure({ children, disclosure, label, labelId }: {
+  children: ReactNode;
+  disclosure: NonNullable<SidebarGroup["disclosure"]>;
+  label: string;
+  labelId: string;
+}) {
+  const { expanded, onExpandedChange } = disclosure;
+  const trigger = useRef<HTMLButtonElement>(null);
+  const items = useRef<HTMLDivElement>(null);
+  const focusWithin = useRef(false);
+  const itemsId = labelId + "-items";
+
+  useEffect(() => {
+    if (expanded || !focusWithin.current) return;
+
+    const element = trigger.current;
+    if (!element) return;
+    const { activeElement, body } = element.ownerDocument;
+    if (items.current?.contains(activeElement) || activeElement === body) {
+      element.focus({ preventScroll: true });
+    }
+    focusWithin.current = false;
+  }, [expanded]);
+
+  return (
+    <section aria-labelledby={labelId} className="mb-4 space-y-1 last:mb-0">
+      <button
+        aria-controls={itemsId}
+        aria-expanded={expanded}
+        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control,var(--radius-md,0.375rem))] px-3 text-start text-xs font-semibold uppercase tracking-wide text-[var(--ui-text-muted)] hover:bg-[var(--ui-surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)]"
+        id={labelId}
+        onClick={() => onExpandedChange(!expanded)}
+        ref={trigger}
+        type="button"
+      >
+        {label}
+        <ChevronDown aria-hidden="true" className={expanded ? "shrink-0 rotate-180" : "shrink-0"} size={16} />
+      </button>
+      <div
+        className="space-y-1"
+        hidden={!expanded}
+        id={itemsId}
+        onBlurCapture={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+            focusWithin.current = false;
+          }
+        }}
+        onFocusCapture={() => { focusWithin.current = true; }}
+        ref={items}
+      >
+        {children}
+      </div>
+    </section>
+  );
 }
 
 function renderItemContent(item: NavigationItem) {
@@ -58,7 +116,7 @@ export function Sidebar({
   function renderItems(navItems: NavigationItem[]) {
     return navItems.map((item) => {
       const itemClassName = cx(
-        "flex min-h-11 min-w-0 items-center gap-3 rounded-md border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] motion-reduce:transition-none",
+        "flex min-h-11 min-w-0 items-center gap-3 rounded-[var(--ui-radius-control,var(--radius-md,0.375rem))] border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-ring)] motion-reduce:transition-none",
         item.isCurrent
           ? "border-[var(--ui-accent-border)] bg-[var(--ui-accent-surface)] text-[var(--ui-accent-text)]"
           : "border-transparent text-[var(--ui-text-body)] hover:bg-[var(--ui-surface-muted)] hover:text-[var(--ui-text-strong)]",
@@ -99,6 +157,12 @@ export function Sidebar({
         {items ? renderItems(items) : groups.map((group, index) => {
           if (group.items.length === 0) return null;
           const labelId = `${headingId}-${index}`;
+
+          if (group.disclosure) return (
+            <SidebarDisclosure disclosure={group.disclosure} key={labelId} label={group.label} labelId={labelId}>
+              {renderItems(group.items)}
+            </SidebarDisclosure>
+          );
 
           return (
             <section aria-labelledby={labelId} className="mb-4 space-y-1 last:mb-0" key={labelId}>
