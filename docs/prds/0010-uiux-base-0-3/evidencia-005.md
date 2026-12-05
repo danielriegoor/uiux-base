@@ -92,3 +92,19 @@ existente. O grafo real agora alcança ordering/KanbanLab/App sem omitir consumi
 subpath inválido, wildcard, traversal, externo ou fonte ausente continua full.
 19 testes do planner e lint verdes. O novo checkpoint deve executar full porque
 a própria política mudou; isso preserva o gate e permite impacto real depois.
+
+O primeiro push foi recusado pelo hook: 15 timeouts de 5000ms no demo sob
+concorrência de processos na máquina, enquanto UI83 e planner19 passaram.
+O limite de workers do Vitest passa a2 por workspace para evitar saturação:
+nenhum timeout, assertion, arquivo selecionado ou cobertura foi reduzido.
+O log original permanece em TEMP/uiux-005-push.log. O candidato com essa
+configuração deve passar novamente pelos hooks normais antes de ser enviado.
+
+Com dois workers, demo22/24 passou. O teste do Lab revelou dependência do
+relógio real: a simulação650ms podia remover o status pending entre busca e
+assertion. Os testes passam a controlar esse timer e preservar todas as
+verificações de pending, decisão, payload, rollback e foco. O runtime mantém
+a simulação; o teste deixa de competir com a velocidade da máquina.
+Focal final3/3 verde, preservando userEvent fora do relógio da decisão; apenas
+o change nativo/click da decisão usa fireEvent durante o avanço controlado.
+Nenhuma mudança de runtime foi necessária. Log TEMP/uiux-005-lab-clock.log.

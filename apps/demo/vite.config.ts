@@ -8,6 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), guardOptionalFeatureChunks()],
   build: appBuildOptions,
   test: {
+    maxWorkers: 2,
     environment: "jsdom",
     setupFiles: "../../vitest.setup.ts"
   }

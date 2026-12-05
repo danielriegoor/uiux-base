@@ -1,9 +1,28 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { KanbanLab } from "./KanbanLab";
 
+// The Testing Library async wrapper waits on its own timer. Interactions
+// driven by userEvent run outside the simulated decision clock.
+function selectWorkDestination(move: HTMLElement) {
+  const option = within(move).getByRole<HTMLOptionElement>("option", { name: "Em curso" });
+  move.focus();
+  fireEvent.change(move, { target: { value: option.value } });
+}
+
+async function resolveLocalDecision() {
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(650);
+  });
+}
+
 describe("laboratório de quadro e ordenação", () => {
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
   it("emite uma intenção válida e mostra o mesmo quadro no diálogo depois do aceite local", async () => {
     const user = userEvent.setup();
     const onMoveIntent = vi.fn();
@@ -14,17 +33,20 @@ describe("laboratório de quadro e ordenação", () => {
     const move = from.getByRole("combobox", { name: "Mover Plano de amostra" });
 
     expect(within(move).getByRole("option", { name: "Arquivo bloqueado" })).toBeDisabled();
-    await user.selectOptions(move, within(move).getByRole("option", { name: "Em curso" }));
-    expect(await board.findByText("Aguardando decisão local…")).toBeVisible();
+    vi.useFakeTimers();
+    selectWorkDestination(move);
+    expect(board.getByText("Aguardando decisão local…")).toBeVisible();
     expect(onMoveIntent).toHaveBeenCalledTimes(1);
     expect(onMoveIntent.mock.calls[0][0]).toMatchObject({
       cardId: "plano",
       from: { columnId: "prepare", index: 0 },
       to: { columnId: "work" }
     });
-    expect(await board.findByText("Movimento aceito na simulação.", {}, { timeout: 2500 })).toBeVisible();
+    await resolveLocalDecision();
+    expect(board.getByText("Movimento aceito na simulação.")).toBeVisible();
     expect(within(board.getByRole("region", { name: "Em curso" })).getByText("Plano de amostra")).toBeVisible();
 
+    vi.useRealTimers();
     await user.click(screen.getByRole("button", { name: "Abrir quadro no diálogo" }));
     const dialog = within(screen.getByRole("dialog", { name: "Quadro no diálogo" }));
     expect(within(dialog.getByRole("region", { name: "Em curso" })).getByText("Plano de amostra")).toBeVisible();
@@ -41,14 +63,16 @@ describe("laboratório de quadro e ordenação", () => {
     await user.click(dialog.getByRole("checkbox", { name: "Rejeitar próximo movimento" }));
     const prepare = within(dialog.getByRole("region", { name: "Preparar" }));
     const move = prepare.getByRole("combobox", { name: "Mover Plano de amostra" });
-    await user.selectOptions(move, within(move).getByRole("option", { name: "Em curso" }));
+    vi.useFakeTimers();
+    selectWorkDestination(move);
 
-    expect(await dialog.findByText("Aguardando decisão local…")).toBeVisible();
+    expect(dialog.getByText("Aguardando decisão local…")).toBeVisible();
     const work = within(dialog.getByRole("region", { name: "Em curso" }));
     expect(work.getByText("Plano de amostra")).toBeVisible();
-    expect(await dialog.findByText("Movimento rejeitado na simulação. Posição original restaurada.", {}, { timeout: 2500 })).toBeVisible();
+    await resolveLocalDecision();
+    expect(dialog.getByText("Movimento rejeitado na simulação. Posição original restaurada.")).toBeVisible();
     expect(prepare.getByText("Plano de amostra")).toBeVisible();
-    await waitFor(() => { expect(prepare.getByRole("combobox", { name: "Mover Plano de amostra" })).toHaveFocus(); });
+    expect(prepare.getByRole("combobox", { name: "Mover Plano de amostra" })).toHaveFocus();
     expect(work.queryByText("Plano de amostra")).not.toBeInTheDocument();
     expect(onMoveIntent).toHaveBeenCalledTimes(1);
   });
@@ -68,15 +92,18 @@ describe("laboratório de quadro e ordenação", () => {
 
     await user.click(panel.getByRole("button", { name: "Descer Resumo neutro" }));
     const confirm = panel.getByRole("button", { name: "Confirmar ordem" });
-    await user.click(confirm);
+    vi.useFakeTimers();
+    fireEvent.click(confirm);
     expect(onReorderIntent).toHaveBeenCalledTimes(1);
     expect(onReorderIntent.mock.calls[0][0]).toEqual({
       previousIds: ["brief", "collect", "presentation", "library"],
       orderedIds: ["collect", "brief", "presentation", "library"]
     });
 
-    expect(await panel.findByText("Ordem aceita na simulação.", {}, { timeout: 2500 })).toBeVisible();
-    await waitFor(() => { expect(confirm).toBeDisabled(); });
+    expect(panel.getByText("Aguardando decisão local…")).toBeVisible();
+    await resolveLocalDecision();
+    expect(panel.getByText("Ordem aceita na simulação.")).toBeVisible();
+    expect(confirm).toBeDisabled();
     expect(onReorderIntent).toHaveBeenCalledTimes(1);
   });
 });
