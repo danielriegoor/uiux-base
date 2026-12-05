@@ -31,9 +31,21 @@ npm run check, empacote e instale em consumidor temporario antes do PR.
 
 ## Publicar nova versao
 
+Receita histórica de distribuição; não executar em paralelo ao workflow OIDC.
+Para a 0.3.0, seguir exclusivamente o gate e o prompt da
+[PRD 010](../prds/0010-uiux-base-0-3/010-publicacao-npm.md).
+
 ```text
-Confirme diff e semver dos dois packages publicos. Rode npm ci e npm run check.
-Publique uiux-base-app-kit antes de uiux-base, valide npm view e instale
-uiux-base pelo registry em um diretorio temporario. Diferencie GitHub/CI da
-prova de publicacao npm.
+Confirme versao, SHA e autorizacao de publicacao antes de qualquer gatilho.
+Use o workflow OIDC existente, que publica app-kit antes de ui. Valide npm view
+e instalacao limpa pelo registry, sem publicacao manual concorrente.
+Para 0.3.0, execute somente a PRD 010 e seus gates; Git/CI nao provam npm.
 ```
+
+## Executar a evolução modular 0.3.0
+
+O [mapa](../prds/0010-uiux-base-0-3/000-mapa-execucao.md), a
+[matriz](../prds/0010-uiux-base-0-3/matriz-extracao.md) e os
+[prompts 001–010](../prds/0010-uiux-base-0-3/prompts-0-3-001-010.md) definem a
+sequência. Comece pela PRD 001; as próximas dependem dos gates anteriores.
+O refactor novo da RiegosDev é consumidor futuro e não integra a baseline.

@@ -118,3 +118,9 @@ docs                uso, arquitetura, QA e decisoes
 
 Veja [docs/template-usage.md](docs/template-usage.md) para adocao e
 [docs/conventions.md](docs/conventions.md) para as fronteiras arquiteturais.
+
+## Planejamento da 0.3.0
+
+A ampliação modular está [planejada nesta trilha](docs/prds/0010-uiux-base-0-3/000-mapa-execucao.md).
+Consulte a matriz de extração e execute uma PRD por vez. O pacote instalado
+continua em 0.2.0; o planejamento não anuncia novas capacidades como disponíveis.
