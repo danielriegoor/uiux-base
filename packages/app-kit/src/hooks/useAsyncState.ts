@@ -32,8 +32,11 @@ export function useAsyncState<TData, TError = unknown>(
   });
 
   useEffect(() => {
+    isMountedRef.current = true;
+
     return () => {
       isMountedRef.current = false;
+      runIdRef.current += 1;
     };
   }, []);
 

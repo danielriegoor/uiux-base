@@ -33,7 +33,7 @@ protegendo clipping, altura útil, teclado e confirmação única.
 RED de estado/reordenação/comando único; Browser mouse/toque/teclado, scroll
 simultâneo e ghost fora do clip em shell/modal em 320x812 e 844x390.
 Dois consumidores por tarballs: root sem peers (npm ls/import/build Vite) e
-/kanban com peers/tipos. Sem --legacy-peer-deps. npm run check completo.
+/kanban com peers/tipos. Sem --legacy-peer-deps. npm run check:impact completo.
 Aplicar a validação transversal e o fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 

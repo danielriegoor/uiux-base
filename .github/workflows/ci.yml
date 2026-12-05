@@ -12,6 +12,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -22,5 +25,15 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Verify workspace and package tarballs
-        run: npm run check
+      - name: Verify changed workspaces and package boundaries
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_HEAD: ${{ github.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            npm run check:impact -- --merge-base --base "$PR_BASE" --head "$PR_HEAD"
+          else
+            npm run check:impact -- --base "$PUSH_BEFORE" --head "$PUSH_HEAD"
+          fi

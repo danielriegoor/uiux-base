@@ -1,12 +1,22 @@
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { StatusBadge, type StatusBadgeStatus } from "./StatusBadge";
 
 export type KpiCardProps = {
   label: string;
   value: ReactNode;
   trend?: ReactNode;
+  trendTone?: StatusBadgeStatus;
   helperText?: ReactNode;
   className?: string;
+};
+
+const trendLabels: Record<StatusBadgeStatus, string> = {
+  neutral: "Neutra",
+  info: "Informativa",
+  success: "Favorável",
+  warning: "Atenção",
+  danger: "Desfavorável"
 };
 
 export function KpiCard({
@@ -14,6 +24,7 @@ export function KpiCard({
   helperText,
   label,
   trend,
+  trendTone,
   value
 }: KpiCardProps) {
   return (
@@ -31,9 +42,15 @@ export function KpiCard({
           </p>
         </div>
         {trend ? (
-          <p className="rounded-full bg-[var(--ui-success-surface)] px-2 py-1 text-xs font-medium text-[var(--ui-success-text)]">
-            {trend}
-          </p>
+          trendTone ? (
+            <StatusBadge className="gap-1" status={trendTone}>
+              <span>{trendLabels[trendTone]} ·</span> <span>{trend}</span>
+            </StatusBadge>
+          ) : (
+            <p className="rounded-full bg-[var(--ui-success-surface)] px-2 py-1 text-xs font-medium text-[var(--ui-success-text)]">
+              {trend}
+            </p>
+          )
         ) : null}
       </div>
       {helperText ? (

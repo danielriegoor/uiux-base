@@ -47,6 +47,14 @@ Mudanca observavel React/DOM segue RED, implementacao minima e GREEN. Priorize
 classe sem valor para o usuario. axe-core cobre somente composicoes
 representativas; contraste e responsividade continuam com verificacao humana.
 
+No desenvolvimento incremental, use `npm run check:impact -- --plan` para
+inspecionar os motivos e `npm run check:impact` para executar. Hooks locais
+(`npm run hooks:install`) validam o candidato staged e os commits do push.
+Preserve hooks existentes e não ignore falhas. O planner amplia a validação
+quando política, dependências, build ou impacto desconhecido exigirem.
+Os comandos abaixo permanecem disponíveis; o gate integral é obrigatório no
+candidato de release e quando selecionado por impacto.
+
 ```bash
 npm run lint
 npm run typecheck

@@ -31,7 +31,7 @@ Manter a tabela local simples e acrescentar controle explícito para dados remot
 RED client vs manual com dados maiores que uma página, total remoto, callbacks,
 sem dupla filtragem e page reset. Header/disclosure, router real, voltar/filtros,
 teclado, 320px/landscape e tabela com scroll local. Tipos/build, bundle sem
-integração de negócio e npm run check.
+integração de negócio e npm run check:impact.
 Aplicar a validação transversal e o fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 

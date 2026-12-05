@@ -40,7 +40,7 @@ RED de gesto/lifecycle, Browser toque/teclado, pan vertical/pinch, StrictMode,
 timer ao ocultar/reexibir sem anular pausa manual, reduced motion, saveData e
 falha de play. Medir requisições iniciais
 e prefetch de próxima variante; não pausar vídeo alheio. SSR/hydration, tipos,
-pacote instalado, bundle sem engine e npm run check.
+pacote instalado, bundle sem engine e npm run check:impact.
 Aplicar a validação transversal e fechamento Git do [mapa](000-mapa-execucao.md).
 Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 

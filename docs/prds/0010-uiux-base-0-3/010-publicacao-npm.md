@@ -1,6 +1,6 @@
 # PRD 010 — Publicação npm autorizada
 
-Status: **blocked: 009 não concluída e publicação não autorizada**. Implementação: não iniciada.
+Status: **blocked: 009 não concluída; candidato final ainda não verificado**. Implementação: não iniciada.
 Branch: `codex/uiux-03-010-publish`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo
@@ -50,8 +50,9 @@ Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 ## Riscos e fora do escopo
 
 Tag/npm imutáveis. OIDC negado ou publicação parcial são gates reais.
-Sem autorização nominal, manter blocked e entregar candidato pronto; o pedido
-de planejamento de 04/12 não satisfaz esse gate.
+A autorização posterior de 04/12 para executar todos os slices até a conclusão
+cobre a versão 0.3.0 condicionada aos gates. Registrar seu vínculo com o SHA M
+verificado; não inferir autorização para outra versão, SHA não validado ou produto.
 Preservar outros chats, consumidores, dados, marcas e o refactor excluído.
 
 ## Fechamento e próxima PRD

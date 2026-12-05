@@ -1,6 +1,7 @@
 # Matriz de extração — uiux-base 0.3.0
 
-Estado: inventário revisado para planejamento; nenhuma capacidade nova implementada.
+Estado: inventário revisado; implementação e provas acompanhadas nos
+[checkpoints](checkpoints-implementacao.md). F01–F03 entram no checkpoint 001.
 As origens são proveniência técnica, não exemplos de domínio a copiar. Revalidar
 fonte e comportamento antes de cada extração; testes históricos não são execução atual.
 
