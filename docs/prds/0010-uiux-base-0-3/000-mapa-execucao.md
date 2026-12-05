@@ -1,6 +1,6 @@
 # uiux-base 0.3.0 — mapa de execução
 
-Data: 2026-12-04. Estado: implementação sequencial autorizada, com checkpoints.
+Data: 2026-12-04. Estado: **completed**, dez slices e publicação 0.3.0 comprovados.
 Destino: `danielriegoor/uiux-base`, branch canônica `main`.
 Base: `bfa3c5aca50a2e87ba18384a5101dd0d88eb2254`, release `v0.2.0`.
 Branch deste planejamento: `codex/uiux-0-3-plan`.
@@ -58,20 +58,21 @@ todos os slices, respeitando hooks e testes por impacto.
 
 | PRD | Objetivo | Branch | Estado / gate |
 | --- | --- | --- | --- |
-| [001](001-correcoes-fundacao.md) | Async, campos, cancelamento e tendência | `codex/uiux-03-001-foundation` | completed no checkpoint desta PR |
-| [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | completed após integrar este checkpoint |
-| [003](003-formularios-e-overlays.md) | Campos, senha e overlays acessíveis | `codex/uiux-03-003-forms` | completed após integrar este checkpoint |
-| [004](004-operacao-e-colecoes.md) | Cabeçalhos, coleções, tabelas e navegação | `codex/uiux-03-004-collections` | completed após integrar este checkpoint |
-| [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | completed após integrar este checkpoint |
-| [006](006-estado-e-contratos.md) | Receitas de estado, autosave e conflito | `codex/uiux-03-006-state` | completed após integrar este checkpoint |
+| [001](001-correcoes-fundacao.md) | Async, campos, cancelamento e tendência | `codex/uiux-03-001-foundation` | completed; PR #12 integrada |
+| [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | completed; PR #13 integrada |
+| [003](003-formularios-e-overlays.md) | Campos, senha e overlays acessíveis | `codex/uiux-03-003-forms` | completed; PR #14 integrada |
+| [004](004-operacao-e-colecoes.md) | Cabeçalhos, coleções, tabelas e navegação | `codex/uiux-03-004-collections` | completed; PR #15 integrada |
+| [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | completed; PR #16 integrada |
+| [006](006-estado-e-contratos.md) | Receitas de estado, autosave e conflito | `codex/uiux-03-006-state` | completed; PR #17 integrada |
 | [007](007-midia-e-gestos.md) | Viewer, swipe e política de mídia | `codex/uiux-03-007-media` | completed; PR #18 integrada |
 | [008](008-catalogo-e-receitas.md) | Catálogo, seleção pelo Codex e exemplos | `codex/uiux-03-008-catalog` | completed; PR #19 integrada |
-| [009](009-qa-e-preparo-release.md) | Compatibilidade, QA e candidato npm | `codex/uiux-03-009-release` | completed após integrar e validar M |
-| [010](010-publicacao-npm.md) | Publicação autorizada e readback npm | `codex/uiux-03-010-publish` | ready após009/M/CI/artefato; ainda sem publicação |
+| [009](009-qa-e-preparo-release.md) | Compatibilidade, QA e candidato npm | `codex/uiux-03-009-release` | completed; PR #20 integrada, M/CI/artefato comprovados |
+| [010](010-publicacao-npm.md) | Publicação autorizada e readback npm | `codex/uiux-03-010-publish` | completed; ambos npm 0.3.0, recovery e consumo público comprovados; registro neste checkpoint |
 
 Os estados são atualizados a cada checkpoint. Concluir significa implementar,
 validar, revisar, integrar e provar paridade; escrever uma PRD não a implementa.
-O fechamento da 009 pode deixar a 010 bloqueada pela autorização de publicação.
+O registro da 010 só é canônico após integrar seu checkpoint documental. A tag
+`v0.3.0` permanece no M da 009; o commit documental posterior não altera o pacote.
 
 ## Padrão obrigatório de execução
 
@@ -143,3 +144,5 @@ no workflow congelado antes da publicação; main posterior não altera esse wor
   [PRD 0007](../0007-reset-mvp-npm.md), [PRD 0009](../0009-navegacao-e-tema.md).
 
 Execução e provas por slice: [checkpoints](checkpoints-implementacao.md).
+Publicação comprovada: [evidência 010](evidencia-010.md). Não há próxima fatia
+pendente nesta trilha. A adoção no refactor excluído continua sendo outra tarefa.

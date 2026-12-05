@@ -1,8 +1,8 @@
 # PRD 009 — QA e preparo da release 0.3.0
 
-Status: **completed após integrar este checkpoint e validar M**. Implementação,
-QA local e revisão concluídas; hooks/CI/paridade e artefato de M são gates de
-fechamento. [Evidência](evidencia-009.md).
+Status: **completed**. PR #20 integrada em
+`7f36ecd37b4ae4f586238c0219fa8915e866b46b`; revisão, hooks, CI de H/M,
+paridade e artefato aprovado comprovados na [evidência](evidencia-009.md).
 Branch: `codex/uiux-03-009-release`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

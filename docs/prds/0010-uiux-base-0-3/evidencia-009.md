@@ -136,3 +136,25 @@ Integração/direção Neo pelo principal, Robson visual GPT-6.2-sol/high, valid
 de pacote/Next/recovery GPT-6.2-sol/high e revisão independente sênior
 GPT-6.2-astra/high. Provas de produção, npm0.3.0 e instalação pelo registry só
 serão registradas após a010. Sem Supabase/schema/provider/deploy de aplicação.
+
+## Fechamento integrado da 009
+
+[PR #20](https://github.com/danielriegoor/uiux-base/pull/20), head revisado
+`dc0f128c22a43f119cb1286387a0d29e72851f8c`, integrou o M
+`7f36ecd37b4ae4f586238c0219fa8915e866b46b`. Revisão independente sênior
+sem bloqueadores nesse head. Hooks normais de commit e push repetiram o gate
+integral no candidato final: 243 testes de workspaces, 19 planner, 16 package-input,
+36 release, quatro consumidores React18/19 e demais gates de tipos/build/pacote.
+Sem bypass. [CI de H](https://github.com/danielriegoor/uiux-base/actions/runs/47497628614)
+e [CI de M](https://github.com/danielriegoor/uiux-base/actions/runs/47497943207)
+concluídos com sucesso. Árvores H/M iguais, main limpa e branch própria removida
+somente após prova de integração.
+
+O CI de M, attempt 1, produziu o artefato `15923656062`, ZIP de 72.964 bytes,
+SHA256 `824b314109bc6061d1b707cb1183cdaa6e842df0bce56426ea65f7208eed724d`.
+Os tarballs aprovados foram consumidos antes do upload. Comparação local posterior
+confirmou os 121 arquivos dist UI e 33 app-kit byte a byte, além de README/LICENSE;
+a única adição no manifesto empacotado foi gitHead=M. As provas legado/Next desse
+mesmo dist permanecem válidas por impacto. Identidade/ZIP/manifesto conferidos
+pelo verificador de produção. A 010 promoveu exatamente esse artefato, conforme
+a [evidência de publicação](evidencia-010.md), sem rebuild como entrada do envio.

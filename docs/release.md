@@ -57,4 +57,24 @@ O envio de app-kit precisa de readback confirmado para a etapa UI. Timeout, HTTP
 - O readback 0.2.0 verificou os dois pacotes públicos com as chaves TUF atuais, corroborou a provenance do CI original e rejeitou a alteração local da assinatura em ambos. Log `public-020-readback.log`.
 - Testes locais e readback histórico não declaram 0.3.0 publicada. A 010 depende do artefato de M, da autorização e do readback externo do candidato.
 
+## Publicação 0.3.0 comprovada
+
+A [release v0.3.0](https://github.com/danielriegoor/uiux-base/releases/tag/v0.3.0)
+fixa o M `7f36ecd37b4ae4f586238c0219fa8915e866b46b` e o artefato
+`15923656062` do CI `47497943207`, attempt 1. Ambos os pacotes são
+`latest@0.3.0`, com bytes, integridade, source e provenance verificados; quatro
+consumidores instalaram anonimamente os nomes públicos. A
+[evidência 010](prds/0010-uiux-base-0-3/evidencia-010.md) registra os hashes e provas.
+
+O recovery congelado foi exercitado no
+[run original](https://github.com/danielriegoor/uiux-base/actions/runs/47498860826):
+attempt 1 publicou só app-kit; attempt 2 verificou/pulou app-kit e publicou só UI;
+attempt 3 verificou ambos, pulou os dois envios e terminou verde. Os dois primeiros
+attempts falharam no readback após envio aceito: HTTP 404 negativo em cache do
+registry, com `max-age=300`, sobreviveu à janela limitada de consulta. Nenhum
+pacote foi reenviado. Depois da propagação, URLs canônicas, tarballs e attestations
+responderam corretamente. A janela operacional não garante convergência imediata
+do CDN; futuras releases podem avaliar sua observabilidade/espera em outra mudança.
+Não editar o workflow da tag publicada para resolver essa limitação.
+
 Fontes: [Trusted Publishing npm](https://docs.npmjs.com/trusted-publishers/), [verificação npm](https://docs.npmjs.com/viewing-package-provenance/), [publicação de tarballs](https://github.com/npm/cli/blob/v12.2.3/docs/lib/content/commands/npm-publish.md), [Sigstore/TUF](https://github.com/sigstore/sigstore-js/tree/main/packages/tuf), [OID Fulcio](https://github.com/sigstore/fulcio/blob/main/docs/oid-info.md), [artefatos GitHub](https://docs.github.com/en/rest/actions/artifacts), [reruns GitHub](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs).

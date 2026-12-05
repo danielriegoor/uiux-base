@@ -161,8 +161,18 @@ docs                uso, arquitetura, QA e decisoes
 Veja [docs/template-usage.md](docs/template-usage.md) para adocao e
 [docs/conventions.md](docs/conventions.md) para as fronteiras arquiteturais.
 
-## Planejamento da 0.3.0
+## Versão 0.3.0
 
-A ampliação modular está [planejada nesta trilha](docs/prds/0010-uiux-base-0-3/000-mapa-execucao.md).
-Consulte a matriz de extração e execute uma PRD por vez. O pacote instalado
-continua em 0.2.0; o planejamento não anuncia novas capacidades como disponíveis.
+Os dez slices da [trilha modular](docs/prds/0010-uiux-base-0-3/000-mapa-execucao.md)
+foram implementados e validados. `uiux-base` e `uiux-base-app-kit` estão publicados
+como `latest@0.3.0`, com provenance e instalação anônima verificadas em React 18/19.
+
+```bash
+npm install uiux-base@0.3.0
+```
+
+Use o [guia de seleção](docs/codex-selection.md) e o
+[catálogo de capacidades e receitas](docs/catalog-and-recipes.md) para importar
+somente o que cada projeto precisa. Marca, conteúdo, dados e APIs pertencem ao
+consumidor. Consulte as [provas e limites da publicação](docs/prds/0010-uiux-base-0-3/evidencia-010.md)
+e a [release v0.3.0](https://github.com/danielriegoor/uiux-base/releases/tag/v0.3.0).

@@ -61,12 +61,13 @@
 Validacao local, CI do PR, publicacao npm e instalacao pelo registry continuam
 sendo provas distintas.
 
-## Candidato 0.3.0
+## Registro da versão 0.3.0
 
-Os slices 001–008 estão integrados e têm evidências próprias no
+Os dez slices estão concluídos, com evidências próprias no
 [ledger](prds/0010-uiux-base-0-3/checkpoints-implementacao.md). O gate final da
-009 e o readback npm da 010 são separados. A versão do workspace não prova
-publicação. Em cada alteração incremental, hooks/planner selecionam impacto;
+009 e o readback npm da 010 foram comprovados separadamente. A
+[evidência 010](prds/0010-uiux-base-0-3/evidencia-010.md) identifica M, artefato,
+assinaturas, attempts e consumo público. Em cada alteração incremental, hooks/planner selecionam impacto;
 política, dependências, build e release usam o gate integral.
 
 Compatibilidade: fixture escrita contra o `.d.ts` da 0.2.0 publicada, instalada
@@ -75,8 +76,12 @@ ESM/SSR e DOM com refs, callbacks, controlled/uncontrolled e children. Nenhum
 símbolo histórico removido: root runtime83→110, app-kit13→15. Aliases antigos de
 tokens mantêm valores e quatro caminhos CSS permanecem. A fixture foi repetida
 nos tarballs locais versionados0.3.0, incluindo DOM/SSR/tipos. Next0.3.0 também
-passou build/strict/SSR/hydration e fallback/retry. O artefato aprovado de M terá
-seus hashes comparados e consumo testado no CI antes da publicação.
+passou build/strict/SSR/hydration e fallback/retry. Os 154 arquivos dist do
+artefato aprovado de M são idênticos aos usados nessas provas. O CI validou seus
+tarballs antes do upload; o registry entregou os mesmos bytes após a publicação.
+Instalação anônima por nome/versão passou em React18.3.1 e19.3.0, com/sem peers
+Kanban: npm ls, ESM, SSR/hydration, tipos estritos, Vite e CSS. Os locks apontam
+para URLs públicas com SRI aprovado e ambos os manifestos instalados têm gitHead=M.
 
 Grafo/rede e browser dos módulos: root sem opcionais; Forms somente RHF/Zod,
 State somente Query, Kanban somente DnD, Media sem motor externo. Quatro receitas
