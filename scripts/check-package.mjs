@@ -443,6 +443,13 @@ try {
   assertStyleRules(kanban, mediaRules, false);
   assertStyleRules(media, mediaRules, true);
   assertStyleRules(media, kanbanRules, false);
+  for (const optional of [kanban, media]) {
+    // Lazy CSS cannot override core/host responsive utilities or theme defaults.
+    // Direct declarations in a layer outrank its sublayers regardless of load order.
+    assert.match(optional, /@layer utilities\.uiux-optional\s*\{/);
+    assert.match(optional, /@layer theme\.uiux-optional\s*\{/);
+    assert.doesNotMatch(optional, /@layer (?:utilities|theme)\s*\{/);
+  }
   await Promise.all([
     assertRootMediaIsolation(stylesDirectory, false),
     assertRootMediaIsolation(stylesDirectory, true)

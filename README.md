@@ -4,6 +4,11 @@ Base publica e reutilizavel de UI/UX para apps React 18/19 + Vite. O pacote entr
 componentes acessiveis, tokens visuais, estados de interface e um app shell
 responsivo sem carregar dominio, backend ou contratos de API.
 
+Consulte o [catálogo e as quatro receitas](docs/catalog-and-recipes.md), o
+[guia de seleção pelo Codex](docs/codex-selection.md) e a
+[receita Next opt-in](docs/next-consumer.md). Composição e comportamento são
+independentes da marca; cada projeto importa somente as capacidades necessárias.
+
 ## Instalar em outro projeto
 
 ```bash

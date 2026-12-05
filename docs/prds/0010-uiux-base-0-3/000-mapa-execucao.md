@@ -64,9 +64,9 @@ todos os slices, respeitando hooks e testes por impacto.
 | [004](004-operacao-e-colecoes.md) | Cabeçalhos, coleções, tabelas e navegação | `codex/uiux-03-004-collections` | completed após integrar este checkpoint |
 | [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | completed após integrar este checkpoint |
 | [006](006-estado-e-contratos.md) | Receitas de estado, autosave e conflito | `codex/uiux-03-006-state` | completed após integrar este checkpoint |
-| [007](007-midia-e-gestos.md) | Viewer, swipe e política de mídia | `codex/uiux-03-007-media` | completed após integrar este checkpoint |
-| [008](008-catalogo-e-receitas.md) | Catálogo, seleção pelo Codex e exemplos | `codex/uiux-03-008-catalog` | ready for execution após integrar007 |
-| [009](009-qa-e-preparo-release.md) | Compatibilidade, QA e candidato npm | `codex/uiux-03-009-release` | blocked: 008 não concluída |
+| [007](007-midia-e-gestos.md) | Viewer, swipe e política de mídia | `codex/uiux-03-007-media` | completed; PR #18 integrada |
+| [008](008-catalogo-e-receitas.md) | Catálogo, seleção pelo Codex e exemplos | `codex/uiux-03-008-catalog` | completed após integrar este checkpoint |
+| [009](009-qa-e-preparo-release.md) | Compatibilidade, QA e candidato npm | `codex/uiux-03-009-release` | ready for execution após integrar008 |
 | [010](010-publicacao-npm.md) | Publicação autorizada e readback npm | `codex/uiux-03-010-publish` | blocked: 009 + autorização nominal da publicação |
 
 Os estados são atualizados a cada checkpoint. Concluir significa implementar,

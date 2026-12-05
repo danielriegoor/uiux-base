@@ -1,6 +1,8 @@
 # PRD 008 — Catálogo e receitas de seleção
 
-Status: **ready for execution após merge da 007**. Implementação: não iniciada.
+Status: **completed após merge deste checkpoint**. Implementação e QA locais
+concluídos; hooks, revisão, CI e paridade são gates de fechamento.
+[Evidência](evidencia-008.md).
 Branch: `codex/uiux-03-008-catalog`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

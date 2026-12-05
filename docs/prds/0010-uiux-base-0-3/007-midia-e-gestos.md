@@ -1,7 +1,8 @@
 # PRD 007 — Mídia progressiva e gestos
 
-Status: **completed após merge deste checkpoint**. Código/QA/review locais
-concluídos; hooks, CI e paridade são gates de fechamento. [Evidência](evidencia-007.md).
+Status: **completed**. PR #18 integrada em `f2da713f8b46b73e262b3853544391e600745f25`.
+Hooks completos, revisão do head, CI PR/main, paridade e limpeza comprovados.
+[Evidência](evidencia-007.md).
 Branch: `codex/uiux-03-007-media`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

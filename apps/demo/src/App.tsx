@@ -84,12 +84,18 @@ const CollectionsLab = lazy(() => import("./patterns/collections/CollectionsLab"
 const KanbanLab = lazy(() => import("./patterns/kanban/KanbanLab").then((module) => ({ default: module.KanbanLab })));
 const StateLab = lazy(() => import("./patterns/state/StateLab").then((module) => ({ default: module.StateLab })));
 const MediaLab = lazy(() => import("./patterns/media/MediaLab").then((module) => ({ default: module.MediaLab })));
+const CatalogPage = lazy(() => import("./catalog/CatalogPage").then((module) => ({ default: module.CatalogPage })));
+const OperationalRecipe = lazy(() => import("./recipes/OperationalRecipe").then((module) => ({ default: module.OperationalRecipe })));
+const CommercialRecipe = lazy(() => import("./recipes/CommercialRecipe").then((module) => ({ default: module.CommercialRecipe })));
+const EditorialRecipe = lazy(() => import("./recipes/EditorialRecipe").then((module) => ({ default: module.EditorialRecipe })));
+const TechnologyRecipe = lazy(() => import("./recipes/TechnologyRecipe").then((module) => ({ default: module.TechnologyRecipe })));
 
 const navigation: { id: string; label: string; items: NavigationItemInput[] }[] = [
   {
     id: "library",
     label: "Biblioteca",
     items: [
+      { href: "/catalog", label: "Catálogo" },
       { href: "/components", label: "Components" },
       { href: "/components/forms", label: "Forms" },
       { href: "/components/feedback", label: "Feedback" },
@@ -108,6 +114,16 @@ const navigation: { id: string; label: string; items: NavigationItemInput[] }[] 
       { href: "/patterns/state", label: "Estado e contratos" },
       { href: "/patterns/media", label: "Mídia e gestos" },
       { href: "/patterns/states", label: "States" }
+    ]
+  },
+  {
+    id: "recipes",
+    label: "Receitas",
+    items: [
+      { href: "/recipes/operational", label: "Receita operacional" },
+      { href: "/recipes/commercial", label: "Receita comercial" },
+      { href: "/recipes/editorial", label: "Receita editorial" },
+      { href: "/recipes/technology", label: "Receita tecnológica" }
     ]
   }
 ];
@@ -480,6 +496,11 @@ function DemoShell() {
         <Route element={<Suspense fallback={<LoadingState title="Carregando receitas de estado" />}><DashboardContent title="Estado e contratos" description="Cache por conta, histórico de conteúdo e gravação simulada com revisão."><StateLab /></DashboardContent></Suspense>} path="/patterns/state" />
         <Route element={<Suspense fallback={<LoadingState title="Carregando laboratório de mídia" />}><DashboardContent title="Mídia progressiva" description="Galeria controlada e vídeo sob demanda, sem motor visual obrigatório."><MediaLab /></DashboardContent></Suspense>} path="/patterns/media" />
         <Route element={<StatesPage />} path="/patterns/states" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando catálogo" />}><DashboardContent title="Catálogo de capacidades" description="Selecione por tarefa, contrato e dependências, mantendo a identidade no consumidor."><CatalogPage /></DashboardContent></Suspense>} path="/catalog" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando receita" />}><DashboardContent title="Receita operacional" description="Fila controlada e ações locais, com Kanban somente nesta composição."><OperationalRecipe /></DashboardContent></Suspense>} path="/recipes/operational" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando receita" />}><DashboardContent title="Receita comercial" description="Seções e escolha guiada, sem identidade de nicho obrigatória."><CommercialRecipe /></DashboardContent></Suspense>} path="/recipes/commercial" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando receita" />}><DashboardContent title="Receita editorial" description="Conteúdo informativo e mídia progressiva nesta rota opt-in."><EditorialRecipe /></DashboardContent></Suspense>} path="/recipes/editorial" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando receita" />}><DashboardContent title="Receita tecnológica" description="Guia e configuração gerada localmente, sem motor visual obrigatório."><TechnologyRecipe /></DashboardContent></Suspense>} path="/recipes/technology" />
         <Route element={<Navigate replace to="/components" />} path="*" />
       </Routes>
       <ToastProvider />

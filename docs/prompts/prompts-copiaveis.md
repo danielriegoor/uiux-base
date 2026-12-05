@@ -49,3 +49,15 @@ O [mapa](../prds/0010-uiux-base-0-3/000-mapa-execucao.md), a
 [prompts 001–010](../prds/0010-uiux-base-0-3/prompts-0-3-001-010.md) definem a
 sequência. Comece pela PRD 001; as próximas dependem dos gates anteriores.
 O refactor novo da RiegosDev é consumidor futuro e não integra a baseline.
+
+## Selecionar capacidades por projeto
+
+```text
+Leia docs/codex-selection.md e docs/catalog-and-recipes.md. A partir do briefing,
+identifique público, tarefa, conteúdo, interações, dispositivos e estados.
+Escolha só os módulos necessários. Separe comportamento, composição e marca.
+Declare props/eventos e o owner de dados/persistência antes de instalar adapters.
+Confira dependências e CSS de cada entrada no catálogo; exemplos não são APIs.
+Valide teclado, foco, responsividade, estados e bundle pelo impacto da mudança.
+Para Next, siga docs/next-consumer.md sem acoplar framework ao core.
+```

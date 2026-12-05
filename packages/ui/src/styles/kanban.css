@@ -1,5 +1,5 @@
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tailwindcss/theme.css" layer(theme.uiux-optional);
+@import "tailwindcss/utilities.css" layer(utilities.uiux-optional) source(none);
 
 @source "../kanban";
 

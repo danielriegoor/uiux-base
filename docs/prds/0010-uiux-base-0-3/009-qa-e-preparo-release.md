@@ -1,6 +1,6 @@
 # PRD 009 — QA e preparo da release 0.3.0
 
-Status: **blocked: 008 não concluída**. Implementação: não iniciada.
+Status: **ready for execution após merge da 008**. Implementação: não iniciada.
 Branch: `codex/uiux-03-009-release`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo

@@ -4,6 +4,22 @@ import { describe, expect, it } from "vitest";
 import { App } from "./App";
 
 describe("demo app", () => {
+  it.each([
+    { link: "Catálogo", heading: "Catálogo de capacidades", href: "/catalog" },
+    { link: "Receita operacional", heading: "Receita operacional", href: "/recipes/operational" },
+    { link: "Receita comercial", heading: "Receita comercial", href: "/recipes/commercial" },
+    { link: "Receita editorial", heading: "Receita editorial", href: "/recipes/editorial" },
+    { link: "Receita tecnológica", heading: "Receita tecnológica", href: "/recipes/technology" }
+  ])("abre $href pela navegação sem trocar a primeira tela", async ({ link, heading, href }) => {
+    window.history.pushState({}, "", "/components");
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "Components" })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: new RegExp(`^${link}$`) }));
+    expect(await screen.findByRole("heading", { name: new RegExp(`^${heading}$`) })).toBeInTheDocument();
+    expect(window.location.pathname).toBe(href);
+  });
+
   it("oferece o laboratório de mídia como uma rota opcional", async () => {
     window.history.pushState({}, "", "/components");
     const user = userEvent.setup();
