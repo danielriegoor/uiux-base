@@ -56,10 +56,10 @@ contrato, destino e prova por capacidade. Executar até a conclusão, uma fatia 
 vez, com validação e checkpoint antes de avançar. O pedido de 04/12 autorizou
 todos os slices, respeitando hooks e testes por impacto.
 
-| PRD | Objetivo | Branch | Estado inicial / gate |
+| PRD | Objetivo | Branch | Estado / gate |
 | --- | --- | --- | --- |
-| [001](001-correcoes-fundacao.md) | Async, campos, cancelamento e tendência | `codex/uiux-03-001-foundation` | ready for execution; planejamento revisado |
-| [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | blocked: 001 não concluída |
+| [001](001-correcoes-fundacao.md) | Async, campos, cancelamento e tendência | `codex/uiux-03-001-foundation` | completed no checkpoint desta PR |
+| [002](002-tokens-cards-e-escopo.md) | Tokens efetivos, Card e MediaFrame | `codex/uiux-03-002-tokens` | ready for execution após integrar 001 |
 | [003](003-formularios-e-overlays.md) | Campos, senha e overlays acessíveis | `codex/uiux-03-003-forms` | blocked: 002 não concluída |
 | [004](004-operacao-e-colecoes.md) | Cabeçalhos, coleções, tabelas e navegação | `codex/uiux-03-004-collections` | blocked: 003 não concluída |
 | [005](005-kanban-e-ordenacao.md) | Quadro, reordenação e entrada opcional | `codex/uiux-03-005-kanban` | blocked: 004 não concluída |

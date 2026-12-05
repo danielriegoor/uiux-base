@@ -1,5 +1,28 @@
 # uiux-base
 
+## Contratos aditivos da fundação 0.3.0
+
+No fluxo opt-in, aplique as props do field diretamente ao controle, inclusive
+quando ele estiver dentro de outro componente:
+
+```tsx
+<FieldGroup
+  label="Nome"
+  hint="Nome público do registro"
+  error={error}
+  required
+  renderControl={(getControlProps) => (
+    <Input {...getControlProps({ "aria-describedby": "contexto" })} />
+  )}
+/>
+```
+
+O contrato mantém `children`/`htmlFor` legados e não clona wrappers. IDs de ajuda,
+erro e descrições preexistentes são combinados. `SubmitBar` aceita `onCancel`
+com botão que não submete; `cancelLabel` sem callback permanece legado e não
+executa navegação/reset por conta própria. `KpiCard` aceita `trendTone` explícito
+com significado em texto; omitido, preserva a apresentação anterior.
+
 Pacote npm publico de UI/UX para React 18 e 19. Inclui primitives acessiveis,
 componentes de feedback, formularios, data table e o app shell exportado pelo
 `uiux-base-app-kit`.

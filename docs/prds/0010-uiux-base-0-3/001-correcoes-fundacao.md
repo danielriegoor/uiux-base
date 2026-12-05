@@ -1,6 +1,6 @@
 # PRD 001 — Correções da fundação
 
-Status: **ready for execution**. Implementação: não iniciada.
+Status: **completed** (estado pós-merge deste checkpoint). Implementação: concluída.
 Branch: `codex/uiux-03-001-foundation`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo
@@ -50,3 +50,18 @@ Após integrar e comprovar, marcar esta PRD `completed` e a [002](002-tokens-car
 `ready for execution` se os gates estiverem satisfeitos; caso contrário `blocked: <motivo>`.
 Registrar commit/PR/checks/revisão/merge/paridade e limites. Consultar a
 [matriz](matriz-extracao.md) e os [prompts](prompts-0-3-001-010.md).
+
+## Evidência da execução
+
+- RED causal antes da implementação; GREEN em 8 testes de async e 12 focais UI,
+  tipos dos dois packages e lint focal.
+- Proteção por impacto adicionada conforme pedido posterior de Daniel: hooks
+  staged/pre-push, grafo de imports/reexports/avaliação e CI por diff real.
+  Doze testes do planner, incluindo base inválida, flags do índice e hooks alheios.
+- Commit de implementação `52d9523`; pre-commit instalado sem bypass executou
+  gate completo por mudança de política: 58 testes React em 20 arquivos, 12 do
+  planner, lint/tipos/builds/tarballs React18/19/publint/tipos ESM verdes.
+- Nenhuma mudança visual estrutural nesta fatia; baseline 0.2.0 de 83 exports
+  UI e 13 app-kit e propriedades computadas foi capturada para a 002.
+- CI/review/merge e paridade devem estar comprovados na PR antes de este estado
+  tornar-se canônico em main. Versões continuam 0.2.0 até a 009.

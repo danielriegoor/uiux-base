@@ -17,8 +17,8 @@ Não reutilizar prova de outro candidato nem testar substituto não staged.
 
 | Slice | Estado | RED/GREEN e validação | Commit / PR / checkpoint |
 | --- | --- | --- | --- |
-| 001 Fundação e proteção de testes | em execução | testes focais e política de impacto em desenvolvimento | pendente |
-| 002 Tokens, Card e scopes | aguardando 001 | pendente | pendente |
+| 001 Fundação e proteção de testes | completed após merge deste checkpoint | RED/GREEN 20 focais; bootstrap integral pelo hook: 58 React + 12 planner, tipos/build/pacotes verdes | implementação 52d9523; CI/review/paridade na PR |
+| 002 Tokens, Card e scopes | ready após merge 001 | baseline registry 0.2.0 capturada; implementação pendente | pendente |
 | 003 Formulários e overlays | aguardando 002 | pendente | pendente |
 | 004 Operação e coleções | aguardando 003 | pendente | pendente |
 | 005 Kanban e ordenação | aguardando 004 | pendente | pendente |

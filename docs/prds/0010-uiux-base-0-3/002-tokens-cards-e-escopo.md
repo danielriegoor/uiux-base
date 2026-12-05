@@ -1,6 +1,6 @@
 # PRD 002 — Tokens, Card e escopo visual
 
-Status: **blocked: 001 não concluída**. Implementação: não iniciada.
+Status: **ready for execution** após merge do checkpoint 001. Implementação: não iniciada.
 Branch: `codex/uiux-03-002-tokens`. Alvo: `main`. Versão planejada: `0.3.0`.
 
 ## Contexto e objetivo
