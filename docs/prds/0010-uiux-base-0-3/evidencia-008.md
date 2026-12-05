@@ -53,7 +53,8 @@ neutra/A/B são independentes e não resetam a tarefa. A primeira tela segue app
 
 App temporário sem alias/symlink/workspace, instalado dos dois tarballs reais:
 Next 16.5.0, React/DOM 19.3.1, TS 6.0.3, Node 24.16.0. Build Turbopack e tipos
-estritos (`skipLibCheck: false`) verdes. Nenhum peer DnD/Query/Next na biblioteca.
+estritos (`skipLibCheck: false`) verdes. Nenhum peer adicional obrigatório para
+essa receita Next; DnD é peer opcional da entrada Kanban, não foi instalado nela.
 HTML com JS desligado contém as seis composições, FAQ nativo e passo atual.
 CSS Media só no segmento de mídia; next/image HTTP 200 e dimensões 320×180;
 hidratação e navegação sem erro, sem requests externos ou overflow.
@@ -66,6 +67,22 @@ no console, zero erros inesperados. Build/tipos/SSR/hidratação repetidos verde
 hashes dos tarballs iguais. O core não precisou conhecer Next.
 
 ## Rastreabilidade e limites
+
+Revisão independente encontrou dois P2: fragmentos editoriais gerados com
+useId mudavam no remount (RED causal, IDs públicos estáveis, GREEN) e o catálogo
+chamava `container` à prop `portalContainer` do Content (texto corrigido).
+Chrome confirmou remount e abertura direta da rota lazy com fragmento estável.
+
+Essa checagem encontrou regressão adicional de cascata na distribuição: CSS
+opcional repetia `.hidden`/`.flex-col` na mesma layer do core; ao chegar depois,
+Media escondia sidebar desktop e reduzia main de 1024 para 256 px. RED observado
+no build; correção nos dois imports opcionais para subcamadas de theme/utilities.
+A/B independente em memória confirmou antes/depois: editorial sidebar 0→256,
+main256→1024, galeria100→868; operacional topbar column→row; core preservado.
+Nenhuma variante de breakpoint própria conflitante nos módulos atuais. O pacote
+valida a camada compilada para impedir retorno a regras opcionais diretas.
+Prioridade do host é intencional, inclusive para variantes que ele fornecer.
+O fix é no CSS distribuído, sem workaround de layout no demo.
 
 Evidências locais em `%TEMP%/uiux-03-checkpoints`: `robson-008-browser.json` e
 capturas, `008-chunks.json`, `008-preview.json`, `008-next-final-BuxD1k/evidence`

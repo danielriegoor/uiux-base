@@ -14,6 +14,19 @@ function openRecipe(recipe: ReactElement) {
 }
 
 describe("receitas por tarefa", () => {
+  it("mantém os fragmentos públicos do índice editorial após remontar", () => {
+    const first = render(<MemoryRouter><EditorialRecipe /></MemoryRouter>);
+    const fragments = ["Critérios de leitura", "Galeria de referências"].map((name) =>
+      screen.getByRole("link", { name }).getAttribute("href")!
+    );
+    first.unmount();
+    render(<MemoryRouter><EditorialRecipe /></MemoryRouter>);
+    for (const fragment of fragments) {
+      expect(document.getElementById(fragment.slice(1))).toBeInTheDocument();
+      expect(screen.getAllByRole("link").some((link) => link.getAttribute("href") === fragment)).toBe(true);
+    }
+  });
+
   it("move um cartão para a revisão e mantém o filtro local separado da fila", async () => {
     const user = openRecipe(<OperationalRecipe />);
     const board = within(screen.getByRole("region", { name: "Quadro da fila de revisão" }));

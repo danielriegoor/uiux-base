@@ -1,5 +1,12 @@
 # Catálogo e receitas por tarefa
 
+Os estilos opcionais usam subcamadas `theme.uiux-optional` e
+`utilities.uiux-optional`. As declarações diretas do core/host nessas camadas
+mantêm prioridade, mesmo quando o CSS opcional chega por lazy loading. Assim,
+utilitários compartilhados não desfazem a sidebar, o layout responsivo ou tokens
+do host. Se o host sobrescrever uma propriedade, deve fornecer também as suas
+variantes de interação desejadas. A precedência do host é intencional.
+
 O catálogo separa capacidade, composição e identidade. O consumidor escolhe o
 que usa e fornece marca, conteúdo, dados, navegação, validação e persistência.
 Uma página comercial pode ser neutra ou tecnológica; uma composição editorial

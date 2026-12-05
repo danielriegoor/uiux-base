@@ -14,8 +14,8 @@ const references: readonly MediaViewerItem[] = [
 
 export function EditorialRecipe() {
   const heading = useId();
-  const reading = useId();
-  const gallery = useId();
+  const reading = "editorial-criteria";
+  const gallery = "editorial-gallery";
   const [index, setIndex] = useState(0);
 
   return (

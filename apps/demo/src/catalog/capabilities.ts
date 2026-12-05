@@ -85,7 +85,7 @@ export const capabilities: readonly Capability[] = [
     summary: "Portais e camadas compostas com foco, tema e controle de abertura.",
     when: "Uma escolha ou tarefa complementar precisa de camada própria sem perder contexto.",
     avoid: "Portais globais que vazam tema ou wrappers que quebram o foco dos primitives.",
-    contracts: "Root/Trigger/Content e eventos Radix; container e getFallbackFocus opt-in.",
+    contracts: "Root/Trigger/Content e eventos Radix; portalContainer/getFallbackFocus no Content, container no Portal Radix, todos opt-in.",
     accessibility: "Título/descrição, Escape da camada ativa e retorno lógico; limite herdado durante montagem está documentado.",
     dependencies: [...coreDeps, "Radix Dialog/DropdownMenu/Select"],
     exampleHref: "/patterns/forms", docsHref: docs("forms-and-overlays.md")
