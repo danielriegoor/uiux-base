@@ -22,10 +22,12 @@ const phaseLabels = {
   error: "Falha na operação simulada.",
   uncertain: "Resultado incerto. Consulte o simulador para conferir a intenção."
 };
-const operationLabels = {
+const activityLabels = {
   save: "Salvando revisão…",
   restore: "Restaurando revisão como nova versão…",
-  publish: "Simulando publicação…"
+  publish: "Simulando publicação…",
+  readback: "Conferindo o resultado…",
+  replay: "Repetindo a mesma intenção…"
 };
 
 const wrapButton = "h-auto min-h-11 max-w-full whitespace-normal py-2";
@@ -38,7 +40,6 @@ export function EditorRecipe({ accountId, adapter, autosaveMs = 1500, documentId
   const concurrentSequence = useRef(0);
   const [autosave, setAutosave] = useState(false);
   const [previewSelection, setPreviewSelection] = useState("");
-  const [recoveryActivity, setRecoveryActivity] = useState<{ key: string; label: string }>();
   const [simulationMessages, setSimulationMessages] = useState<Record<string, string>>({});
   const key = JSON.stringify([accountId, documentId]);
   const ref = { accountId, documentId };
@@ -46,8 +47,9 @@ export function EditorRecipe({ accountId, adapter, autosaveMs = 1500, documentId
   const { document, draft, phase, dirty } = editor;
   const validation = phase === "validation-error";
   const blocking = phase === "saving" || phase === "uncertain" || phase === "conflict";
-  const pendingLabel = recoveryActivity?.key === key ? recoveryActivity.label : undefined;
-  const phaseLabel = pendingLabel ?? (phase === "saving" && editor.operationKind ? operationLabels[editor.operationKind] : phaseLabels[phase]);
+  const phaseLabel = editor.pendingActivity
+    ? activityLabels[editor.pendingActivity]
+    : editor.reading ? "Atualizando leitura do documento…" : phaseLabels[phase];
 
   useEffect(() => {
     const origin = recoveringFrom.current;
@@ -62,15 +64,9 @@ export function EditorRecipe({ accountId, adapter, autosaveMs = 1500, documentId
     if (title.ownerDocument.activeElement === title.ownerDocument.body) title.focus();
   }, [key, phase, draft]);
 
-  async function recover(button: HTMLButtonElement, action: () => void | Promise<void>, label?: string) {
+  function recover(button: HTMLButtonElement, action: () => Promise<void>) {
     if (button === button.ownerDocument.activeElement) recoveringFrom.current = { key, button };
-    const activity = label ? { key, label } : undefined;
-    if (activity) setRecoveryActivity(activity);
-    try {
-      await action();
-    } finally {
-      if (activity) setRecoveryActivity((current) => current === activity ? undefined : current);
-    }
+    void action();
   }
 
   function showSimulationMessage(message: string) {
@@ -133,7 +129,7 @@ export function EditorRecipe({ accountId, adapter, autosaveMs = 1500, documentId
               <Button
                 aria-disabled={!editor.canReload}
                 className={`${wrapButton} aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
-                onClick={(event) => { if (editor.canReload) void recover(event.currentTarget, editor.retryRead, "Atualizando leitura do documento…"); }}
+                onClick={(event) => { if (editor.canReload) recover(event.currentTarget, editor.retryRead); }}
                 variant="outline"
               >
                 Tentar ler documento novamente
@@ -187,7 +183,7 @@ export function EditorRecipe({ accountId, adapter, autosaveMs = 1500, documentId
                 <Button
                   aria-disabled={!editor.canReload}
                   className={`${wrapButton} justify-self-start aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
-                  onClick={(event) => { if (editor.canReload) void recover(event.currentTarget, editor.reload); }}
+                  onClick={(event) => { if (editor.canReload) recover(event.currentTarget, editor.reload); }}
                   variant="outline"
                 >
                   Descartar rascunho e carregar revisão do simulador
@@ -195,8 +191,8 @@ export function EditorRecipe({ accountId, adapter, autosaveMs = 1500, documentId
               ) : null}
               {phase === "uncertain" ? (
                 <div className="flex min-w-0 flex-wrap gap-2">
-                  <Button className={wrapButton} onClick={(event) => { void recover(event.currentTarget, editor.readback, "Conferindo o resultado…"); }} variant="outline">Conferir resultado no simulador</Button>
-                  <Button className={wrapButton} onClick={(event) => { void recover(event.currentTarget, editor.replay, "Repetindo a mesma intenção…"); }} variant="outline">Repetir a mesma intenção</Button>
+                  <Button className={wrapButton} onClick={(event) => recover(event.currentTarget, editor.readback)} variant="outline">Conferir resultado no simulador</Button>
+                  <Button className={wrapButton} onClick={(event) => recover(event.currentTarget, editor.replay)} variant="outline">Repetir a mesma intenção</Button>
                 </div>
               ) : null}
             </div>

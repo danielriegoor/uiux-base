@@ -223,6 +223,53 @@ describe("sessão local do editor", () => {
     expect((await base.read(a)).versions.map(({ revision }) => revision)).toEqual([1, 2]);
   });
 
+  it.each(["readback", "replay"] as const)("preserva a atividade %s ao trocar de documento e remontar o editor", async (activity) => {
+    const hold = deferred();
+    const base = createDocumentAdapter(seeds);
+    let firstApply = true;
+    const apply = vi.fn(async (command: DocumentCommand) => {
+      if (!firstApply) await hold.promise;
+      firstApply = false;
+      return base.apply(command);
+    });
+    const readReceipt = vi.fn(async (command: DocumentCommand) => {
+      await hold.promise;
+      return base.readReceipt(command);
+    });
+    const session = createDocumentEditorSession({ ...base, apply, readReceipt });
+    const hook = renderHook((ref) => useDocumentEditor({ session, ...ref }), { initialProps: a });
+    await waitFor(() => expect(hook.result.current.phase).toBe("saved"));
+    base.setNextFault(a, "timeout-after-commit");
+    act(() => hook.result.current.edit("title", "Tentativa A"));
+    await act(async () => hook.result.current.save());
+    expect(hook.result.current.phase).toBe("uncertain");
+
+    let pending: Promise<void> | undefined;
+    act(() => { pending = hook.result.current[activity](); });
+    try {
+      expect(hook.result.current).toMatchObject({ phase: "saving", pendingActivity: activity, operationKind: "save" });
+      hook.rerender(b);
+      await waitFor(() => expect(hook.result.current.draft?.title).toBe("Documento B"));
+      expect(hook.result.current.pendingActivity).toBeUndefined();
+      hook.rerender(a);
+      expect(hook.result.current).toMatchObject({ phase: "saving", pendingActivity: activity, operationKind: "save", reading: true });
+
+      hook.unmount();
+      const remounted = renderHook(() => useDocumentEditor({ session, ...a }));
+      expect(remounted.result.current).toMatchObject({ phase: "saving", pendingActivity: activity, operationKind: "save" });
+      expect(remounted.result.current.canSave).toBe(false);
+
+      await act(async () => { hold.resolve(); await pending; });
+      expect(remounted.result.current).toMatchObject({ phase: "saved", document: { revision: 2 } });
+      expect(remounted.result.current.pendingActivity).toBeUndefined();
+      expect(apply).toHaveBeenCalledTimes(activity === "readback" ? 1 : 2);
+      const lastRecoveryCommand = activity === "readback" ? readReceipt.mock.calls[0][0] : apply.mock.calls[1][0];
+      expect(lastRecoveryCommand).toEqual(apply.mock.calls[0][0]);
+    } finally {
+      await act(async () => { hold.resolve(); await pending; });
+    }
+  });
+
   it("mantém a tentativa incerta após desmontar e confirma pelo recibo sem repetir a escrita", async () => {
     const afterCommit = deferred();
     const adapter = createDocumentAdapter(seeds, { afterApply: () => afterCommit.promise });

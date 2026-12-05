@@ -26,6 +26,11 @@ O estado de uma tentativa de escrita vive na sessão do recurso, fora do histór
 
 Uma falha de leitura conserva o rascunho e oferece nova leitura separada do descarte. Se a leitura encontra outra revisão, apresenta conflito e mantém o trabalho local. Recarregar descartando o rascunho exige ação explícita. A sessão do exemplo vive na rota: não há armazenamento persistente após recarregar ou abandonar a receita.
 
+A atividade pendente também pertence à sessão: salvar, restaurar, publicar,
+consultar recibo e repetir intenção têm feedback distinto, inclusive ao trocar
+de recurso ou remontar a aba. Consultar um resultado não deve aparecer como
+uma nova gravação. Essa atividade e a leitura em curso ficam fora do histórico.
+
 Cada comando informa a revisão esperada. O adapter sintético valida o comando e aplica CAS. Um conflito de revisão (409) é diferente de validação, falha confirmada e resultado incerto. Não repetir mutação ou publicação automaticamente. Uma intenção é imutável: replay só aceita escopo, operação, revisão e conteúdo idênticos; a consulta à intenção acontece antes do CAS, permitindo recuperar o comprovante original mesmo após revisões posteriores.
 
 Timeout depois de possível commit deixa a sessão incerta. Bloquear novas escritas até consulta autoritativa ou replay explícito idêntico; abortar fetch ou desmontar a UI não prova rollback. Ausência de comprovante ainda não prova que uma tentativa em curso terminou. O servidor real deve garantir essas propriedades; uma receita no navegador não substitui idempotência e autorização server-side.

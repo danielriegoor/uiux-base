@@ -96,3 +96,25 @@ Servidores de fonte/preview próprios encerrados antes dos hooks.
 
 Selecionar full nos hooks por dependência/build, registrar resultados do staged,
 review do head exato, CI e equivalência do squash antes de liberar007.
+
+## Checkpoint e ajuste final de feedback
+
+Primeiro head6ac8dd79e7d573b294c01a1d2da9f3110eb15bac: hooks completos de
+commit/push verdes (174 React e19planner, builds, quatro consumidores, publint,
+ATTW ESM/bundler). PR[#17](https://github.com/danielriegoor/uiux-base/pull/17),
+CI47481582141 verde. Medidas de chunks acima correspondem ao runtime desse head;
+o candidato completo será medido novamente na009.
+
+Antes do merge, a última revisão confirmou um defeito de copy ao remontar
+consulta/replay pendente: estado local era perdido e o texto dizia salvando.
+Dois REDs de hook e dois de UI reproduziram o caso com Promises controladas.
+pendingActivity agora vive na sessão por chave, separada de command.kind e
+do histórico; reading informa leitura/revalidação. Não muda payload, intenção,
+lock ou revisão. GREEN:16 testes focais do editor e10 do presenter; demais
+casos anteriores preservados, total core25. Revisão independente sem bloqueador.
+
+Preview do delta selecionou impact: lint/tipos/build do demo e dependências,
+13 arquivos de teste do demo, sem repetir testes de workspaces não afetados.
+Sem nova dependência, mudança de build ou override do seletor. Hooks vão validar
+o candidato staged e o range do push. Layout não mudou; os novos testes verificam
+texto e ciclo de montagem, preservando as provas anteriores de foco/geometria.

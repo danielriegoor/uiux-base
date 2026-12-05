@@ -210,6 +210,46 @@ describe("laboratório de estado e contratos", () => {
     expect(apply).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    { mode: "readback", action: "Conferir resultado no simulador", label: "Conferindo o resultado…" },
+    { mode: "replay", action: "Repetir a mesma intenção", label: "Repetindo a mesma intenção…" }
+  ])("mantém o texto de $mode pendente depois de remontar o editor", async ({ mode, action, label }) => {
+    const pending = deferred();
+    const base = createDocumentAdapter(seeds);
+    let writes = 0;
+    const adapter: typeof base = {
+      ...base,
+      apply: vi.fn(async (command: DocumentCommand) => {
+        writes += 1;
+        if (mode === "replay" && writes === 2) await pending.promise;
+        return base.apply(command);
+      }),
+      readReceipt: vi.fn(async (command: DocumentCommand) => {
+        await pending.promise;
+        return base.readReceipt(command);
+      })
+    };
+    const { user, editor, body } = await openEditor(adapter);
+    adapter.setNextFault(resource, "timeout-after-commit");
+    await user.type(body, " Revisão.");
+    await user.click(editor.getByRole("button", { name: "Salvar revisão" }));
+    await user.click(await editor.findByRole("button", { name: action }));
+    expect(editor.getByText(/Revisão confirmada: 1/)).toHaveTextContent(label);
+
+    await user.click(screen.getByRole("tab", { name: "Caixa de entrada" }));
+    expect(screen.queryByRole("textbox", { name: "Conteúdo do documento" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Editor" }));
+    const returned = within(screen.getByRole("tabpanel", { name: "Editor" }));
+    expect(returned.getByText(/Revisão confirmada: 1/)).toHaveTextContent(label);
+    expect(returned.queryByText(/Salvando revisão/)).not.toBeInTheDocument();
+    expect(returned.getByRole("textbox", { name: "Conteúdo do documento" })).toHaveValue("Texto inicial da Conta A. Revisão.");
+
+    await act(async () => { pending.release(); });
+    expect(await returned.findByText(/Revisão salva no simulador.*Revisão confirmada: 2/)).toBeVisible();
+    expect(adapter.apply).toHaveBeenCalledTimes(mode === "replay" ? 2 : 1);
+    expect(adapter.readReceipt).toHaveBeenCalledTimes(mode === "readback" ? 1 : 0);
+  });
+
   it("mantém prévia e histórico de edição locais e registra restauração e publicação em ações distintas", async () => {
     const apply = vi.fn();
     const adapter = createDocumentAdapter(seeds, { beforeApply: apply });

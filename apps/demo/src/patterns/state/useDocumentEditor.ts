@@ -3,16 +3,19 @@ import { documentKey, type DocumentAdapter, type DocumentCommand, type DocumentD
 import { createEditorHistory, editorHistory, type DocumentField, type EditorHistory, type HistoryAction } from "./editor-history";
 
 export type DocumentEditorPhase = "loading" | "dirty" | "saving" | "saved" | "validation-error" | "conflict" | "error" | "uncertain";
+export type DocumentEditorActivity = DocumentCommand["kind"] | "readback" | "replay";
 
 export type DocumentEditorView = {
   document?: DocumentSnapshot;
   draft?: DocumentDraft;
   phase: DocumentEditorPhase;
+  reading: boolean;
   dirty: boolean;
   message?: string;
   readError?: string;
   publishReceipt?: { intentId: string; revision: number };
   operationKind?: DocumentCommand["kind"];
+  pendingActivity?: DocumentEditorActivity;
   canUndo: boolean;
   canRedo: boolean;
   canSave: boolean;
@@ -33,7 +36,7 @@ export type DocumentEditorView = {
 };
 
 type Operation =
-  | { status: "saving"; command: DocumentCommand }
+  | { status: "saving"; command: DocumentCommand; activity: DocumentEditorActivity }
   | { status: "uncertain"; command: DocumentCommand; message: string }
   | { status: "validation-error" | "conflict" | "error"; message: string };
 
@@ -141,7 +144,7 @@ export function createDocumentEditorSession(adapter: DocumentAdapter) {
     if (history !== current.history) update(key, { ...current, history });
   }
 
-  function submit(command: DocumentCommand, send: () => Promise<DocumentResult | null>) {
+  function submit(command: DocumentCommand, activity: DocumentEditorActivity, send: () => Promise<DocumentResult | null>) {
     const key = documentKey(command);
     const unresolved: Operation = { status: "uncertain", command, message: uncertainMessage };
     const task = Promise.resolve().then(send).catch(() => null).then((result) => {
@@ -168,7 +171,7 @@ export function createDocumentEditorSession(adapter: DocumentAdapter) {
     });
 
     writes.set(key, task);
-    update(key, { ...getSnapshot(key), operation: { status: "saving", command } });
+    update(key, { ...getSnapshot(key), operation: { status: "saving", command, activity } });
     return task;
   }
 
@@ -185,13 +188,13 @@ export function createDocumentEditorSession(adapter: DocumentAdapter) {
     const command: DocumentCommand = request.kind === "save"
       ? { ...base, kind: "save", draft: { ...history.present } }
       : { ...base, kind: request.kind, revision: request.kind === "restore" ? request.revision : document.revision };
-    await submit(command, () => adapter.apply(command));
+    await submit(command, command.kind, () => adapter.apply(command));
   }
 
   async function recover(ref: DocumentRef, mode: "readback" | "replay") {
     const operation = getSnapshot(documentKey(ref)).operation;
     if (operation?.status !== "uncertain") return;
-    await submit(operation.command, () => mode === "readback" ? adapter.readReceipt(operation.command) : adapter.apply(operation.command));
+    await submit(operation.command, mode, () => mode === "readback" ? adapter.readReceipt(operation.command) : adapter.apply(operation.command));
   }
 
   return { edit, execute, getSnapshot, read, recover, subscribe };
@@ -235,9 +238,10 @@ export function useDocumentEditor({ session, accountId, documentId, autosaveMs =
   }
 
   return {
-    document, draft, phase, dirty, canReload, readError,
+    document, draft, phase, reading, dirty, canReload, readError,
     message: operation && "message" in operation ? operation.message : readError,
     operationKind: operation && "command" in operation ? operation.command.kind : undefined,
+    pendingActivity: operation?.status === "saving" ? operation.activity : undefined,
     publishReceipt: snapshot.publishReceipt,
     canUndo: Boolean(history?.past.length),
     canRedo: Boolean(history?.future.length),
