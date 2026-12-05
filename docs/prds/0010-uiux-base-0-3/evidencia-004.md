@@ -57,6 +57,10 @@ ou total/hasNext; dez focais e tipos/lint verdes. O delta seleciona24 arquivos
 por impacto, sem repetir hooks independentes. Hash SHA256 de JS UI/app-kit e CSS
 UI igual antes/depois: as provas visuais continuam no mesmo runtime byte a byte.
 
+Fix `cebc2f3`: hook impact verde, 85 testes em24 arquivos; lint, builds/tipos,
+tarballs React18/19, publint e ATTW verdes. O candidato completo no push/CI
+inclui também os oito testes impactados do app-kit, conforme o diff contra main.
+
 Zoom nativo foi comprovado nos checkpoints002/003; a matriz final009 amplia as
 novas composições antes de publicar. Sem teste em dispositivo físico ou backend.
 Uso: [coleções e navegação](../../collections-and-navigation.md).
