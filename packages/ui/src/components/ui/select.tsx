@@ -3,6 +3,7 @@ import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { forwardRef } from "react";
 import { usePortalHost, type PortalHost } from "uiux-base-app-kit";
 import { cn } from "../../lib/cn";
+import { withFocusFallback } from "../../lib/focus-fallback";
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
@@ -61,8 +62,11 @@ SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton.displayNam
 
 export const SelectContent = forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & { portalContainer?: PortalHost }
->(({ children, className, position = "popper", portalContainer, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
+    portalContainer?: PortalHost;
+    getFallbackFocus?: () => HTMLElement | null;
+  }
+>(({ children, className, position = "popper", portalContainer, getFallbackFocus, onCloseAutoFocus, ...props }, ref) => {
   const portalHost = usePortalHost(portalContainer);
   if (portalHost === null) return null;
 
@@ -76,6 +80,7 @@ export const SelectContent = forwardRef<
           className
         )}
         position={position}
+        onCloseAutoFocus={withFocusFallback(onCloseAutoFocus, getFallbackFocus)}
         ref={ref}
         {...props}
       >

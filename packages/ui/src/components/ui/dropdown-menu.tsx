@@ -3,6 +3,7 @@ import { Check, ChevronRight, Circle } from "lucide-react";
 import { forwardRef } from "react";
 import { usePortalHost, type PortalHost } from "uiux-base-app-kit";
 import { cn } from "../../lib/cn";
+import { withFocusFallback } from "../../lib/focus-fallback";
 
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
@@ -13,8 +14,11 @@ export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 
 export const DropdownMenuContent = forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> & { portalContainer?: PortalHost }
->(({ className, sideOffset = 4, portalContainer, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> & {
+    portalContainer?: PortalHost;
+    getFallbackFocus?: () => HTMLElement | null;
+  }
+>(({ className, sideOffset = 4, portalContainer, getFallbackFocus, onCloseAutoFocus, ...props }, ref) => {
   const portalHost = usePortalHost(portalContainer);
   if (portalHost === null) return null;
 
@@ -25,6 +29,7 @@ export const DropdownMenuContent = forwardRef<
           "z-[var(--ui-layer-overlay,var(--ui-legacy-layer-overlay,50))] min-w-40 overflow-hidden rounded-[var(--ui-radius-overlay-compact,var(--radius-md,var(--ui-legacy-radius-overlay-compact,0.375rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-1 text-[var(--ui-text-strong)] ui-elevation-overlay-compact shadow-[shadow:var(--ui-shadow-overlay,var(--ui-legacy-shadow-overlay-compact-local,var(--shadow-md,var(--ui-legacy-shadow-overlay-compact))))] data-[state=open]:animate-in data-[state=closed]:animate-out",
           className
         )}
+        onCloseAutoFocus={withFocusFallback(onCloseAutoFocus, getFallbackFocus)}
         ref={ref}
         sideOffset={sideOffset}
         {...props}

@@ -60,6 +60,7 @@ describe("FieldGroup", () => {
     expect(control).toHaveAttribute("aria-invalid", "grammar");
     expect(control).toHaveAttribute("aria-required", "true");
     expect(control).toHaveAccessibleDescription("Revise o campo.");
+    expect(screen.getByRole("alert").tagName).toBe("P");
     expect(screen.getByRole("textbox", { name: "Legado" })).toHaveAttribute("placeholder", "Texto antigo");
   });
 

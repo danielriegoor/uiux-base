@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { forwardRef } from "react";
 import { usePortalHost, type PortalHost } from "uiux-base-app-kit";
 import { cn } from "../../lib/cn";
+import { withFocusFallback } from "../../lib/focus-fallback";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
@@ -27,8 +28,11 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 export const DialogContent = forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { portalContainer?: PortalHost }
->(({ children, className, portalContainer, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
+    portalContainer?: PortalHost;
+    getFallbackFocus?: () => HTMLElement | null;
+  }
+>(({ children, className, portalContainer, getFallbackFocus, onCloseAutoFocus, ...props }, ref) => {
   const portalHost = usePortalHost(portalContainer);
   if (portalHost === null) return null;
 
@@ -40,6 +44,7 @@ export const DialogContent = forwardRef<
           "ui-dialog-content fixed left-1/2 top-1/2 z-[var(--ui-layer-overlay,var(--ui-legacy-layer-overlay,50))] grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-[var(--ui-radius-overlay,var(--radius-lg,var(--ui-legacy-radius-overlay,0.5rem)))] border border-[var(--ui-border-default)] bg-[var(--ui-surface-panel)] p-[var(--ui-space-overlay,calc(var(--spacing,0.25rem)*6))] text-[var(--ui-text-strong)] ui-elevation-overlay shadow-[shadow:var(--ui-shadow-overlay,var(--ui-legacy-shadow-overlay-local,var(--shadow-lg,var(--ui-legacy-shadow-overlay))))] focus:outline-none",
           className
         )}
+        onCloseAutoFocus={withFocusFallback(onCloseAutoFocus, getFallbackFocus)}
         ref={ref}
         {...props}
       >
