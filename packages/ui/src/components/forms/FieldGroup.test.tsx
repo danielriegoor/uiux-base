@@ -63,6 +63,18 @@ describe("FieldGroup", () => {
     expect(screen.getByRole("textbox", { name: "Legado" })).toHaveAttribute("placeholder", "Texto antigo");
   });
 
+  it("preserva o nome acessível exato do campo obrigatório legado", () => {
+    render(
+      <FieldGroup label="Legado" htmlFor="legado-obrigatorio" required>
+        <input id="legado-obrigatorio" required />
+      </FieldGroup>
+    );
+
+    const control = screen.getByRole<HTMLInputElement>("textbox", { name: "Legado*" });
+    expect(control).toBeRequired();
+    expect(control.labels?.item(0)?.textContent).toBe("Legado*");
+  });
+
   it("deriva aria-required para controle customizado e respeita override explícito", () => {
     const renderEditable: RenderControl = (getControlProps) => {
       const props = getControlProps();

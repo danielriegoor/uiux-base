@@ -63,5 +63,9 @@ Registrar commit/PR/checks/revisão/merge/paridade e limites. Consultar a
   planner, lint/tipos/builds/tarballs React18/19/publint/tipos ESM verdes.
 - Nenhuma mudança visual estrutural nesta fatia; baseline 0.2.0 de 83 exports
   UI e 13 app-kit e propriedades computadas foi capturada para a 002.
+- Na revisão final, o marcador required legado ganhou teste causal de texto
+  associado e voltou a preservar o label exato; 5 testes focais/axe, tipos e
+  lint verdes. O hook seleciona o impacto deste ajuste sem repetir o bootstrap
+  completo só por rotina; a CI da PR ainda valida a mudança inicial de política.
 - CI/review/merge e paridade devem estar comprovados na PR antes de este estado
   tornar-se canônico em main. Versões continuam 0.2.0 até a 009.

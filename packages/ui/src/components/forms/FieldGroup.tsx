@@ -60,7 +60,7 @@ export function FieldGroup({
         {label}
         {required ? (
           <span aria-hidden={renderControl ? true : undefined} className="text-[var(--ui-danger-solid)]">
-            {" *"}
+            {renderControl ? " *" : "*"}
           </span>
         ) : null}
       </label>
