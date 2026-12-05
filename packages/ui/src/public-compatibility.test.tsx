@@ -23,4 +23,10 @@ describe("compatibilidade pública", () => {
       expect(api).toHaveProperty(name);
     }
   });
+
+  it("exporta formulários acessíveis sem exigir adapters no core", () => {
+    for (const name of ["Field", "FieldLabel", "FieldDescription", "FieldError", "PasswordInput"]) {
+      expect(api).toHaveProperty(name);
+    }
+  });
 });

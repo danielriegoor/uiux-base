@@ -52,6 +52,12 @@ Aceite requer evidência do comportamento e dos requisitos, não apenas código.
 
 ## Riscos e fora do escopo
 
+Observação da instalação de dependências do demo na 003: audit atualizado
+apontou advisories em cross-spawn (tooling Windows), react-router e transitivas
+do lint. Revisar/corrigir versões compatíveis no preparo de release, repetir
+audit completo e omit=dev, e registrar o resultado. Isso não constitui prova
+de exploração nem muda o escopo dos projetos consumidores.
+
 Changesets não alinha automaticamente todos os manifests. Registry não aceita
 substituir versão. Gate vermelho bloqueia 010; não contornar assertions/hooks
 nem publicar para tentar descobrir incompatibilidade.

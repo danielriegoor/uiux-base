@@ -59,7 +59,7 @@ import {
 } from "uiux-base";
 import { workspaceConfig } from "@uiux-base/config";
 import { ThemeLab } from "./ThemeLab";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   BrowserRouter,
   Link,
@@ -79,6 +79,8 @@ const appMetadata = createAppMetadata({
   packageName: "demo"
 });
 
+const FormsLab = lazy(() => import("./patterns/forms/FormsLab").then((module) => ({ default: module.FormsLab })));
+
 const navigation: { label: string; items: NavigationItemInput[] }[] = [
   {
     label: "Biblioteca",
@@ -94,6 +96,7 @@ const navigation: { label: string; items: NavigationItemInput[] }[] = [
     label: "Padroes de app",
     items: [
       { href: "/patterns/dashboard-shell", label: "Dashboard shell" },
+      { href: "/patterns/forms", label: "Forms and overlays" },
       { href: "/patterns/states", label: "States" }
     ]
   }
@@ -454,6 +457,7 @@ function DemoShell() {
           path="/components/themes"
         />
         <Route element={<DashboardShellPage />} path="/patterns/dashboard-shell" />
+        <Route element={<Suspense fallback={<LoadingState title="Carregando formulário" />}><DashboardContent title="Formulários e overlays" description="Controles acessíveis e adapters apenas no consumidor."><FormsLab /></DashboardContent></Suspense>} path="/patterns/forms" />
         <Route element={<StatesPage />} path="/patterns/states" />
         <Route element={<Navigate replace to="/components" />} path="*" />
       </Routes>

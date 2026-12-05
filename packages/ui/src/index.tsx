@@ -125,3 +125,5 @@ export function UiFoundationMark() {
     </div>
   );
 }
+export { Field, FieldLabel, FieldDescription, FieldError, type FieldProps } from "./components/forms/Field";
+export { PasswordInput, type PasswordInputProps } from "./components/ui/password-input";
