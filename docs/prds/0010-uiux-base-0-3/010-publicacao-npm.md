@@ -1,9 +1,11 @@
 # PRD 010 — Publicação npm autorizada
 
-Status: **ready for execution após integrar009 e validar M/artefato/CI**.
-Publicação: não iniciada. A autorização condicional do chat cobre0.3.0 nesse M;
-se os gates falharem, permanece bloqueada sem gatilho de Release.
-Branch: `codex/uiux-03-010-publish`. Alvo: `main`. Versão planejada: `0.3.0`.
+Status: **completed**; publicação e consumo comprovados na
+[evidência 010](evidencia-010.md), com registro documental neste checkpoint.
+Ambos os pacotes são `latest@0.3.0`. Tag imutável no M autorizado da 009:
+`7f36ecd37b4ae4f586238c0219fa8915e866b46b`. Publish run `47498860826`, attempt 3
+verde com ambos os envios pulados após verificação; nenhum envio duplicado.
+Branch: `codex/uiux-03-010-publish`. Alvo: `main`. Versão publicada: `0.3.0`.
 
 ## Contexto e objetivo
 

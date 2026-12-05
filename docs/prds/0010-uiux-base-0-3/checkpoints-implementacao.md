@@ -25,9 +25,12 @@ Não reutilizar prova de outro candidato nem testar substituto não staged.
 | 006 Estado e contratos | completed | [Evidência](evidencia-006.md): core25, UI10, guard5/rota1; Chrome10+retry/zoom200; grafo/rede compilados; full174 e delta impact63/13; CI PR/main verdes | PR #17; H0566c7c852ac1d0d746ef19ae4455e431659b5af; M a0cb95d95fa91e14595d92ffff94cb16ce6983bd; paridade/limpeza comprovadas |
 | 007 Mídia e gestos | completed | [Evidência](evidencia-007.md): core21, demo3, Chrome17; quatro consumidores SSR/hydration18/19; hooks full205React+19planner | PR #18; H1d31ae7a9a4c637fd503e3816e1daf08eacfd087; M f2da713f8b46b73e262b3853544391e600745f25; CI PR47486990250/main47487305037 verdes, paridade/limpeza comprovadas |
 | 008 Catálogo e receitas | completed | [Evidência](evidencia-008.md): seis composições, quatro receitas, Next externo, fix cascata; hooks full235+19, preview final9 | PR #19; H9cdd3e760a833f0d7c99a9efd65496b5578f499c; M4cf92af3e24a9610097edf39af38ed61a458c766; CI PR47491395872/main47491630536 verdes, paridade/limpeza comprovadas |
-| 009 QA e candidato 0.3.0 | completed após merge e validaçãoM | [Evidência](evidencia-009.md): full235+19+16+36 inicial; fixfrio8+SSR4/browser; legado0.3 React18/19 e Next0.3, audit0 | branch codex/uiux-03-009-release; hooks/review/CI/M no fechamento |
-| 010 npm e readback | ready após009/M/artefato | publicar apenas candidato verificado; ainda sem gatilho/tag/npm | pendente |
+| 009 QA e candidato 0.3.0 | completed | [Evidência](evidencia-009.md): hooks full 243 workspaces +19 planner +16 package-input +36 release; quatro consumidores; legado/Next, audit zero; artefato de M idêntico | PR #20; H dc0f128c22a43f119cb1286387a0d29e72851f8c; M 7f36ecd37b4ae4f586238c0219fa8915e866b46b; CI PR47497628614/main47497943207 verdes, paridade/limpeza comprovadas |
+| 010 npm e readback | completed, registro neste checkpoint | [Evidência](evidencia-010.md): ambos latest0.3.0, SHA512/provenance/M verificados; instalação pública anônima nas quatro matrizes; recovery real sem reenvio | tag v0.3.0 em M da009; publish47498860826 attempt3 verde; fechamento documental em codex/uiux-03-010-publish, tag preservada |
 
 Cada checkpoint registra seleção/razões, evidências observadas, review, SHA/PR,
 paridade e eventuais limites. Testes existentes verdes não encerram requisitos
 novos. Nenhum estado concluído deve ser inferido desta tabela antes das provas.
+
+O fechamento documental da 010 usa somente checks de links e diff, selecionados
+pelos hooks de impacto. Sua integração não reempacota nem republica a 0.3.0.
