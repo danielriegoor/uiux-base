@@ -1,6 +1,6 @@
 # Temas, densidade e superfícies
 
-`themeTokens` e `spacing` preservam os valores e os tipos da 0.2.0. Os papéis
+`themeTokens` e `spacingTokens` preservam os valores e os tipos da 0.2.0. Os papéis
 aditivos ficam em `componentTokens`; `theme.json` gera TS e CSS. Não editar os
 arquivos gerados: `npm run tokens:generate` e `npm run tokens:check`.
 

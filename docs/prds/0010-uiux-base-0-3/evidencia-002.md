@@ -10,7 +10,7 @@ gerados de JSON; preset moderno e densidade opt-in; ThemeScope e host de portal
 neutro no app-kit; Card composto e MediaFrame sem engine. Nenhum produto fonte
 foi editado. O starter preserva sua primeira tela de aplicação.
 
-`ThemeTokens`, `themeTokens`, `SpacingTokens`, `spacing` e os 83 exports runtime
+`ThemeTokens`, `themeTokens`, `SpacingTokens`, `spacingTokens` e os 83 exports runtime
 da 0.2.0 têm fixture derivada da versão publicada e atribuição tipada no teste.
 Os novos papéis ficam em `ComponentTokens`/`componentTokens` para não exigir
 chaves adicionais de consumidores antigos. Os aliases Portal brutos preservam
